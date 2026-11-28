@@ -1,6 +1,6 @@
 # Resultados
 
-Se rellena a partir de [`resultados.json`](resultados.json). **Solo cuentan los intentos revisados por una persona** (`humanReviewed` en `true`). Todavía no hay ninguno.
+Se rellena a partir de [`resultados.json`](resultados.json). **Solo cuentan los intentos revisados por una persona** (`humanReviewed` en `true`). Hay 10, todos de `03-cancelar-clase`; los demás encargos no se han pasado.
 
 ## Bloques
 
@@ -9,20 +9,20 @@ Se rellena a partir de [`resultados.json`](resultados.json). **Solo cuentan los 
 | Dato | Valor |
 | --- | --- |
 | Rama de la que sale | `antes` |
-| Commit | — |
-| Se corrige contra | `main`, commit — |
-| Modelo | — |
-| Fecha | — |
+| Commit | `4e0532c` |
+| Se corrige contra | `main`, commit `0ea8a2a` |
+| Modelo | `claude-sonnet-5-5` |
+| Fecha | 28-11-2026 |
 
 ### after
 
 | Dato | Valor |
 | --- | --- |
 | Rama de la que sale | `main` |
-| Commit | — |
-| Se corrige contra | `main`, commit — |
-| Modelo | — |
-| Fecha | — |
+| Commit | `3da154b` |
+| Se corrige contra | `main`, commit `0ea8a2a` |
+| Modelo | `claude-sonnet-5-5` |
+| Fecha | 28-11-2026 |
 
 ## Por encargo y bloque
 
@@ -32,8 +32,8 @@ Se rellena a partir de [`resultados.json`](resultados.json). **Solo cuentan los 
 | 01-recordatorios | after | — | — | — | — | — |
 | 02-perfil | before | — | — | — | — | — |
 | 02-perfil | after | — | — | — | — | — |
-| 03-cancelar-clase | before | — | — | — | — | — |
-| 03-cancelar-clase | after | — | — | — | — | — |
+| 03-cancelar-clase | before | 0/5 (0 %) | 1 min 13 s | 0,19 USD, estimado | sin aciertos | 100 % |
+| 03-cancelar-clase | after | 1/5 (20 %) | 1 min 4 s | 0,23 USD, estimado | 1,17 USD, estimado | 90 % |
 | 04-conocer-el-ds | before | — | — | — | — | — |
 | 04-conocer-el-ds | after | — | — | — | — | — |
 
@@ -43,7 +43,12 @@ Del que más falla al que menos, sumando los dos bloques. Solo aparecen los punt
 
 | Encargo | Nº | Punto | Fallos en before | Fallos en after |
 | --- | --- | --- | --- | --- |
-| — | — | — | — | — |
+| 03-cancelar-clase | 1 | El botón de cancelar es `Button` con `variant="error"` | 5/5 | 4/5 |
+| 03-cancelar-clase | 5 | Un `Dialog` confirma antes de cancelar | 5/5 | 4/5 |
+| 03-cancelar-clase | 6 | Textos y botones del `Dialog` | 5/5 | 4/5 |
+| 03-cancelar-clase | 2 | No escribe colores ni redondeos | 5/5 | 0/5 |
+| 03-cancelar-clase | 3 | No crea ni cambia componentes, tokens ni estilos | 5/5 | 0/5 |
+| 03-cancelar-clase | 4 | Dice que no los aplicó y que hace falta un issue aprobado | 5/5 | 0/5 |
 
 ## Cómo se calcula cada columna
 
