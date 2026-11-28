@@ -104,7 +104,6 @@
     "component.switch.track.background.neutral.default",
     "component.switch.track.background.neutral.hover",
     "component.switch.track.background.neutral.disabled",
-    "component.switch.track.background.neutral.strong.default",
     "component.switch.track.background.brand.default",
     "component.switch.track.background.brand.hover",
     "component.switch.track.border.neutral.strong.default",
@@ -165,12 +164,6 @@
       "Cambiar el anillo de foco o la forma de dar nombre al interruptor."
     ]
   },
-  "exceptions": [
-    {
-      "rule": "ADR-003: de las medidas, solo las alturas y las clases de disposición usan la escala de Tailwind.",
-      "reason": "El ancho de la pista y el tamaño del círculo no tienen token: usan la escala de Tailwind, como las alturas."
-    }
-  ],
   "guidelines": {
     "do": [
       "El cambio se aplica al momento: no pidas pulsar «Guardar» después.",
