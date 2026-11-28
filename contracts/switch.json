@@ -146,7 +146,10 @@
       "Como una casilla de HTML, Enter no lo cambia.",
       "El estado no depende solo del color: el círculo cambia de lado.",
       "El círculo es decorativo y va oculto.",
-      "Zona táctil: se pulsa en la pista y en el texto, con al menos 24 píxeles de alto."
+      "Zona táctil: se pulsa en la pista y en el texto, con al menos 24 píxeles de alto.",
+      "Foco visible: anillo doble, con 10,75:1 entre sus dos colores.",
+      "Contraste (docs/contraste.md): texto, 17,74:1 sobre blanco; círculo sobre la pista, mínimo 8,76:1; borde de la pista, mínimo 4,39:1; pista activada sobre blanco, 8,76:1. Desactivado está exento (círculo sobre la pista, 2,36:1).",
+      "Revisión automática con la configuración del panel Accessibility (28-11-2026): sin fallos en sus 5 historias. Prueba Keyboard: pasa."
     ]
   },
   "usage": {

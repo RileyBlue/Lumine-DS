@@ -7,7 +7,7 @@
 | Card | ✅ | ✅ | ✅ | ✅ | — | Anterior a la regla |
 | Dialog | ✅ | ✅ | ✅ | ✅ | — | [#51](https://github.com/RileyBlue/Lumine-DS/issues/51) |
 | Input | ✅ | ✅ | ✅ | ✅ | — | Anterior a la regla |
-| Switch | ✅ | ✅ | — | ✅ | — | [#70](https://github.com/RileyBlue/Lumine-DS/issues/70) |
+| Switch | ✅ | ✅ | ✅ | ✅ | — | [#70](https://github.com/RileyBlue/Lumine-DS/issues/70) |
 | Textarea | ✅ | ✅ | ✅ | ✅ | — | [#50](https://github.com/RileyBlue/Lumine-DS/issues/50) |
 | Toast | ✅ | ✅ | ✅ | ✅ | — | [#52](https://github.com/RileyBlue/Lumine-DS/issues/52) |
 
@@ -27,7 +27,7 @@ nombre accesible y la zona táctil no les aplican.
 **VoiceOver:** el 27 de noviembre de 2026, Riley Sainz escuchó en Storybook los botones, el
 encabezado y la zona inferior de `Card`, el mensaje de error de `Input` y los iconos, y se anunciaron
 como se esperaba. El mismo día revisó con VoiceOver `Dialog`, `Textarea` y `Toast`, y los aprobó.
-`Switch` pasa lo demás y queda sin marcar hasta que se escuche con VoiceOver.
+El 28 de noviembre de 2026 revisó `Switch` con VoiceOver y lo aprobó.
 
 **Aprobación** enlaza el issue que aprobó el componente
 ([ADR-001](https://github.com/RileyBlue/Lumine-DS/blob/main/docs/adr/001-alcance.md), principio 2). Los cuatro
