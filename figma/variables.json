@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-11-28T03:15:19Z",
+  "syncedAt": "2026-11-28T14:43:54Z",
   "fileKey": "AnNYIBhMWsMimOzOKaTrEx",
   "collections": [
     {
@@ -3964,6 +3964,230 @@
             "CORNER_RADIUS"
           ],
           "alias": "radius/md"
+        },
+        {
+          "name": "switch/border-width",
+          "id": "VariableID:24:18",
+          "type": "FLOAT",
+          "codeSyntax": "var(--component-switch-border-width-default)",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "alias": "border-width"
+        },
+        {
+          "name": "switch/border-width/focus",
+          "id": "VariableID:24:19",
+          "type": "FLOAT",
+          "codeSyntax": "var(--component-switch-border-width-focus)",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "alias": "border-width/focus"
+        },
+        {
+          "name": "switch/border/focus",
+          "id": "VariableID:24:13",
+          "type": "COLOR",
+          "codeSyntax": "var(--component-switch-border-focus)",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "alias": "color/border/focus"
+        },
+        {
+          "name": "switch/border/focus-outer",
+          "id": "VariableID:24:14",
+          "type": "COLOR",
+          "codeSyntax": "var(--component-switch-border-focus-outer)",
+          "scopes": [
+            "EFFECT_COLOR",
+            "STROKE_COLOR"
+          ],
+          "alias": "color/border/focus-outer"
+        },
+        {
+          "name": "switch/focus-offset",
+          "id": "VariableID:24:20",
+          "type": "FLOAT",
+          "codeSyntax": "var(--component-switch-focus-offset)",
+          "scopes": [],
+          "alias": "space/2xs"
+        },
+        {
+          "name": "switch/font-size",
+          "id": "VariableID:24:15",
+          "type": "FLOAT",
+          "codeSyntax": "var(--component-switch-font-size)",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "alias": "typography/label/font-size"
+        },
+        {
+          "name": "switch/font-weight",
+          "id": "VariableID:24:17",
+          "type": "FLOAT",
+          "codeSyntax": "var(--component-switch-font-weight)",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "alias": "typography/label/font-weight"
+        },
+        {
+          "name": "switch/gap",
+          "id": "VariableID:24:23",
+          "type": "FLOAT",
+          "codeSyntax": "var(--component-switch-gap)",
+          "scopes": [
+            "GAP"
+          ],
+          "alias": "space/sm"
+        },
+        {
+          "name": "switch/line-height",
+          "id": "VariableID:24:16",
+          "type": "FLOAT",
+          "codeSyntax": "var(--component-switch-line-height)",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "alias": "typography/label/line-height"
+        },
+        {
+          "name": "switch/padding",
+          "id": "VariableID:24:22",
+          "type": "FLOAT",
+          "codeSyntax": "var(--component-switch-padding)",
+          "scopes": [
+            "GAP"
+          ],
+          "alias": "space/xs"
+        },
+        {
+          "name": "switch/radius",
+          "id": "VariableID:24:21",
+          "type": "FLOAT",
+          "codeSyntax": "var(--component-switch-radius)",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "alias": "radius/full"
+        },
+        {
+          "name": "switch/text/neutral",
+          "id": "VariableID:24:11",
+          "type": "COLOR",
+          "codeSyntax": "var(--component-switch-text-neutral-default)",
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "alias": "color/text/neutral"
+        },
+        {
+          "name": "switch/text/neutral/disabled",
+          "id": "VariableID:24:12",
+          "type": "COLOR",
+          "codeSyntax": "var(--component-switch-text-neutral-disabled)",
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "alias": "color/text/neutral/disabled"
+        },
+        {
+          "name": "switch/thumb/icon/brand/inverted",
+          "id": "VariableID:24:10",
+          "type": "COLOR",
+          "codeSyntax": "var(--component-switch-thumb-icon-brand-inverted-default)",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "alias": "color/icon/brand/inverted"
+        },
+        {
+          "name": "switch/thumb/icon/neutral",
+          "id": "VariableID:24:8",
+          "type": "COLOR",
+          "codeSyntax": "var(--component-switch-thumb-icon-neutral-default)",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "alias": "color/icon/neutral"
+        },
+        {
+          "name": "switch/thumb/icon/neutral/disabled",
+          "id": "VariableID:24:9",
+          "type": "COLOR",
+          "codeSyntax": "var(--component-switch-thumb-icon-neutral-disabled)",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "alias": "color/icon/neutral/disabled"
+        },
+        {
+          "name": "switch/track/background/brand",
+          "id": "VariableID:24:5",
+          "type": "COLOR",
+          "codeSyntax": "var(--component-switch-track-background-brand-default)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "alias": "color/background/brand"
+        },
+        {
+          "name": "switch/track/background/brand/hover",
+          "id": "VariableID:24:6",
+          "type": "COLOR",
+          "codeSyntax": "var(--component-switch-track-background-brand-hover)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "alias": "color/background/brand/hover"
+        },
+        {
+          "name": "switch/track/background/neutral",
+          "id": "VariableID:24:2",
+          "type": "COLOR",
+          "codeSyntax": "var(--component-switch-track-background-neutral-default)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "alias": "color/background/neutral"
+        },
+        {
+          "name": "switch/track/background/neutral/disabled",
+          "id": "VariableID:24:4",
+          "type": "COLOR",
+          "codeSyntax": "var(--component-switch-track-background-neutral-disabled)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "alias": "color/background/neutral/disabled"
+        },
+        {
+          "name": "switch/track/background/neutral/hover",
+          "id": "VariableID:24:3",
+          "type": "COLOR",
+          "codeSyntax": "var(--component-switch-track-background-neutral-hover)",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "alias": "color/background/neutral/hover"
+        },
+        {
+          "name": "switch/track/border/neutral/strong",
+          "id": "VariableID:24:7",
+          "type": "COLOR",
+          "codeSyntax": "var(--component-switch-track-border-neutral-strong-default)",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "alias": "color/border/neutral/strong"
         },
         {
           "name": "textarea/background/neutral",
