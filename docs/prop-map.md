@@ -12,6 +12,7 @@ Cómo se llaman las props y los valores de variante de los componentes de Lumine
 | `size` | `sizes`, `scale` | La talla. Solo admite `sm`, `md` y `lg` ([ADR-001](adr/001-alcance.md), principio 5). |
 | `isLoading` | `loading`, `pending` | La acción está en curso. Ningún componente la tiene todavía. |
 | `disabled` | `isDisabled` | No se puede usar. Es el atributo de HTML. |
+| `checked` | `isChecked` | Si está activado. Es el atributo de HTML. |
 | `invalid` | `isInvalid`, `hasError` | Verdadero o falso: el valor del campo no es válido. |
 | `errorMessage` | `error` (como texto), `errorText` | El texto que explica el error. Se muestra cuando `invalid` es verdadero. |
 | `onClick` | `onPress`, `handleClick` | Al pulsar. |
