@@ -48,7 +48,7 @@ El orden al pulsar Tab es lógico: el mismo en que se lee la pantalla.
 
 El control que tiene el foco se ve siempre, con un **anillo doble**: uno de color y, por fuera, otro blanco. Entre los dos colores hay al menos **9:1**. Así, sobre cualquier fondo liso, al menos uno de los dos llega a 3:1 ([técnica C40 de WCAG](https://www.w3.org/WAI/WCAG22/Techniques/css/C40)). Cada anillo mide al menos 2px.
 
-`Button`, `Input` y `Textarea` ya lo tienen: una separación blanca, el anillo de color (`brand.900`, 10,75:1 con el blanco) y el anillo blanco exterior.
+`Button`, `Input`, `Switch` y `Textarea` ya lo tienen: una separación blanca, el anillo de color (`brand.900`, 10,75:1 con el blanco) y el anillo blanco exterior.
 
 Cada componente tiene en Storybook una historia `Keyboard` que recorre sus partes con Tab y comprueba que el foco se ve. Se ejecuta al abrirla y el resultado aparece en el panel Interactions. `Card` y `Badge` no se pueden pulsar, así que no aceptan eventos de ratón como `onClick`.
 
@@ -99,7 +99,7 @@ El texto de ejemplo de un campo (`placeholder`) no cuenta: desaparece al escribi
 <Input placeholder="Buscar alumna" iconStart={IconSearch} />
 ```
 
-`Button` obliga a escribir su texto o, si usa `iconOnly`, un `aria-label`. `Input` y `Textarea` obligan a escribir `label` o `aria-label`, y `Dialog`, un `title`, que es su nombre. Sin ellos, el código no compila.
+`Button` obliga a escribir su texto o, si usa `iconOnly`, un `aria-label`. `Input` y `Textarea` obligan a escribir `label` o `aria-label`; `Switch`, un `label`, y `Dialog`, un `title`, que es su nombre. Sin ellos, el código no compila.
 
 Cada historia de Storybook muestra en el panel **Accessibility** los fallos que detecta una revisión automática (axe), como un control sin nombre o un campo que solo tiene texto de ejemplo. La revisión ocurre al abrir la historia y no juzga si el nombre se entiende: eso se revisa a mano.
 
