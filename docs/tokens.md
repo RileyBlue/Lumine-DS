@@ -390,3 +390,30 @@ componentes no los usan directamente.
 | `component.toast.elevation` | `shadow-toast-elevation` |
 | `component.toast.padding` | `p-toast-padding` |
 | `component.toast.gap.icon` | `gap-toast-gap-icon` |
+
+### switch
+
+| Token | Clase de Tailwind |
+| --- | --- |
+| `component.switch.track.background.neutral.default` | `bg-switch-track-background-neutral` |
+| `component.switch.track.background.neutral.hover` | `bg-switch-track-background-neutral-hover` |
+| `component.switch.track.background.neutral.disabled` | `bg-switch-track-background-neutral-disabled` |
+| `component.switch.track.background.brand.default` | `bg-switch-track-background-brand` |
+| `component.switch.track.background.brand.hover` | `bg-switch-track-background-brand-hover` |
+| `component.switch.track.border.neutral.strong.default` | `border-switch-track-border-neutral-strong` |
+| `component.switch.thumb.icon.neutral.default` | `text-switch-thumb-icon-neutral` |
+| `component.switch.thumb.icon.neutral.disabled` | `text-switch-thumb-icon-neutral-disabled` |
+| `component.switch.thumb.icon.brand.inverted.default` | `text-switch-thumb-icon-brand-inverted` |
+| `component.switch.text.neutral.default` | `text-switch-text-neutral` |
+| `component.switch.text.neutral.disabled` | `text-switch-text-neutral-disabled` |
+| `component.switch.border.focus` | `outline-switch-border-focus` |
+| `component.switch.border.focus-outer` | `ring-switch-border-focus-outer`, `ring-switch-focus-outer` |
+| `component.switch.font-size` | `text-switch` |
+| `component.switch.line-height` | `text-switch` |
+| `component.switch.font-weight` | `text-switch` |
+| `component.switch.border-width.default` | `border-switch-border-width-default` |
+| `component.switch.border-width.focus` | `outline-switch-border-width-focus` |
+| `component.switch.focus-offset` | `outline-offset-switch-focus-offset` |
+| `component.switch.radius` | `rounded-switch-radius` |
+| `component.switch.padding` | `p-switch-padding` |
+| `component.switch.gap` | `gap-switch-gap` |

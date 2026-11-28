@@ -445,4 +445,26 @@
   --component-toast-elevation: var(--semantic-elevation-md);
   --component-toast-padding: var(--semantic-space-md);
   --component-toast-gap-icon: var(--semantic-space-sm);
+  --component-switch-track-background-neutral-default: var(--semantic-color-background-neutral-default);
+  --component-switch-track-background-neutral-hover: var(--semantic-color-background-neutral-hover);
+  --component-switch-track-background-neutral-disabled: var(--semantic-color-background-neutral-disabled);
+  --component-switch-track-background-brand-default: var(--semantic-color-background-brand-default);
+  --component-switch-track-background-brand-hover: var(--semantic-color-background-brand-hover);
+  --component-switch-track-border-neutral-strong-default: var(--semantic-color-border-neutral-strong-default);
+  --component-switch-thumb-icon-neutral-default: var(--semantic-color-icon-neutral-default);
+  --component-switch-thumb-icon-neutral-disabled: var(--semantic-color-icon-neutral-disabled);
+  --component-switch-thumb-icon-brand-inverted-default: var(--semantic-color-icon-brand-inverted-default);
+  --component-switch-text-neutral-default: var(--semantic-color-text-neutral-default);
+  --component-switch-text-neutral-disabled: var(--semantic-color-text-neutral-disabled);
+  --component-switch-border-focus: var(--semantic-color-border-focus);
+  --component-switch-border-focus-outer: var(--semantic-color-border-focus-outer);
+  --component-switch-font-size: var(--semantic-typography-label-font-size);
+  --component-switch-line-height: var(--semantic-typography-label-line-height);
+  --component-switch-font-weight: var(--semantic-typography-label-font-weight);
+  --component-switch-border-width-default: var(--semantic-border-width-default);
+  --component-switch-border-width-focus: var(--semantic-border-width-focus);
+  --component-switch-focus-offset: var(--semantic-space-2xs);
+  --component-switch-radius: var(--semantic-radius-full);
+  --component-switch-padding: var(--semantic-space-xs);
+  --component-switch-gap: var(--semantic-space-sm);
 }
