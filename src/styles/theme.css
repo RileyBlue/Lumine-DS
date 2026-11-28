@@ -318,4 +318,27 @@
   --shadow-toast-elevation: var(--component-toast-elevation);
   --spacing-toast-padding: var(--component-toast-padding);
   --spacing-toast-gap-icon: var(--component-toast-gap-icon);
+  --background-color-switch-track-background-neutral: var(--component-switch-track-background-neutral-default);
+  --background-color-switch-track-background-neutral-hover: var(--component-switch-track-background-neutral-hover);
+  --background-color-switch-track-background-neutral-disabled: var(--component-switch-track-background-neutral-disabled);
+  --background-color-switch-track-background-brand: var(--component-switch-track-background-brand-default);
+  --background-color-switch-track-background-brand-hover: var(--component-switch-track-background-brand-hover);
+  --border-color-switch-track-border-neutral-strong: var(--component-switch-track-border-neutral-strong-default);
+  --text-color-switch-thumb-icon-neutral: var(--component-switch-thumb-icon-neutral-default);
+  --text-color-switch-thumb-icon-neutral-disabled: var(--component-switch-thumb-icon-neutral-disabled);
+  --text-color-switch-thumb-icon-brand-inverted: var(--component-switch-thumb-icon-brand-inverted-default);
+  --text-color-switch-text-neutral: var(--component-switch-text-neutral-default);
+  --text-color-switch-text-neutral-disabled: var(--component-switch-text-neutral-disabled);
+  --outline-color-switch-border-focus: var(--component-switch-border-focus);
+  --ring-color-switch-border-focus-outer: var(--component-switch-border-focus-outer);
+  --ring-width-switch-focus-outer: calc(var(--component-switch-focus-offset) + 2 * var(--component-switch-border-width-focus));
+  --text-switch: var(--component-switch-font-size);
+  --text-switch--line-height: var(--component-switch-line-height);
+  --text-switch--font-weight: var(--component-switch-font-weight);
+  --border-width-switch-border-width-default: var(--component-switch-border-width-default);
+  --outline-width-switch-border-width-focus: var(--component-switch-border-width-focus);
+  --outline-offset-switch-focus-offset: var(--component-switch-focus-offset);
+  --radius-switch-radius: var(--component-switch-radius);
+  --spacing-switch-padding: var(--component-switch-padding);
+  --spacing-switch-gap: var(--component-switch-gap);
 }
