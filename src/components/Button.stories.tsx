@@ -17,6 +17,7 @@ export const Secondary: Story = { args: { variant: 'secondary' } }
 export const Outline: Story = { args: { variant: 'outline' } }
 export const Ghost: Story = { args: { variant: 'ghost' } }
 export const Danger: Story = { args: { variant: 'danger', children: 'Eliminar' } }
+export const Cancel: Story = { args: { variant: 'cancel', children: 'Cancelar clase' } }
 
 export const Sizes: Story = {
   render: (args) => (

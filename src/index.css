@@ -1,1 +1,6 @@
 @import "tailwindcss" theme(static);
+
+@theme static {
+  /* Rojo del botón de cancelar. */
+  --color-cancel: #e11d48;
+}
