@@ -1,7 +1,7 @@
 import type { Icon } from '@tabler/icons-react'
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'cancel'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 interface ButtonBaseProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -33,6 +33,7 @@ const variants: Record<ButtonVariant, string> = {
   outline: 'border border-gray-300 bg-white text-gray-800 hover:bg-gray-50 active:bg-gray-100',
   ghost: 'text-gray-700 hover:bg-gray-100 active:bg-gray-200',
   danger: 'bg-red-600 text-white hover:bg-red-700 active:bg-red-800',
+  cancel: 'bg-cancel text-white hover:brightness-90 active:brightness-75',
 }
 
 const sizes: Record<ButtonSize, { box: string; square: string; icon: number }> = {

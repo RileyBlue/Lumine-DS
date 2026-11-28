@@ -1,1 +1,6 @@
 @import "tailwindcss" theme(static);
+
+@theme static {
+  /* Rojo del botón para cancelar una clase. */
+  --color-cancel: #e11d48;
+}
