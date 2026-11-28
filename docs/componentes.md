@@ -7,7 +7,7 @@
 | Card | ✅ | ✅ | ✅ | ✅ | — | Anterior a la regla |
 | Dialog | ✅ | ✅ | ✅ | ✅ | — | [#51](https://github.com/RileyBlue/Lumine-DS/issues/51) |
 | Input | ✅ | ✅ | ✅ | ✅ | — | Anterior a la regla |
-| Switch | ✅ | ✅ | ✅ | ✅ | — | [#70](https://github.com/RileyBlue/Lumine-DS/issues/70) |
+| Switch | ✅ | ✅ | ✅ | ✅ | ✅ | [#70](https://github.com/RileyBlue/Lumine-DS/issues/70) |
 | Textarea | ✅ | ✅ | ✅ | ✅ | — | [#50](https://github.com/RileyBlue/Lumine-DS/issues/50) |
 | Toast | ✅ | ✅ | ✅ | ✅ | — | [#52](https://github.com/RileyBlue/Lumine-DS/issues/52) |
 

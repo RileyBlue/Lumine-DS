@@ -22,6 +22,20 @@
         { "order": 11, "name": "disabled", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
         { "order": 12, "name": "state", "type": "VARIANT", "values": ["default", "hover", "focus", "pressed"], "default": "default" }
       ]
+    },
+    {
+      "name": "Switch",
+      "key": "198465afb4c19f63b995038fd77c4e045b4645e3",
+      "id": "25:41",
+      "page": "Switch",
+      "file": "src/components/Switch.tsx",
+      "icons": [],
+      "properties": [
+        { "order": 1, "name": "label", "type": "TEXT", "default": "Recordatorios de las clases" },
+        { "order": 2, "name": "checked", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        { "order": 3, "name": "disabled", "type": "VARIANT", "values": ["false", "true"], "default": "false" },
+        { "order": 4, "name": "state", "type": "VARIANT", "values": ["default", "hover", "focus"], "default": "default" }
+      ]
     }
   ]
 }
