@@ -1,0 +1,198 @@
+{ "$schema": "./contract.schema.json",
+  "name": "Switch",
+  "file": "src/components/Switch.tsx",
+  "import": "import { Switch } from '@/components'",
+  "purpose": "Activar o desactivar una opción al momento, como los recordatorios de las clases, con su texto al lado.",
+  "neverUseFor": [
+    "Elegir algo que solo se guarda al enviar un formulario, como aceptar unas condiciones.",
+    "Hacer una acción, como guardar o eliminar: para eso está Button.",
+    "Elegir entre dos opciones que no son activado y desactivado, como «Mañana» o «Tarde»."
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "Texto al lado del interruptor y su nombre.",
+      "inherited": false
+    },
+    {
+      "name": "checked",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "description": "Si está activado. Quien lo usa lo cambia en `onChange`.",
+      "inherited": true
+    },
+    {
+      "name": "defaultChecked",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "description": "Si empieza activado, cuando no se usa `checked`.",
+      "inherited": true
+    },
+    {
+      "name": "onChange",
+      "type": "ChangeEventHandler<HTMLInputElement>",
+      "default": null,
+      "required": false,
+      "description": "Al activarlo o desactivarlo.",
+      "inherited": true
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "No se puede cambiar.",
+      "inherited": true
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Identificador del interruptor.",
+      "inherited": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": "Clases que se añaden al contenedor, no al interruptor.",
+      "inherited": true
+    }
+  ],
+  "states": {
+    "intrinsic": [
+      "hover",
+      "focus",
+      "disabled"
+    ],
+    "authored": []
+  },
+  "anatomy": [
+    {
+      "part": "root",
+      "element": "label",
+      "optional": false,
+      "description": "Contiene el interruptor y su texto: pulsar en cualquiera de los dos lo cambia. Recibe `className`."
+    },
+    {
+      "part": "track",
+      "element": "input de tipo checkbox con role switch",
+      "optional": false,
+      "description": "La pista, que es el propio control. El resto de atributos de `<input>` pasa a este elemento."
+    },
+    {
+      "part": "thumb",
+      "element": "span",
+      "optional": false,
+      "description": "El círculo: a la izquierda desactivado y a la derecha activado. Es decorativo."
+    },
+    {
+      "part": "label",
+      "element": "span",
+      "optional": false,
+      "description": "El texto visible."
+    }
+  ],
+  "tokens": [
+    "component.switch.track.background.neutral.default",
+    "component.switch.track.background.neutral.hover",
+    "component.switch.track.background.neutral.disabled",
+    "component.switch.track.background.neutral.strong.default",
+    "component.switch.track.background.brand.default",
+    "component.switch.track.background.brand.hover",
+    "component.switch.track.border.neutral.strong.default",
+    "component.switch.thumb.icon.neutral.default",
+    "component.switch.thumb.icon.neutral.disabled",
+    "component.switch.thumb.icon.brand.inverted.default",
+    "component.switch.text.neutral.default",
+    "component.switch.text.neutral.disabled",
+    "component.switch.border.focus",
+    "component.switch.border.focus-outer",
+    "component.switch.font-size",
+    "component.switch.line-height",
+    "component.switch.font-weight",
+    "component.switch.border-width.default",
+    "component.switch.border-width.focus",
+    "component.switch.focus-offset",
+    "component.switch.radius",
+    "component.switch.padding",
+    "component.switch.gap"
+  ],
+  "a11y": {
+    "role": "switch",
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "Lleva el foco al interruptor. Un interruptor desactivado se salta."
+      },
+      {
+        "key": "Shift+Tab",
+        "action": "Vuelve al control anterior."
+      },
+      {
+        "key": "Space",
+        "action": "Activa o desactiva el interruptor."
+      }
+    ],
+    "notes": [
+      "Nombre accesible: el `label`, que es obligatorio y siempre se ve.",
+      "El lector de pantalla anuncia si está activado o desactivado: no hace falta escribirlo en el texto.",
+      "Como una casilla de HTML, Enter no lo cambia.",
+      "El estado no depende solo del color: el círculo cambia de lado.",
+      "El círculo es decorativo y va oculto.",
+      "Zona táctil: se pulsa en la pista y en el texto, con al menos 24 píxeles de alto."
+    ]
+  },
+  "usage": {
+    "scope": "general"
+  },
+  "governance": {
+    "mayExtendLocally": [
+      "Colocarlo con `className` de disposición.",
+      "Poner el texto del `label`."
+    ],
+    "mustEscalateToDS": [
+      "Una talla, una variante o un estado nuevo.",
+      "Un color, una medida o un token que no exista.",
+      "Usarlo sin texto a la vista.",
+      "Cambiar el anillo de foco o la forma de dar nombre al interruptor."
+    ]
+  },
+  "exceptions": [
+    {
+      "rule": "ADR-003: de las medidas, solo las alturas y las clases de disposición usan la escala de Tailwind.",
+      "reason": "El ancho de la pista y el tamaño del círculo no tienen token: usan la escala de Tailwind, como las alturas."
+    }
+  ],
+  "guidelines": {
+    "do": [
+      "El cambio se aplica al momento: no pidas pulsar «Guardar» después.",
+      "Si el cambio no se pudo guardar, devuelve el interruptor a como estaba."
+    ],
+    "combinations": [
+      {
+        "with": "Toast",
+        "guidance": "Si el cambio no se pudo guardar, avisa con un Toast `error`."
+      }
+    ]
+  },
+  "content": [
+    {
+      "rule": "El `label` nombra la opción, sin preguntas ni verbos como «Activar».",
+      "correct": "Recordatorios de las clases",
+      "incorrect": "¿Quieres recibir recordatorios?"
+    },
+    {
+      "rule": "El texto no cambia al activarlo o desactivarlo.",
+      "correct": "Recordatorios de las clases",
+      "incorrect": "Recordatorios activados"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "rules": [
     {
       "id": "look-boolean",
-      "match": [{ "type": "boolean", "names": ["disabled", "isLoading", "fullWidth", "invalid", "iconOnly"] }],
+      "match": [{ "type": "boolean", "names": ["disabled", "isLoading", "fullWidth", "invalid", "iconOnly", "checked"] }],
       "properties": [{ "name": "{prop}", "type": "VARIANT", "values": ["false", "true"] }],
       "why": "Es verdadero o falso y cambia cómo se ve: color, tamaño o ancho."
     },

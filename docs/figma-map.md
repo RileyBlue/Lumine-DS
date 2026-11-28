@@ -92,6 +92,21 @@ Capas: `root`, `backdrop`, `title`, `close`, `content`, `footer`.
 
 Capas: `root`, `label`, `field`, `placeholder`, `icon`, `message`.
 
+## Switch
+
+| Prop en el código | Propiedad de Figma | Tipo | Valores | Regla | Por qué |
+| --- | --- | --- | --- | --- | --- |
+| `label` | `label` | `TEXT` | — | `text` | Es un texto que siempre se ve. |
+| `checked` | `checked` | `VARIANT` | `false`, `true` | `look-boolean` | Es verdadero o falso y cambia cómo se ve: color, tamaño o ancho. |
+| `defaultChecked` | — | — | — | `html-attribute` | Es un atributo de HTML. |
+| `onChange` | — | — | — | `event` | Es un evento: no tiene nada que dibujar. |
+| `disabled` | `disabled` | `VARIANT` | `false`, `true` | `look-boolean` | Es verdadero o falso y cambia cómo se ve: color, tamaño o ancho. |
+| `id` | — | — | — | `technical` | Es un identificador, una referencia, una clase o un dato del código. |
+| `className` | — | — | — | `technical` | Es un identificador, una referencia, una clase o un dato del código. |
+| — | `state` | `VARIANT` | `default`, `hover`, `focus` | `browser-state` | Solo existe en Figma, para los estados que pone el navegador. Lleva `default` y los que declare el contrato; sin ninguno, no existe. |
+
+Capas: `root`, `track`, `thumb`, `label`.
+
 ## Textarea
 
 | Prop en el código | Propiedad de Figma | Tipo | Valores | Regla | Por qué |
