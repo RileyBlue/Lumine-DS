@@ -71,8 +71,7 @@ Las de cada componente están en `guidelines` y `content` de su contrato; las de
 - `src/stories/`: páginas de Storybook y ayuda para las pruebas de teclado.
 - `src/test/`: preparación de las pruebas.
 - `contracts/`: contrato de cada componente y su esquema.
-- `tokens/tokens.json`: los tokens.
-- `tokens/README.md`: cómo se construyen y se usan.
+- `tokens/tokens.json`: los tokens; `tokens/README.md`, cómo se construyen y se usan.
 - `tokens/contrast-pairs.json`: colores que se comprueban entre sí.
 - `docs/componentes.md`: estado de cada componente.
 - `docs/prop-map.md`: nombres de props y variantes.
@@ -86,6 +85,7 @@ Las de cada componente están en `guidelines` y `content` de su contrato; las de
 - `scripts/`: generadores de tokens, contraste y mapa de Figma.
 - `.storybook/`: configuración de Storybook.
 - `.claude/skills/`: tareas guiadas para el asistente.
+- `evals/`: pruebas para medir el acierto del asistente. Solo se lee para corregir, nunca al construir.
 - `.github/`: plantilla de PR y lo que GitHub ejecuta solo.
 - `package.json`: versiones y comandos.
 
