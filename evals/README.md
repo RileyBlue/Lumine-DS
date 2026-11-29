@@ -7,7 +7,7 @@ Un **eval** es una prueba que se repite igual cada vez: se le da a Claude un enc
 | `before` | `antes` | El proyecto sin reglas |
 | `after` | `main` | El proyecto con el design system |
 
-> `evals/` solo se lee para corregir, nunca al construir. La excepción es la página `Datos/Evals` de Storybook, que muestra los resultados ([ADR-009](../docs/adr/009-datos-en-storybook.md)).
+> `evals/` solo se lee para corregir, nunca al construir. Las excepciones son la página `Datos/Evals` de Storybook, que muestra los resultados ([ADR-009](../docs/adr/009-datos-en-storybook.md)), y el cálculo del estado de los componentes ([ADR-010](../docs/adr/010-estado-de-componentes.md)).
 
 ## Los encargos
 

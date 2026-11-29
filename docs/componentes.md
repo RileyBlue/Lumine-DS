@@ -1,5 +1,8 @@
 # Estado de los componentes
 
+Estas marcas recogen lo comprobado de cada componente. No son su estado (`draft`, `beta`, `stable` o
+`deprecated`), que se decide según el [ADR-010](https://github.com/RileyBlue/Lumine-DS/blob/main/docs/adr/010-estado-de-componentes.md).
+
 | Componente | Storybook | Solo tokens | Accesibilidad | Contrato | Figma | Aprobación |
 | --- | --- | --- | --- | --- | --- | --- |
 | Badge | ✅ | ✅ | ✅ | ✅ | — | Anterior a la regla |

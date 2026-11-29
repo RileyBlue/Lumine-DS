@@ -33,6 +33,7 @@ Lumine-DS es el design system de Lumine, la plataforma escolar interna de la aca
 | [ADR-007 · Título en Dialog](docs/adr/007-titulo-en-dialog.md) | `title` es el título visible también en `Dialog` | Aceptado |
 | [ADR-008 · Fuente de verdad](docs/adr/008-fuente-de-verdad.md) | Tokens y contratos mandan; Figma y Storybook son reflejos | Aceptado |
 | [ADR-009 · Datos en Storybook](docs/adr/009-datos-en-storybook.md) | Las páginas `Datos/` son documentación y pueden dibujar barras | Aceptado |
+| [ADR-010 · Estado de los componentes](docs/adr/010-estado-de-componentes.md) | El estado se calcula; solo `deprecated` se pone a mano | Aceptado |
 
 ## Antes de escribir código
 
@@ -69,12 +70,11 @@ Las de cada componente están en `guidelines` y `content` de su contrato; las de
 - `src/components/`: componentes, con sus historias y pruebas.
 - `src/screens/`: pantallas.
 - `src/styles/`: estilos generados desde los tokens.
-- `src/stories/`: páginas de Storybook y ayuda para las pruebas de teclado.
-- `src/test/`: preparación de las pruebas.
+- `src/stories/`: páginas de Storybook y ayuda para las pruebas de teclado; `src/test/`, preparación de las pruebas.
 - `contracts/`: contrato de cada componente y su esquema.
 - `tokens/tokens.json`: los tokens; `tokens/README.md`, cómo se construyen y se usan.
 - `tokens/contrast-pairs.json`: colores que se comprueban entre sí.
-- `docs/componentes.md`: estado de cada componente.
+- `docs/componentes.md`: lo comprobado de cada componente; su estado se calcula ([ADR-010](docs/adr/010-estado-de-componentes.md)).
 - `docs/prop-map.md`: nombres de props y variantes.
 - `docs/accesibilidad.md`: reglas y checklists.
 - `docs/tokens.md`: clase de cada token (generado).
@@ -85,7 +85,7 @@ Las de cada componente están en `guidelines` y `content` de su contrato; las de
 - `scripts/`: generadores de tokens, contraste y mapa de Figma.
 - `.storybook/`: configuración de Storybook.
 - `.claude/skills/`: tareas guiadas para el asistente.
-- `evals/`: pruebas para medir el acierto del asistente. Solo se lee para corregir, nunca al construir (salvo [ADR-009](docs/adr/009-datos-en-storybook.md)).
+- `evals/`: pruebas para medir el acierto del asistente. Solo se lee para corregir, nunca al construir (salvo [ADR-009](docs/adr/009-datos-en-storybook.md) y [ADR-010](docs/adr/010-estado-de-componentes.md)).
 - `.github/`: plantilla de PR y lo que GitHub ejecuta solo.
 - `package.json`: versiones y comandos.
 
