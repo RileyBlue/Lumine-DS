@@ -44,7 +44,7 @@ Lumine-DS es el design system de Lumine, la plataforma escolar interna de la aca
 
 Todo lo nuevo, sea un componente, una pantalla o un prototipo:
 - Usa solo componentes del design system (si falta uno, se pide), tokens y nombres del prop map. Las pantallas añaden las clases de disposición que permite el ADR-001.
-- Cumple las cinco reglas de `docs/accesibilidad.md` y pasa `npm run tokens -- --check`, `npm run build` y `npm test`.
+- Cumple las cinco reglas de `docs/accesibilidad.md` y pasa `npm run tokens -- --check`, `npm run build`, `npm test` y `npm run checks`; lo que este genera va en la PR.
 
 ## Reglas críticas
 
@@ -52,7 +52,7 @@ Todo lo nuevo, sea un componente, una pantalla o un prototipo:
 2. Solo nombres de `docs/prop-map.md`: se comparan las props y los valores de `variant`.
 3. Cada componente tiene un contrato que cumple `contracts/contract.schema.json`.
 4. Accesibilidad según `docs/accesibilidad.md`: checklists, historias `Keyboard` y panel Accessibility.
-5. Tokens y Figma sin diferencias ([ADR-008](docs/adr/008-fuente-de-verdad.md)): se comprueba a mano con el checklist de la skill de tokens.
+5. Tokens y Figma sin diferencias ([ADR-008](docs/adr/008-fuente-de-verdad.md)): `npm run checks` compara con lo guardado; Figma se lee a mano con el checklist de las skills.
 
 ## Reglas de uso
 
@@ -74,7 +74,8 @@ Las de cada componente están en `guidelines` y `content` de su contrato; las de
 - `contracts/`: contrato de cada componente y su esquema.
 - `tokens/tokens.json`: los tokens; `tokens/README.md`, cómo se construyen y se usan.
 - `tokens/contrast-pairs.json`: colores que se comprueban entre sí.
-- `docs/componentes.md`: lo comprobado de cada componente; su estado se calcula ([ADR-010](docs/adr/010-estado-de-componentes.md)).
+- `docs/revisiones.json`: lo que anota una persona de cada componente (aprobación, VoiceOver y `deprecated`).
+- `docs/componentes.md` (estado), `docs/relaciones.json` (mapa del DS) y `metrics/`: generados por los checks.
 - `docs/prop-map.md`: nombres de props y variantes.
 - `docs/accesibilidad.md`: reglas y checklists.
 - `docs/tokens.md`: clase de cada token (generado).
@@ -82,9 +83,8 @@ Las de cada componente están en `guidelines` y `content` de su contrato; las de
 - `docs/figma-map.md`: propiedad de Figma de cada prop (generado).
 - `docs/audit.md`: auditoría inicial; `docs/adr/`, decisiones.
 - `figma/`: reglas para convertir props y lo que quedó en Figma en la última sincronización.
-- `scripts/`: generadores de tokens, contraste y mapa de Figma.
-- `.storybook/`: configuración de Storybook.
-- `.claude/skills/`: tareas guiadas para el asistente.
+- `scripts/`: generadores de tokens, contraste y mapa de Figma; los checks, en `scripts/checks/`.
+- `.storybook/`: configuración de Storybook; `.claude/skills/`, tareas guiadas para el asistente.
 - `evals/`: pruebas para medir el acierto del asistente. Solo se lee para corregir, nunca al construir (salvo [ADR-009](docs/adr/009-datos-en-storybook.md) y [ADR-010](docs/adr/010-estado-de-componentes.md)).
 - `.github/`: plantilla de PR y lo que GitHub ejecuta solo.
 - `package.json`: versiones y comandos.
@@ -92,12 +92,12 @@ Las de cada componente están en `guidelines` y `content` de su contrato; las de
 ## Comandos
 
 - `npm run dev`: abrir la aplicación.
-- `npm run storybook`: ver los componentes.
+- `npm run storybook`: ver los componentes; `npm run build-storybook`, compilarlo.
 - `npm test`: pruebas de lógica.
 - `npm run lint`: revisar el código.
 - `npm run build`: comprobar tipos y compilar.
 - `npm run preview`: ver lo compilado.
-- `npm run build-storybook`: compilar Storybook.
+- `npm run checks`: los cinco checks y el estado de los componentes ([ADR-010](docs/adr/010-estado-de-componentes.md)); usa Google Chrome.
 - `npm run tokens`: generar los estilos; con `-- --check`, solo comprobar.
 - `npm run contrast`: informe de contraste; con `-- --check`, solo comprobar.
 - `npm run figma-map`: mapa de props en Figma; con `-- --check`, solo comprobar.
@@ -115,5 +115,5 @@ Las de cada componente están en `guidelines` y `content` de su contrato; las de
 
 ## Mantenimiento
 
-- Lo que se crea o cambia se actualiza en la misma PR en su propio archivo: el contrato, los tokens, `docs/componentes.md`, la skill o el ADR.
+- Lo que se crea o cambia se actualiza en la misma PR en su propio archivo: el contrato, los tokens, `docs/revisiones.json`, la skill o el ADR.
 - En este archivo solo se añade una línea en «Dónde está cada cosa» si hay un archivo nuevo, y una fila en «Decisiones» si hay un ADR nuevo (si cambia su estado, se actualiza la fila). Nunca se copia aquí lo que ya está en otro archivo.

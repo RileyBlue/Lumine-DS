@@ -8,9 +8,10 @@ document.documentElement.lang = 'es'
 
 const preview: Preview = {
   parameters: {
-    // Cada historia muestra sus fallos en el panel Accessibility. 'todo' avisa sin hacer fallar nada.
+    // Cada historia muestra sus fallos en el panel Accessibility. Con 'error', además hacen fallar
+    // `npm run checks`.
     a11y: {
-      test: 'todo',
+      test: 'error',
       config: {
         rules: [
           {

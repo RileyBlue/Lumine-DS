@@ -107,16 +107,16 @@ En el segundo caso, dilo en la PR: queda un paso pendiente.
 
 ### 10. Documentación y PR
 
-En `docs/componentes.md`, añade la fila con el issue en `Aprobación`. Marca solo lo comprobado: `Accesibilidad` pide las cinco reglas, incluida la escucha con VoiceOver de una persona, y `Figma` queda en «—» hasta que esté allí.
+Añade el componente a `docs/revisiones.json`, con la dirección de su issue en `approval`, `voiceOver` en `null` hasta que una persona lo escuche (entonces, la fecha) y `deprecated` en `false`. `docs/componentes.md` no se edita: lo genera `npm run checks`, que calcula el estado ([ADR-010](../../../docs/adr/010-estado-de-componentes.md)).
 
-Antes de terminar pasan el comando 1 del ADR-001 (sin líneas nuevas), el comando 3 del ADR-003, `npm run tokens -- --check`, `npm run contrast -- --check`, `npm run figma-map -- --check`, `npm run lint`, `npm run build` y `npm test`. Completa la descripción de la PR con la plantilla y quítale el estado de borrador.
+Antes de terminar pasan el comando 1 del ADR-001 (sin líneas nuevas), el comando 3 del ADR-003, `npm run tokens -- --check`, `npm run contrast -- --check`, `npm run figma-map -- --check`, `npm run lint`, `npm run build`, `npm test` y `npm run checks`, y los archivos que genera van en la PR. Completa la descripción de la PR con la plantilla y quítale el estado de borrador.
 
 ## Resultado
 
 - El contrato, el componente, sus historias y su prueba, exportado en `index.ts`.
 - Los tokens nuevos y los archivos generados, si los hubo.
 - El componente en Figma, o el paso pendiente para después de fusionar.
-- La fila en `docs/componentes.md`.
+- La entrada en `docs/revisiones.json` y la fila que genera `npm run checks` en `docs/componentes.md`.
 - Una PR con la captura de la vista previa. Fusionarla lo decide una persona.
 
 ## Checklist
@@ -130,5 +130,5 @@ Antes de terminar pasan el comando 1 del ADR-001 (sin líneas nuevas), el comand
 - [ ] Está exportado en `src/components/index.ts`.
 - [ ] Se pasó `ds-a11y-checker` y lo pendiente está dicho.
 - [ ] Está en Figma, o la PR dice que falta y por qué.
-- [ ] `docs/componentes.md` marca solo lo comprobado.
+- [ ] `docs/revisiones.json` anota solo lo comprobado.
 - [ ] Pasan los comandos del paso 10.

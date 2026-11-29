@@ -117,6 +117,7 @@ Las filas y las columnas se agrupan igual, en niveles, uno por propiedad. Un boo
       "id": "…",
       "page": "Button",
       "file": "src/components/Button.tsx",
+      "syncedAt": "2026-01-31T18:00:00Z",
       "icons": ["Plus", "ArrowRight"],
       "properties": [
         { "order": 1, "name": "variant", "type": "VARIANT", "values": ["primary", "secondary", "outline", "ghost", "error"], "default": "primary" }
@@ -128,7 +129,8 @@ Las filas y las columnas se agrupan igual, en niveles, uno por propiedad. Un boo
 
 `icons` son los iconos de la página `Icons` que usa el componente en Figma.
 
-- La columna `Figma` de `docs/componentes.md`. La primera vez se añade después de `Contrato`.
+- `syncedAt`, la fecha y hora de esta ejecución, en cada componente que se pase, aunque no cambie nada más: desde ese commit se mira si el código ha vuelto a cambiar.
+- `npm run checks` pasa, y sus archivos generados van en la PR: ponen al día la columna `Figma` de `docs/componentes.md`.
 
 ## Checklist
 

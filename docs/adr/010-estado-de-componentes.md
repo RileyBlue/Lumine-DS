@@ -46,22 +46,24 @@ Para calcular el estado se pueden leer los resultados y los checklists de `evals
 
 ## Cómo se comprueba
 
-Hoy no hay un comando que calcule el estado: cada criterio se comprueba así.
+`npm run checks` ejecuta cinco checks (`raw-values`, `prop-map`, `contracts`, `accessibility` y `drift`), calcula el estado y genera [`docs/componentes.md`](../componentes.md). Que un componente sea `draft` no hace fallar el comando; que un check no pase, sí.
 
-| Qué | Cómo |
+| Qué | De dónde sale |
 | --- | --- |
-| 1. Contrato | Validar el contrato contra el esquema y comparar con él las props, las variantes y los estados del código |
-| 2. Historias y prueba | Leer las historias y la prueba, y ejecutar `npm test`. El puntero encima y el pulsado los pone el navegador: se revisan en la historia `Default`, y el foco, en `Keyboard` |
-| 3. Solo tokens | El comando 1 del [ADR-001](001-alcance.md) y el comando 3 del [ADR-003](003-clases-de-tokens.md) no devuelven líneas en sus archivos |
-| 4. Accesibilidad | Los checklists de [`docs/accesibilidad.md`](../accesibilidad.md), incluida la escucha con VoiceOver de una persona |
-| 5. Evals | Contar en `evals/resultados.json` los intentos desde `main`, revisados, de cada encargo que lo usa |
-| Figma | El checklist de la skill [`components-to-figma`](../../.claude/skills/components-to-figma/SKILL.md), leyendo el archivo de Figma |
+| 1. Contrato | El check `contracts`: esquema, props y valores iguales a los del código, tokens que existen, exportado y con prueba |
+| 2. Historias y prueba | Cada valor de `variant` y `size` y cada estado del contrato aparecen en alguna historia, hay historia `Keyboard` y prueba. El puntero encima y el pulsado los pone el navegador: se revisan en la historia principal |
+| 3. Solo tokens | El check `raw-values` |
+| 4. Accesibilidad | El check `accessibility` (contraste, historias `Keyboard` y complemento de accesibilidad) y la fecha de la escucha con VoiceOver en [`docs/revisiones.json`](../revisiones.json) |
+| 5. Evals | Los intentos desde `main`, revisados, de `evals/resultados.json` |
+| Figma | Está en `figma/components.json`, el check `drift` no le encuentra diferencias y ni su código ni su contrato han cambiado desde el commit en que se guardó así |
+
+Lo que sigue siendo de una persona: la escucha con VoiceOver, el resto de [`docs/accesibilidad.md`](../accesibilidad.md) que no se automatiza y la lectura del archivo de Figma con la skill [`components-to-figma`](../../.claude/skills/components-to-figma/SKILL.md). La escucha y `deprecated` se anotan en `docs/revisiones.json`, junto al issue que aprobó cada componente.
 
 ## Consecuencias
 
-- Mientras no exista un comando que lo calcule, el estado no se anota en ningún archivo.
-- Las marcas de `docs/componentes.md` siguen escribiéndose a mano y no son el estado. Adaptar esa tabla y las skills que la rellenan queda para otro cambio.
-- No está decidido dónde se marca `deprecated`. El esquema de los contratos no tiene un campo para ello.
-- `figma/components.json` no guarda de qué versión del código salió cada componente, así que ver si sigue alineado es una revisión manual.
+- `docs/componentes.md` se genera: no se edita a mano.
+- El check `drift` compara con lo guardado en la última sincronización, no con el archivo de Figma. Un cambio hecho solo en Figma no se detecta.
+- Cualquier cambio en el código o el contrato de un componente que está en Figma lo deja en `beta` hasta que se vuelve a pasar, aunque no cambie su aspecto.
+- La fecha de VoiceOver no caduca sola si el componente cambia.
 - Este ADR no dice cuándo caduca el resultado de un eval si el componente cambia después.
 - Al escribir este ADR, `Button`, `Dialog`, `Input`, `Switch` y `Toast` son `draft` por el criterio 5: [`03-cancelar-clase`](../../evals/prompts/03-cancelar-clase.md) acierta 1 de 5 y los demás encargos que los usan no se han pasado. `Button` y `Switch`, los únicos en Figma, no pueden ser `stable` todavía.

@@ -1,0 +1,35 @@
+name: Checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Checks del design system
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Todo el historial: el estado mira qué cambió desde que cada componente pasó a Figma.
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # El navegador con el que se ejecutan las historias.
+      - run: npx playwright install --with-deps chromium
+      # Cada paso se ejecuta aunque falle el anterior, para ver todos los fallos de una vez.
+      - run: npm run lint
+        if: ${{ !cancelled() }}
+      - run: npm run tokens -- --check
+        if: ${{ !cancelled() }}
+      - run: npm test
+        if: ${{ !cancelled() }}
+      - run: npm run build
+        if: ${{ !cancelled() }}
+      - run: npm run checks
+        if: ${{ !cancelled() }}

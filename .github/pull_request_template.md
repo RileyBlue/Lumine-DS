@@ -18,7 +18,7 @@ Reglas: [ADR-001](https://github.com/RileyBlue/Lumine-DS/blob/main/docs/adr/001-
 ### 2. Nada nuevo sin aprobación previa
 
 - [ ] Cada token nuevo enlaza su issue, y el issue tiene el comentario «Aprobado».
-- [ ] Cada componente nuevo enlaza su issue aprobado en `docs/componentes.md`.
+- [ ] Cada componente nuevo enlaza su issue aprobado en `docs/revisiones.json` (sale en `docs/componentes.md`).
 
 ### 3. Las pantallas usan componentes, no los imitan
 
@@ -43,5 +43,6 @@ En cada historia de Storybook de los componentes cambiados, según [la guía](ht
 
 ### Proyecto
 
+- [ ] `npm run checks` pasa y lo que genera está en la PR.
 - [ ] Si cambió `package.json`, se actualizó `package-lock.json`.
 - [ ] Si hay un ADR nuevo, está apuntado en `AGENTS.md`.
