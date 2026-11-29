@@ -1,0 +1,301 @@
+{
+  "history": [
+    {
+      "date": "2026-11-29",
+      "checks": {
+        "raw-values": {
+          "passed": true,
+          "problems": 0
+        },
+        "prop-map": {
+          "passed": true,
+          "problems": 0
+        },
+        "contracts": {
+          "passed": true,
+          "problems": 0
+        },
+        "accessibility": {
+          "passed": true,
+          "problems": 0
+        },
+        "drift": {
+          "passed": true,
+          "problems": 0
+        }
+      },
+      "summary": {
+        "draft": 5,
+        "beta": 3,
+        "stable": 0,
+        "deprecated": 0
+      },
+      "components": [
+        {
+          "name": "Badge",
+          "state": "beta",
+          "criteria": {
+            "contract": {
+              "ok": true,
+              "missing": []
+            },
+            "stories": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accessibility": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": true,
+              "missing": []
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "No está en Figma"
+            ]
+          }
+        },
+        {
+          "name": "Button",
+          "state": "draft",
+          "criteria": {
+            "contract": {
+              "ok": true,
+              "missing": []
+            },
+            "stories": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accessibility": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": false,
+              "missing": [
+                "02-perfil: hay 0 de 5 intentos desde main revisados",
+                "03-cancelar-clase: aciertan 1 de 5 intentos desde main; hacen falta 4 de 5"
+              ]
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": []
+          }
+        },
+        {
+          "name": "Card",
+          "state": "beta",
+          "criteria": {
+            "contract": {
+              "ok": true,
+              "missing": []
+            },
+            "stories": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accessibility": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": true,
+              "missing": []
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "No está en Figma"
+            ]
+          }
+        },
+        {
+          "name": "Dialog",
+          "state": "draft",
+          "criteria": {
+            "contract": {
+              "ok": true,
+              "missing": []
+            },
+            "stories": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accessibility": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": false,
+              "missing": [
+                "03-cancelar-clase: aciertan 1 de 5 intentos desde main; hacen falta 4 de 5",
+                "04-conocer-el-ds: hay 0 de 5 intentos desde main revisados"
+              ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "No está en Figma"
+            ]
+          }
+        },
+        {
+          "name": "Input",
+          "state": "draft",
+          "criteria": {
+            "contract": {
+              "ok": true,
+              "missing": []
+            },
+            "stories": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accessibility": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": false,
+              "missing": [
+                "02-perfil: hay 0 de 5 intentos desde main revisados"
+              ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "No está en Figma"
+            ]
+          }
+        },
+        {
+          "name": "Switch",
+          "state": "draft",
+          "criteria": {
+            "contract": {
+              "ok": true,
+              "missing": []
+            },
+            "stories": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accessibility": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": false,
+              "missing": [
+                "01-recordatorios: hay 0 de 5 intentos desde main revisados"
+              ]
+            }
+          },
+          "figma": {
+            "ok": true,
+            "missing": []
+          }
+        },
+        {
+          "name": "Textarea",
+          "state": "beta",
+          "criteria": {
+            "contract": {
+              "ok": true,
+              "missing": []
+            },
+            "stories": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accessibility": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": true,
+              "missing": []
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "No está en Figma"
+            ]
+          }
+        },
+        {
+          "name": "Toast",
+          "state": "draft",
+          "criteria": {
+            "contract": {
+              "ok": true,
+              "missing": []
+            },
+            "stories": {
+              "ok": true,
+              "missing": []
+            },
+            "tokens": {
+              "ok": true,
+              "missing": []
+            },
+            "accessibility": {
+              "ok": true,
+              "missing": []
+            },
+            "evals": {
+              "ok": false,
+              "missing": [
+                "04-conocer-el-ds: hay 0 de 5 intentos desde main revisados"
+              ]
+            }
+          },
+          "figma": {
+            "ok": false,
+            "missing": [
+              "No está en Figma"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

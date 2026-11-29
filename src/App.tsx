@@ -6,9 +6,11 @@ type Route = { path: string; label: string; Component: ComponentType }
 
 // Cada archivo de src/screens/ es una pantalla y se añade solo al menú.
 // El nombre del archivo es su dirección: src/screens/antes.tsx se abre en #/antes.
-const screenModules = import.meta.glob<{ default: ComponentType }>('./screens/*.tsx', {
-  eager: true,
-})
+// Sus historias y sus pruebas no son pantallas.
+const screenModules = import.meta.glob<{ default: ComponentType }>(
+  ['./screens/*.tsx', '!./screens/*.{stories,test}.tsx'],
+  { eager: true },
+)
 
 const screens: Route[] = Object.entries(screenModules)
   .map(([file, module]) => {
@@ -33,8 +35,8 @@ export default function App() {
   const route = routes.find((r) => r.path === path)
 
   return (
-    <div className="flex h-screen flex-col bg-white text-gray-900">
-      <header className="flex shrink-0 items-center gap-6 border-b border-gray-200 px-6 py-3">
+    <div className="flex h-screen flex-col bg-background-neutral text-text-neutral">
+      <header className="flex shrink-0 items-center gap-6 border-b border-border-neutral px-6 py-3">
         <a href="#/tailwind" className="text-lg font-semibold">
           Lumine-DS
         </a>
@@ -47,8 +49,8 @@ export default function App() {
               className={[
                 'rounded-full px-4 py-1.5 text-sm font-medium transition-colors',
                 r.path === path
-                  ? 'bg-rose-100 text-rose-800'
-                  : 'text-gray-600 hover:bg-gray-100',
+                  ? 'bg-background-brand-subtle text-text-brand'
+                  : 'text-text-neutral-subtle hover:bg-background-neutral-hover',
               ].join(' ')}
             >
               {r.label}
@@ -60,7 +62,7 @@ export default function App() {
         {route ? (
           <route.Component />
         ) : (
-          <p className="p-8 text-gray-600">
+          <p className="p-8 text-text-neutral-subtle">
             No existe la pantalla «{path}». Elige una del menú.
           </p>
         )}

@@ -1,0 +1,53 @@
+{
+  "voiceOverLog": "El 27 de noviembre de 2026, Riley Sainz escuchó en Storybook los botones, el encabezado y la zona inferior de `Card`, el mensaje de error de `Input` y los iconos, y se anunciaron como se esperaba. El mismo día revisó con VoiceOver `Dialog`, `Textarea` y `Toast`, y los aprobó. El 28 de noviembre de 2026 revisó `Switch` con VoiceOver y lo aprobó.",
+  "components": [
+    {
+      "name": "Badge",
+      "approval": "before-rule",
+      "voiceOver": "2026-11-27",
+      "deprecated": false
+    },
+    {
+      "name": "Button",
+      "approval": "before-rule",
+      "voiceOver": "2026-11-27",
+      "deprecated": false
+    },
+    {
+      "name": "Card",
+      "approval": "before-rule",
+      "voiceOver": "2026-11-27",
+      "deprecated": false
+    },
+    {
+      "name": "Dialog",
+      "approval": "https://github.com/RileyBlue/Lumine-DS/issues/51",
+      "voiceOver": "2026-11-27",
+      "deprecated": false
+    },
+    {
+      "name": "Input",
+      "approval": "before-rule",
+      "voiceOver": "2026-11-27",
+      "deprecated": false
+    },
+    {
+      "name": "Switch",
+      "approval": "https://github.com/RileyBlue/Lumine-DS/issues/70",
+      "voiceOver": "2026-11-28",
+      "deprecated": false
+    },
+    {
+      "name": "Textarea",
+      "approval": "https://github.com/RileyBlue/Lumine-DS/issues/50",
+      "voiceOver": "2026-11-27",
+      "deprecated": false
+    },
+    {
+      "name": "Toast",
+      "approval": "https://github.com/RileyBlue/Lumine-DS/issues/52",
+      "voiceOver": "2026-11-27",
+      "deprecated": false
+    }
+  ]
+}

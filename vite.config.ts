@@ -9,10 +9,10 @@ export default defineConfig({
     // `@/` es la carpeta src. Está también en tsconfig.app.json; Storybook lee este archivo.
     alias: { '@': '/src' },
   },
-  // `npm test`: las pruebas de lógica que están junto a cada componente.
+  // `npm test`: las pruebas de lógica que están junto a cada componente y las de los checks.
   test: {
     environment: 'jsdom',
-    include: ['src/**/*.test.tsx'],
+    include: ['src/**/*.test.tsx', 'scripts/**/*.test.mjs'],
     setupFiles: ['src/test/setup.ts'],
   },
   server: {

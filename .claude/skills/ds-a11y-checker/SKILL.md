@@ -17,7 +17,7 @@ Si piden solo revisar, se entrega el informe y no se cambia nada.
 
 - `docs/accesibilidad.md`.
 - De un componente: `src/components/<Componente>.tsx`, sus historias y pruebas, y su contrato en `contracts/` (`a11y`, `variants`, `states` y `composedOf`).
-- De una pantalla: `src/screens/<pantalla>.tsx` y los contratos de los componentes que usa.
+- De una pantalla: `src/screens/<pantalla>.tsx`, sus historias y los contratos de los componentes que usa. Toda pantalla tiene historias, con una `Keyboard`.
 - Para el contraste: `docs/tokens.md` (la clase de cada token), `tokens/tokens.json`, `tokens/contrast-pairs.json` y `docs/contraste.md`.
 - Para el teclado: `src/stories/keyboard.ts`.
 
@@ -99,8 +99,8 @@ Trabaja en una rama. Cada fallo se arregla donde nace: si está en un componente
 - `src/screens/antes.tsx` no se cambia, porque es la foto de partida ([ADR-001](../../../docs/adr/001-alcance.md)): solo se informa.
 - Si se puede, deja una prueba o un paso en la historia que falle si el problema vuelve.
 - Vuelve a revisar las reglas que el cambio pueda afectar y actualiza el informe.
-- Si queda algo sin arreglar en un componente marcado en la columna `Accesibilidad` de `docs/componentes.md`, quita la marca y di por qué.
-- Con cambios, pasan `npm run tokens -- --check`, `npm run contrast -- --check`, `npm run lint`, `npm run build` y `npm test`, y se abre una PR con el informe.
+- Si queda algo sin arreglar en un componente con fecha en `voiceOver` en `docs/revisiones.json` y los checks no lo detectan, ponla en `null` y di por qué.
+- Con cambios, pasan `npm run tokens -- --check`, `npm run contrast -- --check`, `npm run lint`, `npm run build`, `npm test` y `npm run checks`, y se abre una PR con el informe.
 
 ## Resultado
 

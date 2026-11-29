@@ -1,0 +1,343 @@
+{
+  "generatedAt": "2026-11-29",
+  "components": [
+    {
+      "name": "Badge",
+      "uses": [],
+      "usedBy": {
+        "components": [],
+        "screens": [
+          "antes"
+        ]
+      },
+      "appearances": 1,
+      "tokens": [
+        "component.badge.background.neutral.strong.default",
+        "component.badge.background.brand.subtle.default",
+        "component.badge.background.info.subtle.default",
+        "component.badge.background.success.subtle.default",
+        "component.badge.background.warning.subtle.default",
+        "component.badge.background.error.subtle.default",
+        "component.badge.text.neutral.default",
+        "component.badge.text.brand.default",
+        "component.badge.text.info.default",
+        "component.badge.text.success.default",
+        "component.badge.text.warning.default",
+        "component.badge.text.error.default",
+        "component.badge.icon.neutral.default",
+        "component.badge.icon.brand.default",
+        "component.badge.icon.info.default",
+        "component.badge.icon.success.default",
+        "component.badge.icon.warning.default",
+        "component.badge.icon.error.default",
+        "component.badge.radius",
+        "component.badge.padding-x.sm",
+        "component.badge.padding-x.md",
+        "component.badge.padding-y.sm",
+        "component.badge.padding-y.md",
+        "component.badge.gap.sm",
+        "component.badge.gap.md",
+        "component.badge.label.font-size.sm",
+        "component.badge.label.font-size.md",
+        "component.badge.label.line-height.sm",
+        "component.badge.label.line-height.md",
+        "component.badge.label.font-weight"
+      ]
+    },
+    {
+      "name": "Button",
+      "uses": [],
+      "usedBy": {
+        "components": [
+          "Dialog",
+          "Toast"
+        ],
+        "screens": [
+          "antes"
+        ]
+      },
+      "appearances": 4,
+      "tokens": [
+        "component.button.background.neutral.default",
+        "component.button.background.neutral.hover",
+        "component.button.background.neutral.pressed",
+        "component.button.background.neutral.disabled",
+        "component.button.background.brand.default",
+        "component.button.background.brand.hover",
+        "component.button.background.brand.pressed",
+        "component.button.background.brand.subtle.default",
+        "component.button.background.brand.subtle.hover",
+        "component.button.background.brand.subtle.pressed",
+        "component.button.background.error.default",
+        "component.button.background.error.hover",
+        "component.button.background.error.pressed",
+        "component.button.text.neutral.default",
+        "component.button.text.neutral.disabled",
+        "component.button.text.brand.default",
+        "component.button.text.brand.inverted.default",
+        "component.button.text.error.inverted.default",
+        "component.button.icon.neutral.default",
+        "component.button.icon.neutral.disabled",
+        "component.button.icon.brand.default",
+        "component.button.icon.brand.inverted.default",
+        "component.button.icon.error.inverted.default",
+        "component.button.border.neutral.strong.default",
+        "component.button.border.focus",
+        "component.button.border.focus-outer",
+        "component.button.border-width.default",
+        "component.button.border-width.focus",
+        "component.button.focus-offset",
+        "component.button.radius",
+        "component.button.padding-x.sm",
+        "component.button.padding-x.md",
+        "component.button.padding-x.lg",
+        "component.button.gap.sm",
+        "component.button.gap.md",
+        "component.button.gap.lg",
+        "component.button.label.font-size.sm",
+        "component.button.label.font-size.md",
+        "component.button.label.font-size.lg",
+        "component.button.label.line-height.sm",
+        "component.button.label.line-height.md",
+        "component.button.label.line-height.lg",
+        "component.button.label.font-weight"
+      ]
+    },
+    {
+      "name": "Card",
+      "uses": [],
+      "usedBy": {
+        "components": [],
+        "screens": []
+      },
+      "appearances": 0,
+      "tokens": [
+        "component.card.background.neutral.default",
+        "component.card.border.neutral.default",
+        "component.card.title.text.neutral.default",
+        "component.card.title.font-size",
+        "component.card.title.line-height",
+        "component.card.title.font-weight",
+        "component.card.description.text.neutral.subtle.default",
+        "component.card.description.font-size",
+        "component.card.description.line-height",
+        "component.card.description.font-weight",
+        "component.card.content.text.neutral.default",
+        "component.card.content.font-size",
+        "component.card.content.line-height",
+        "component.card.content.font-weight",
+        "component.card.footer.background.neutral.subtle.default",
+        "component.card.footer.border.neutral.default",
+        "component.card.footer.border-width.default",
+        "component.card.footer.padding-x",
+        "component.card.footer.padding-y",
+        "component.card.footer.gap",
+        "component.card.border-width.default",
+        "component.card.radius",
+        "component.card.elevation",
+        "component.card.padding",
+        "component.card.gap.sections",
+        "component.card.gap.header"
+      ]
+    },
+    {
+      "name": "Dialog",
+      "uses": [
+        "Button"
+      ],
+      "usedBy": {
+        "components": [],
+        "screens": []
+      },
+      "appearances": 0,
+      "tokens": [
+        "component.dialog.background.neutral.default",
+        "component.dialog.backdrop.background.neutral.overlay.default",
+        "component.dialog.title.text.neutral.default",
+        "component.dialog.title.font-size",
+        "component.dialog.title.line-height",
+        "component.dialog.title.font-weight",
+        "component.dialog.content.text.neutral.default",
+        "component.dialog.content.font-size",
+        "component.dialog.content.line-height",
+        "component.dialog.content.font-weight",
+        "component.dialog.footer.gap",
+        "component.dialog.radius",
+        "component.dialog.elevation",
+        "component.dialog.padding",
+        "component.dialog.gap.header",
+        "component.dialog.gap.sections"
+      ]
+    },
+    {
+      "name": "Input",
+      "uses": [],
+      "usedBy": {
+        "components": [],
+        "screens": [
+          "antes"
+        ]
+      },
+      "appearances": 1,
+      "tokens": [
+        "component.input.background.neutral.default",
+        "component.input.background.neutral.disabled",
+        "component.input.icon.neutral.subtle.default",
+        "component.input.icon.neutral.disabled",
+        "component.input.border.neutral.strong.default",
+        "component.input.border.error.default",
+        "component.input.border.focus",
+        "component.input.border.focus-outer",
+        "component.input.label.text.neutral.default",
+        "component.input.label.font-size",
+        "component.input.label.line-height",
+        "component.input.label.font-weight",
+        "component.input.field.text.neutral.default",
+        "component.input.field.text.neutral.disabled",
+        "component.input.field.font-size.sm",
+        "component.input.field.font-size.md",
+        "component.input.field.font-size.lg",
+        "component.input.field.line-height.sm",
+        "component.input.field.line-height.md",
+        "component.input.field.line-height.lg",
+        "component.input.field.font-weight",
+        "component.input.placeholder.text.neutral.subtle.default",
+        "component.input.message.text.neutral.subtle.default",
+        "component.input.message.text.error.default",
+        "component.input.message.font-size",
+        "component.input.message.line-height",
+        "component.input.message.font-weight",
+        "component.input.border-width.default",
+        "component.input.border-width.focus",
+        "component.input.focus-offset",
+        "component.input.radius",
+        "component.input.padding-x.sm",
+        "component.input.padding-x.md",
+        "component.input.padding-x.lg",
+        "component.input.gap.stack",
+        "component.input.gap.icon"
+      ]
+    },
+    {
+      "name": "Switch",
+      "uses": [],
+      "usedBy": {
+        "components": [],
+        "screens": []
+      },
+      "appearances": 0,
+      "tokens": [
+        "component.switch.track.background.neutral.default",
+        "component.switch.track.background.neutral.hover",
+        "component.switch.track.background.neutral.disabled",
+        "component.switch.track.background.brand.default",
+        "component.switch.track.background.brand.hover",
+        "component.switch.track.border.neutral.strong.default",
+        "component.switch.thumb.icon.neutral.default",
+        "component.switch.thumb.icon.neutral.disabled",
+        "component.switch.thumb.icon.brand.inverted.default",
+        "component.switch.text.neutral.default",
+        "component.switch.text.neutral.disabled",
+        "component.switch.border.focus",
+        "component.switch.border.focus-outer",
+        "component.switch.font-size",
+        "component.switch.line-height",
+        "component.switch.font-weight",
+        "component.switch.border-width.default",
+        "component.switch.border-width.focus",
+        "component.switch.focus-offset",
+        "component.switch.radius",
+        "component.switch.padding",
+        "component.switch.gap"
+      ]
+    },
+    {
+      "name": "Textarea",
+      "uses": [],
+      "usedBy": {
+        "components": [],
+        "screens": []
+      },
+      "appearances": 0,
+      "tokens": [
+        "component.textarea.background.neutral.default",
+        "component.textarea.background.neutral.disabled",
+        "component.textarea.border.neutral.strong.default",
+        "component.textarea.border.error.default",
+        "component.textarea.border.focus",
+        "component.textarea.border.focus-outer",
+        "component.textarea.label.text.neutral.default",
+        "component.textarea.label.font-size",
+        "component.textarea.label.line-height",
+        "component.textarea.label.font-weight",
+        "component.textarea.field.text.neutral.default",
+        "component.textarea.field.text.neutral.disabled",
+        "component.textarea.field.font-size.sm",
+        "component.textarea.field.font-size.md",
+        "component.textarea.field.font-size.lg",
+        "component.textarea.field.line-height.sm",
+        "component.textarea.field.line-height.md",
+        "component.textarea.field.line-height.lg",
+        "component.textarea.field.font-weight",
+        "component.textarea.placeholder.text.neutral.subtle.default",
+        "component.textarea.message.text.neutral.subtle.default",
+        "component.textarea.message.text.error.default",
+        "component.textarea.message.font-size",
+        "component.textarea.message.line-height",
+        "component.textarea.message.font-weight",
+        "component.textarea.border-width.default",
+        "component.textarea.border-width.focus",
+        "component.textarea.focus-offset",
+        "component.textarea.radius",
+        "component.textarea.padding-x.sm",
+        "component.textarea.padding-x.md",
+        "component.textarea.padding-x.lg",
+        "component.textarea.gap.stack",
+        "component.textarea.padding-y.sm",
+        "component.textarea.padding-y.md",
+        "component.textarea.padding-y.lg"
+      ]
+    },
+    {
+      "name": "Toast",
+      "uses": [
+        "Button"
+      ],
+      "usedBy": {
+        "components": [],
+        "screens": []
+      },
+      "appearances": 0,
+      "tokens": [
+        "component.toast.background.neutral.default",
+        "component.toast.border.info.default",
+        "component.toast.border.success.default",
+        "component.toast.border.warning.default",
+        "component.toast.border.error.default",
+        "component.toast.icon.info.default",
+        "component.toast.icon.success.default",
+        "component.toast.icon.warning.default",
+        "component.toast.icon.error.default",
+        "component.toast.text.neutral.default",
+        "component.toast.font-size",
+        "component.toast.line-height",
+        "component.toast.font-weight",
+        "component.toast.border-width.default",
+        "component.toast.radius",
+        "component.toast.elevation",
+        "component.toast.padding",
+        "component.toast.gap.icon"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "name": "antes",
+      "uses": [
+        "Badge",
+        "Button",
+        "Input"
+      ]
+    }
+  ]
+}

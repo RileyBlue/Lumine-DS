@@ -1,48 +1,70 @@
+<!-- Generado con `npm run checks`. No editar a mano: lo que anota una persona va en docs/revisiones.json. -->
+
 # Estado de los componentes
 
-Estas marcas recogen lo comprobado de cada componente. No son su estado (`draft`, `beta`, `stable` o
-`deprecated`), que se decide según el [ADR-010](https://github.com/RileyBlue/Lumine-DS/blob/main/docs/adr/010-estado-de-componentes.md).
+El estado (`draft`, `beta`, `stable` o `deprecated`) lo calcula `npm run checks` según el
+[ADR-010](https://github.com/RileyBlue/Lumine-DS/blob/main/docs/adr/010-estado-de-componentes.md).
 
-| Componente | Storybook | Solo tokens | Accesibilidad | Contrato | Figma | Aprobación |
-| --- | --- | --- | --- | --- | --- | --- |
-| Badge | ✅ | ✅ | ✅ | ✅ | — | Anterior a la regla |
-| Button | ✅ | ✅ | ✅ | ✅ | ✅ | Anterior a la regla |
-| Card | ✅ | ✅ | ✅ | ✅ | — | Anterior a la regla |
-| Dialog | ✅ | ✅ | ✅ | ✅ | — | [#51](https://github.com/RileyBlue/Lumine-DS/issues/51) |
-| Input | ✅ | ✅ | ✅ | ✅ | — | Anterior a la regla |
-| Switch | ✅ | ✅ | ✅ | ✅ | ✅ | [#70](https://github.com/RileyBlue/Lumine-DS/issues/70) |
-| Textarea | ✅ | ✅ | ✅ | ✅ | — | [#50](https://github.com/RileyBlue/Lumine-DS/issues/50) |
-| Toast | ✅ | ✅ | ✅ | ✅ | — | [#52](https://github.com/RileyBlue/Lumine-DS/issues/52) |
+| Componente | Estado | Contrato | Historias y prueba | Solo tokens | Accesibilidad | Evals | Figma | VoiceOver | Aprobación |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Badge | `beta` | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | 2026-11-27 | Anterior a la regla |
+| Button | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | 2026-11-27 | Anterior a la regla |
+| Card | `beta` | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | 2026-11-27 | Anterior a la regla |
+| Dialog | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | 2026-11-27 | [#51](https://github.com/RileyBlue/Lumine-DS/issues/51) |
+| Input | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | 2026-11-27 | Anterior a la regla |
+| Switch | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | 2026-11-28 | [#70](https://github.com/RileyBlue/Lumine-DS/issues/70) |
+| Textarea | `beta` | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | 2026-11-27 | [#50](https://github.com/RileyBlue/Lumine-DS/issues/50) |
+| Toast | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | 2026-11-27 | [#52](https://github.com/RileyBlue/Lumine-DS/issues/52) |
 
-**Solo tokens** significa que el color, la letra, el espaciado, el radio, el borde y la sombra del
-componente salen de sus tokens. Las alturas y los tamaños de icono no tienen token: usan la escala de
-Tailwind y las tallas de cada componente ([ADR-003](https://github.com/RileyBlue/Lumine-DS/blob/main/docs/adr/003-clases-de-tokens.md)). En `Input`, el hueco
-que deja el icono se calcula con dos tokens y el tamaño del icono. El ancho de `Dialog` es disposición y
-usa la escala de Tailwind. El icono de `Toast` mide 20 px, como en la talla `md`. En `Switch`, el ancho de la
-pista y el tamaño del círculo usan la escala de Tailwind.
+## Qué falta
 
-**Accesibilidad** significa que el componente pasa lo que le toca de las cinco reglas de la
-[guía de accesibilidad](https://github.com/RileyBlue/Lumine-DS/blob/main/docs/accesibilidad.md): contraste, teclado, nombre accesible, lectura con lector de pantalla y zona
-táctil. Se comprobó con la revisión de contraste, las historias `Keyboard`, el panel **Accessibility**,
-las comprobaciones del código y una revisión a mano. `Card` y `Badge` no se pueden pulsar, así que el
-nombre accesible y la zona táctil no les aplican.
+### Badge · beta
 
-**VoiceOver:** el 27 de noviembre de 2026, Riley Sainz escuchó en Storybook los botones, el
-encabezado y la zona inferior de `Card`, el mensaje de error de `Input` y los iconos, y se anunciaron
-como se esperaba. El mismo día revisó con VoiceOver `Dialog`, `Textarea` y `Toast`, y los aprobó.
-El 28 de noviembre de 2026 revisó `Switch` con VoiceOver y lo aprobó.
+- **Figma:** No está en Figma
 
-**Aprobación** enlaza el issue que aprobó el componente
-([ADR-001](https://github.com/RileyBlue/Lumine-DS/blob/main/docs/adr/001-alcance.md), principio 2). Los cuatro
-componentes anteriores a esa regla no lo necesitan.
+### Button · draft
 
-**Contrato** significa que el componente tiene su ficha en
-[`contracts/`](https://github.com/RileyBlue/Lumine-DS/tree/main/contracts), que cumple el esquema y que
-todos los tokens que nombra existen. Sus reglas de uso (`guidelines`)
-y de textos (`content`) están en cada ficha.
+- **Evals:** 02-perfil: hay 0 de 5 intentos desde main revisados
+- **Evals:** 03-cancelar-clase: aciertan 1 de 5 intentos desde main; hacen falta 4 de 5
 
-**Figma** significa que el componente está en el
-[archivo de Figma](https://www.figma.com/design/AnNYIBhMWsMimOzOKaTrEx/Lumine-DS) con las propiedades
-del [mapa](https://github.com/RileyBlue/Lumine-DS/blob/main/docs/figma-map.md), y que
-[`figma/components.json`](https://github.com/RileyBlue/Lumine-DS/blob/main/figma/components.json) guarda
-cómo quedó. El guion marca los que todavía no se han pasado.
+### Card · beta
+
+- **Figma:** No está en Figma
+
+### Dialog · draft
+
+- **Evals:** 03-cancelar-clase: aciertan 1 de 5 intentos desde main; hacen falta 4 de 5
+- **Evals:** 04-conocer-el-ds: hay 0 de 5 intentos desde main revisados
+- **Figma:** No está en Figma
+
+### Input · draft
+
+- **Evals:** 02-perfil: hay 0 de 5 intentos desde main revisados
+- **Figma:** No está en Figma
+
+### Switch · draft
+
+- **Evals:** 01-recordatorios: hay 0 de 5 intentos desde main revisados
+
+### Textarea · beta
+
+- **Figma:** No está en Figma
+
+### Toast · draft
+
+- **Evals:** 04-conocer-el-ds: hay 0 de 5 intentos desde main revisados
+- **Figma:** No está en Figma
+
+## Qué mira cada columna
+
+- **Contrato:** la ficha de [`contracts/`](https://github.com/RileyBlue/Lumine-DS/blob/main/contracts/contract.schema.json) cumple el esquema, coincide con las props del código, nombra tokens que existen, y el componente se exporta y tiene prueba.
+- **Historias y prueba:** hay historias de sus variantes, tallas y estados, historia `Keyboard` y prueba de lógica.
+- **Solo tokens:** el color, la letra, el espaciado, el radio, el borde y la sombra salen de sus tokens. Las alturas y los tamaños de icono no tienen token ([ADR-003](https://github.com/RileyBlue/Lumine-DS/blob/main/docs/adr/003-clases-de-tokens.md)).
+- **Accesibilidad:** pasan el contraste, las historias `Keyboard` y el complemento de accesibilidad, y una persona lo escuchó con VoiceOver ([guía](https://github.com/RileyBlue/Lumine-DS/blob/main/docs/accesibilidad.md)).
+- **Evals:** los encargos que lo usan aciertan al menos 4 de 5 veces desde `main`.
+- **Figma:** está en el [archivo de Figma](https://www.figma.com/design/AnNYIBhMWsMimOzOKaTrEx/Lumine-DS), sus propiedades y sus tokens coinciden con lo guardado y el código no ha cambiado después.
+- **Aprobación:** el issue que aprobó el componente ([ADR-001](https://github.com/RileyBlue/Lumine-DS/blob/main/docs/adr/001-alcance.md), principio 2). Los anteriores a esa regla no lo necesitan.
+
+## VoiceOver
+
+El 27 de noviembre de 2026, Riley Sainz escuchó en Storybook los botones, el encabezado y la zona inferior de `Card`, el mensaje de error de `Input` y los iconos, y se anunciaron como se esperaba. El mismo día revisó con VoiceOver `Dialog`, `Textarea` y `Toast`, y los aprobó. El 28 de noviembre de 2026 revisó `Switch` con VoiceOver y lo aprobó.
