@@ -74,7 +74,7 @@ Las de cada componente están en `guidelines` y `content` de su contrato; las de
 - `contracts/`: contrato de cada componente y su esquema.
 - `tokens/tokens.json`: los tokens; `tokens/README.md`, cómo se construyen y se usan.
 - `tokens/contrast-pairs.json`: colores que se comprueban entre sí.
-- `docs/componentes.md`: estado de cada componente.
+- `docs/componentes.md`: lo comprobado de cada componente; su estado se calcula ([ADR-010](docs/adr/010-estado-de-componentes.md)).
 - `docs/prop-map.md`: nombres de props y variantes.
 - `docs/accesibilidad.md`: reglas y checklists.
 - `docs/tokens.md`: clase de cada token (generado).

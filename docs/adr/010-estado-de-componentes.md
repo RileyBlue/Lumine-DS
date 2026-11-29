@@ -41,7 +41,7 @@ Para calcular el estado se pueden leer los resultados y los checklists de `evals
 ### Figma
 
 - Un componente está **alineado** cuando lo que hay en Figma coincide con lo que hoy dicen su código, su contrato y sus tokens ([ADR-008](008-fuente-de-verdad.md)).
-- Si el código cambia en algo que Figma muestra y Figma no se actualiza, vuelve a `beta`. Pasa también entre la fusión de un cambio de tokens que usa y la sincronización de Figma.
+- Si el código cambia y Figma no, vuelve a `beta`. Pasa también entre la fusión de un cambio de tokens que usa y la sincronización de Figma.
 - Si deja de cumplir alguno de los cinco criterios, es `draft`, esté o no en Figma.
 
 ## Cómo se comprueba
