@@ -79,6 +79,7 @@ Las de cada componente están en `guidelines` y `content` de su contrato; las de
 - `src/components/`: componentes, con sus historias y pruebas; `src/screens/`, pantallas; `src/styles/`, estilos generados desde los tokens.
 - `src/stories/`: páginas de Storybook y ayuda para las pruebas de teclado; `src/test/`, preparación de las pruebas.
 - `docs-site/`: web de documentación (tema, layout, plantillas, bloques, ui y páginas); `docs-web/`, lo que genera (no se edita).
+- Publicados: la web de documentación en https://rileysainz.com/Lumine-DS/docs/ y Storybook en https://rileysainz.com/Lumine-DS/.
 - `contracts/`: contrato de cada componente y su esquema.
 - `tokens/tokens.json`: los tokens; `tokens/README.md`, cómo se construyen y se usan; `tokens/contrast-pairs.json`, colores que se comprueban entre sí.
 - `docs/revisiones.json`: lo que anota una persona de cada componente (aprobación, VoiceOver y `deprecated`).
@@ -88,9 +89,8 @@ Las de cada componente están en `guidelines` y `content` de su contrato; las de
 - `docs/audit.md`: auditoría inicial; `docs/auditoria.md`, la de uso del DS (skill `ds-audit`); `docs/adr/`, decisiones.
 - `figma/`: reglas para convertir props y lo que quedó en Figma en la última sincronización.
 - `scripts/`: generadores de tokens, contraste y mapa de Figma, y el recuento de `ds-audit`; los checks, en `scripts/checks/`.
-- `.storybook/`: configuración de Storybook; `.claude/skills/`, tareas guiadas para el asistente.
+- `.storybook/`: configuración de Storybook; `.claude/skills/`, tareas guiadas para el asistente; `.github/`, plantilla de PR y lo que GitHub ejecuta solo; `package.json`, versiones y comandos.
 - `evals/`: pruebas para medir el acierto del asistente. Solo se lee para corregir, nunca al construir (salvo [ADR-009](docs/adr/009-datos-en-storybook.md), [ADR-010](docs/adr/010-estado-de-componentes.md) y [ADR-011](docs/adr/011-metricas-de-salud.md)).
-- `.github/`: plantilla de PR y lo que GitHub ejecuta solo; `package.json`: versiones y comandos.
 
 ## Comandos
 

@@ -25,6 +25,11 @@ Lumine-DS es el conjunto de decisiones y piezas de diseño que hacen que toda la
 
 La identidad visual sale del manual de identidad de la academia.
 
+## Documentación
+
+- [Web de documentación](https://rileysainz.com/Lumine-DS/docs/): cada componente con cuándo usarlo, sus props, sus tokens y su accesibilidad; los tokens de cada nivel y las métricas del design system. Se genera con `npm run docs` desde `docs-site/`.
+- [Storybook](https://rileysainz.com/Lumine-DS/): los componentes en vivo, con todas sus historias.
+
 ## Para quién es
 
 Para diseño y desarrollo. Hoy lo mantiene una sola persona, que cubre ambos roles.

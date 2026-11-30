@@ -27,7 +27,7 @@ Crea `docs-site/paginas/componentes/<nombre>.mdx`, la página de un componente e
 
 ### 1. Preparar
 
-1. Trabaja en una rama nueva desde `main` al día.
+1. Trabaja en una rama nueva desde `main` al día. Si vienes de `ds-component-creator`, en la rama y la PR del componente.
 2. Confirma el componente: tiene que tener contrato en `contracts/`. Si no lo tiene, para: primero va `ds-component-creator`.
 3. Mira si existe `docs-site/paginas/componentes/<nombre>.mdx`.
 
