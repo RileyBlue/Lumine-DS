@@ -2,11 +2,11 @@
 
 # Contraste
 
-446 parejas: 394 pasan, 0 no pasan y 52 están exentas.
+446 parejas: 381 pasan, 13 no pasan y 52 están exentas.
 
 | Regla | Tipo | Mínimo | Parejas | Pasan | No pasan | Exentas |
 | --- | --- | --- | --- | --- | --- | --- |
-| Texto que no es inverted, sobre los fondos claros. | text | 4.5:1 | 104 | 91 | 0 | 13 |
+| Texto que no es inverted, sobre los fondos claros. | text | 4.5:1 | 104 | 78 | 13 | 13 |
 | Texto inverted, sobre los fondos fuertes. | text | 4.5:1 | 60 | 60 | 0 | 0 |
 | Bordes, sobre los fondos claros. | ui | 3:1 | 117 | 91 | 0 | 26 |
 | Iconos como el texto: los que no son inverted sobre los fondos claros y los inverted sobre los fuertes. | ui | 3:1 | 164 | 151 | 0 | 13 |
@@ -20,7 +20,26 @@ Todos los textos, iconos y bordes semánticos entran en alguna regla.
 
 ## Parejas que no pasan
 
-Todas pasan.
+### color.text.neutral.subtle.default
+
+- Apunta a `primitive.color.gray.300`.
+- Lo usan: `component.input.placeholder.text.neutral.subtle.default`, `component.input.message.text.neutral.subtle.default`, `component.card.description.text.neutral.subtle.default`, `component.textarea.placeholder.text.neutral.subtle.default`, `component.textarea.message.text.neutral.subtle.default`.
+
+| Delante | Fondo | Contraste | Mínimo | Resultado |
+| --- | --- | --- | --- | --- |
+| `color.text.neutral.subtle.default` | `color.background.neutral.default` | 1.47:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.neutral.subtle.default` | 1.41:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.neutral.strong.default` | 1.19:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.neutral.hover` | 1.33:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.neutral.pressed` | 1.19:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.neutral.disabled` | 1.33:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.brand.subtle.default` | 1.24:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.brand.subtle.hover` | 1.05:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.brand.subtle.pressed` | 1.05:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.info.subtle.default` | 1.20:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.success.subtle.default` | 1.33:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.warning.subtle.default` | 1.28:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.error.subtle.default` | 1.20:1 | 4.5:1 | **No pasa** |
 
 ## Exentas
 
@@ -144,19 +163,19 @@ Los controles desactivados quedan fuera de los mínimos de contraste (docs/acces
 | `color.text.neutral.default` | `color.background.success.subtle.default` | 16.14:1 | 4.5:1 | Pasa |
 | `color.text.neutral.default` | `color.background.warning.subtle.default` | 15.46:1 | 4.5:1 | Pasa |
 | `color.text.neutral.default` | `color.background.error.subtle.default` | 14.53:1 | 4.5:1 | Pasa |
-| `color.text.neutral.subtle.default` | `color.background.neutral.default` | 7.56:1 | 4.5:1 | Pasa |
-| `color.text.neutral.subtle.default` | `color.background.neutral.subtle.default` | 7.24:1 | 4.5:1 | Pasa |
-| `color.text.neutral.subtle.default` | `color.background.neutral.strong.default` | 6.11:1 | 4.5:1 | Pasa |
-| `color.text.neutral.subtle.default` | `color.background.neutral.hover` | 6.87:1 | 4.5:1 | Pasa |
-| `color.text.neutral.subtle.default` | `color.background.neutral.pressed` | 6.11:1 | 4.5:1 | Pasa |
-| `color.text.neutral.subtle.default` | `color.background.neutral.disabled` | 6.87:1 | 4.5:1 | Pasa |
-| `color.text.neutral.subtle.default` | `color.background.brand.subtle.default` | 6.37:1 | 4.5:1 | Pasa |
-| `color.text.neutral.subtle.default` | `color.background.brand.subtle.hover` | 5.41:1 | 4.5:1 | Pasa |
-| `color.text.neutral.subtle.default` | `color.background.brand.subtle.pressed` | 5.41:1 | 4.5:1 | Pasa |
-| `color.text.neutral.subtle.default` | `color.background.info.subtle.default` | 6.19:1 | 4.5:1 | Pasa |
-| `color.text.neutral.subtle.default` | `color.background.success.subtle.default` | 6.87:1 | 4.5:1 | Pasa |
-| `color.text.neutral.subtle.default` | `color.background.warning.subtle.default` | 6.59:1 | 4.5:1 | Pasa |
-| `color.text.neutral.subtle.default` | `color.background.error.subtle.default` | 6.19:1 | 4.5:1 | Pasa |
+| `color.text.neutral.subtle.default` | `color.background.neutral.default` | 1.47:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.neutral.subtle.default` | 1.41:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.neutral.strong.default` | 1.19:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.neutral.hover` | 1.33:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.neutral.pressed` | 1.19:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.neutral.disabled` | 1.33:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.brand.subtle.default` | 1.24:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.brand.subtle.hover` | 1.05:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.brand.subtle.pressed` | 1.05:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.info.subtle.default` | 1.20:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.success.subtle.default` | 1.33:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.warning.subtle.default` | 1.28:1 | 4.5:1 | **No pasa** |
+| `color.text.neutral.subtle.default` | `color.background.error.subtle.default` | 1.20:1 | 4.5:1 | **No pasa** |
 | `color.text.brand.default` | `color.background.neutral.default` | 8.76:1 | 4.5:1 | Pasa |
 | `color.text.brand.default` | `color.background.neutral.subtle.default` | 8.40:1 | 4.5:1 | Pasa |
 | `color.text.brand.default` | `color.background.neutral.strong.default` | 7.09:1 | 4.5:1 | Pasa |
