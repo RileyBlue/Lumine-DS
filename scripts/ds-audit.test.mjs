@@ -114,10 +114,12 @@ describe('hallazgos', () => {
     expect(validate([], data, readFile)[0]).toContain('Dialog')
   })
 
-  it('el resumen cuenta por gravedad y no guarda los textos', () => {
+  it('el resumen cuenta por gravedad, guarda qué pasa y dónde se usa cada componente, no el arreglo', () => {
     const entry = summary(data, [finding], '2026-01-02', 'abc')
     expect(entry.findings).toEqual({ critical: 0, warning: 1, info: 0 })
-    expect(entry.items[0]).not.toHaveProperty('problem')
+    expect(entry.items[0].problem).toBe('p')
+    expect(entry.items[0]).not.toHaveProperty('fix')
+    expect(entry.components[1]).toMatchObject({ name: 'Dialog', appearances: 0, screens: [] })
   })
 
   it('compara con la auditoría de otro día aunque las líneas se muevan', () => {

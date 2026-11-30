@@ -322,7 +322,19 @@ export function summary(data, items, date, commit) {
     grades: grades(data, items),
     findings: Object.fromEntries(SEVERITIES.map((id) => [id, items.filter((item) => item.severity === id).length])),
     screens: data.screens.map(({ name, ds, handmade, percent }) => ({ name, ds, handmade, percent })),
-    items: items.map(({ component, piece, category, severity, friction, file, line, code }) => ({
+    // Dónde se usa cada componente: lo enseña la página Datos/Uso.
+    components: data.components.map((component) => ({
+      name: component.name,
+      scope: component.scope,
+      appearances: component.appearances ?? 0,
+      inScreens: component.inScreens ?? 0,
+      insideComponents: component.insideComponents ?? 0,
+      places: component.places ?? [],
+      screens: component.screens,
+      containedBy: component.containedBy ?? [],
+    })),
+    // Sin `fix`: el arreglo está en docs/auditoria.md.
+    items: items.map(({ component, piece, category, severity, friction, file, line, code, problem }) => ({
       component,
       ...(piece && { piece }),
       category,
@@ -331,6 +343,7 @@ export function summary(data, items, date, commit) {
       file,
       line,
       code,
+      problem,
     })),
   }
 }
