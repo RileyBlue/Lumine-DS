@@ -1,7 +1,7 @@
 // Bloque DelContrato: un campo del contrato de un componente, leído de contracts/ al compilar.
 import type { ReactNode } from 'react'
 import { Card } from '@/components'
-import { Lista, Numero, Pendiente, Tabla, Texto, cell, subtle } from '../sitio/piezas'
+import { Lista, Numero, Pendiente, Tabla, Texto, cell, subtle } from '../layout/piezas'
 import {
   a11yRule,
   agentsMd,

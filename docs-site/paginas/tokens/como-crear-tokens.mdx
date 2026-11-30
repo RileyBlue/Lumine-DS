@@ -1,0 +1,11 @@
+import { Banner, Seccion, enlacesDesde } from '@docs/bloques'
+import Readme from '../../../tokens/README.md'
+
+export const titulo = 'Cómo crear tokens'
+export const orden = 1
+
+<Banner titulo="Cómo crear tokens">Las reglas para crear un token nuevo, leídas de tokens/README.md.</Banner>
+
+<Seccion titulo="Del manual de tokens">
+  <Readme components={{ ...props.components, h1: () => null, a: enlacesDesde('tokens/') }} />
+</Seccion>

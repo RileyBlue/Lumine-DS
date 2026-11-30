@@ -1,0 +1,14 @@
+import { Banner, Metrica, Seccion } from '@docs/bloques'
+
+export const titulo = 'Estado de los componentes'
+export const orden = 1
+
+<Banner titulo="Estado de los componentes">Cuántos componentes están listos para usarse.</Banner>
+
+<Seccion titulo="Hoy y cómo ha cambiado">
+  <Metrica metrica="estado" />
+</Seccion>
+
+<Seccion titulo="Qué mira">
+  El estado de cada componente lo calcula `npm run checks` según el [ADR-010](https://github.com/RileyBlue/Lumine-DS/blob/main/docs/adr/010-estado-de-componentes.md): `beta` cuando cumple sus cinco criterios y `stable` cuando además está alineado con Figma. La nota es la parte de los componentes sin retirar que están en `beta` o `stable`: tener más componentes no la sube. El detalle de cada uno está en su ficha técnica.
+</Seccion>

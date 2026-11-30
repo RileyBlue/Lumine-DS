@@ -31,7 +31,7 @@ jobs:
         if: ${{ !cancelled() }}
       - run: npm run build
         if: ${{ !cancelled() }}
-      - run: npm run build-docs
+      - run: npm run docs
         if: ${{ !cancelled() }}
       - run: npm run checks
         if: ${{ !cancelled() }}

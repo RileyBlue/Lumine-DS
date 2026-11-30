@@ -1,11 +1,11 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@/fonts'
-import './estilos.css'
-import { Sitio } from './Sitio'
+import './tema/estilos.css'
+import { Layout } from './layout/Layout'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Sitio />
+    <Layout />
   </StrictMode>,
 )

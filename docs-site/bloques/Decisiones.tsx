@@ -2,7 +2,7 @@
 // Los que lo nombran salen solos, con la frase que lo nombra. Los que le afectan sin nombrarlo, como
 // las reglas para todos los componentes, se pasan en `tambien` con el porqué escrito en la página.
 import { Badge, type BadgeVariant } from '@/components'
-import { Lista, Pendiente, Texto, subtle } from '../sitio/piezas'
+import { Lista, Pendiente, Texto, subtle } from '../layout/piezas'
 import { GITHUB, adrInfo, adrs, mentions } from './datos'
 
 const statusVariants: Record<string, BadgeVariant> = {

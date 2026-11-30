@@ -1,0 +1,14 @@
+import { Banner, Metrica, Seccion } from '@docs/bloques'
+
+export const titulo = 'Evals'
+export const orden = 4
+
+<Banner titulo="Evals">Cuántas veces acierta Claude con Lumine-DS al hacer un encargo.</Banner>
+
+<Seccion titulo="Hoy y cómo ha cambiado">
+  <Metrica metrica="evals" />
+</Seccion>
+
+<Seccion titulo="Qué mira">
+  Solo cuentan los intentos desde `main` que revisó una persona, entre todos los previstos (cinco por encargo). Un intento sin pasar no cuenta como acierto. Los recuentos salen de `evals/resultados.json` ([ADR-011](https://github.com/RileyBlue/Lumine-DS/blob/main/docs/adr/011-metricas-de-salud.md)).
+</Seccion>

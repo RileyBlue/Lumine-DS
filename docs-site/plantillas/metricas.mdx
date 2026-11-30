@@ -1,0 +1,19 @@
+{/*
+  Plantilla de una página de métricas. Se copia en docs-site/paginas/metricas/<metrica>.mdx.
+  Cambia [Título], [Frase] y [metrica] (una de docs-site/bloques/metricas.ts). Metrica lee
+  metrics/metrics.json al compilar: no se copia ningún valor.
+*/}
+import { Banner, Metrica, Seccion } from '@docs/bloques'
+
+export const titulo = '[Título]'
+export const orden = 0
+
+<Banner titulo="[Título]">[Frase que dice qué mide.]</Banner>
+
+<Seccion titulo="Hoy y cómo ha cambiado">
+  <Metrica metrica="[metrica]" />
+</Seccion>
+
+<Seccion titulo="Qué mira">
+  [Qué tiene en cuenta, de dónde sale y qué no mide.]
+</Seccion>

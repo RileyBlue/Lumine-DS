@@ -1,6 +1,6 @@
 # Bloques del sitio de documentación
 
-Cada bloque lee sus datos de los archivos del repositorio al compilar el sitio (`npm run build-docs`) y los pinta. Nada se copia en las páginas: si cambia un contrato o un token, la página cambia en la siguiente publicación. Lo que falta se marca como pendiente.
+Cada bloque lee sus datos de los archivos del repositorio al generar la web (`npm run docs`) y los pinta. Nada se copia en las páginas: si cambia un contrato o un token, la página cambia en la siguiente publicación. Lo que falta se marca como pendiente.
 
 Se importan desde `@docs/bloques`. Usan los componentes y los tokens de Lumine-DS ([ADR-013](../../docs/adr/013-sitio-de-documentacion.md)).
 
@@ -12,13 +12,18 @@ Se importan desde `@docs/bloques`. Usan los componentes y los tokens de Lumine-D
 | `Decisiones` | Los ADR que afectan al componente, con su estado: solos los que lo nombran, y en `tambien` los que se le pasan con en qué le afectan | `docs/adr/` | Página de componente |
 | `FichaTecnica` | El estado, cada criterio, el teclado, la alineación con Figma, los enlaces, el import, qué usa y quién lo usa | `metrics/metrics.json`, `figma/components.json`, `docs/relaciones.json` y el contrato | Página de componente |
 | `TablaDeTokens` | Los tokens de un `nivel` (`primitive`, `semantic` o `component`), o de un `grupo` dentro de él: cada token, su valor, su descripción, su clase de Tailwind y una muestra | `tokens/tokens.json` y `docs/tokens.md` | Páginas de tokens |
+| `GaleriaDeComponentes` | Una vista previa de cada componente (su historia `Default`, sin los paneles de Storybook) con su nombre, que lleva a su página | Los contratos de `contracts/` y las historias de `src/components/` | Página «Todos los componentes» |
 | `Metrica` | Una cifra de `metricas.ts` (como `estado`, `fallos` o `marca`): su valor de hoy, cómo se calcula y una barra por día | `metrics/metrics.json` | Páginas de métricas |
 
 Además, desde el mismo sitio:
 
+- `Banner`: el título de la página y una frase que la presenta.
 - `Seccion`: una tarjeta con el título de la sección.
 - `Pendiente`: un dato que falta, con lo que falta.
 - `Lista`: una lista con viñetas.
+- `enlacesDesde`: para enseñar un `.md` del repositorio, abre sus enlaces relativos en GitHub.
+
+Estas piezas y la estructura común están en `docs-site/layout/`; los tokens propios de la web, en `docs-site/tema/`; y los componentes de shadcn/ui, en `docs-site/ui/`.
 
 ## Cómo se usan
 
@@ -34,5 +39,5 @@ La página completa de un componente sale de `docs-site/plantillas/componente.md
 
 ## Dónde se ven
 
-- En local: `npm run docs` abre el sitio en `http://localhost:5180`. El ejemplo en vivo carga el Storybook de `npm run storybook`.
+- En local: `npm run docs:dev` abre la web en `http://localhost:4000` y Storybook en `http://localhost:6006`, que es el que cargan los ejemplos en vivo. `npm run docs` genera la web en `docs-web/`.
 - Publicado: en `docs/`, dentro del Storybook publicado (https://rileysainz.com/Lumine-DS/docs/). El ejemplo en vivo carga ese mismo Storybook.

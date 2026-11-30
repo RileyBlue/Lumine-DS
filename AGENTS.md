@@ -8,7 +8,7 @@ Lumine-DS es el design system de Lumine, la plataforma escolar interna de la aca
 
 ## Tecnología
 
-- React con TypeScript y Vite; Tailwind para los estilos y Tabler Icons para los iconos. Ninguna librería de componentes: se crean desde cero.
+- React con TypeScript y Vite; Tailwind para los estilos y Tabler Icons para los iconos. Ninguna librería de componentes: se crean desde cero, salvo en docs-site/, según el ADR-014.
 - Storybook para revisar los componentes; Vitest con Testing Library para sus pruebas. Node 22, la misma versión que usa GitHub: con Node 20.14, Storybook no arranca.
 
 ## Cómo trabajamos
@@ -37,6 +37,7 @@ Lumine-DS es el design system de Lumine, la plataforma escolar interna de la aca
 | [ADR-011 · Cifras de salud](docs/adr/011-metricas-de-salud.md) | Los checks guardan por fecha las notas de las páginas `Datos/` | Aceptado |
 | [ADR-012 · Autorreparación](docs/adr/012-autorreparacion.md) | Qué arregla Claude solo cuando falla un check y qué decide una persona | Aceptado |
 | [ADR-013 · Sitio de documentación](docs/adr/013-sitio-de-documentacion.md) | La documentación vive en `docs-site/` y sus bloques leen los datos del repositorio | Aceptado |
+| [ADR-014 · shadcn/ui en la documentación](docs/adr/014-shadcn-en-la-documentacion.md) | shadcn/ui y Radix, solo en `docs-site/` y solo si Lumine-DS no tiene el componente | Aceptado |
 
 ## Antes de escribir código
 
@@ -75,10 +76,9 @@ Las de cada componente están en `guidelines` y `content` de su contrato; las de
 
 ## Dónde está cada cosa
 
-- `src/components/`: componentes, con sus historias y pruebas; `src/screens/`, pantallas.
-- `src/styles/`: estilos generados desde los tokens.
+- `src/components/`: componentes, con sus historias y pruebas; `src/screens/`, pantallas; `src/styles/`, estilos generados desde los tokens.
 - `src/stories/`: páginas de Storybook y ayuda para las pruebas de teclado; `src/test/`, preparación de las pruebas.
-- `docs-site/`: sitio de documentación: páginas, plantillas y bloques que leen los datos del repositorio.
+- `docs-site/`: web de documentación (tema, layout, plantillas, bloques, ui y páginas); `docs-web/`, lo que genera (no se edita).
 - `contracts/`: contrato de cada componente y su esquema.
 - `tokens/tokens.json`: los tokens; `tokens/README.md`, cómo se construyen y se usan; `tokens/contrast-pairs.json`, colores que se comprueban entre sí.
 - `docs/revisiones.json`: lo que anota una persona de cada componente (aprobación, VoiceOver y `deprecated`).
@@ -95,10 +95,10 @@ Las de cada componente están en `guidelines` y `content` de su contrato; las de
 ## Comandos
 
 - `npm run dev`: abrir la aplicación; `npm run preview`, ver lo compilado.
-- `npm run storybook`: ver los componentes; `npm run build-storybook`, compilarlo. Lo mismo con el sitio de documentación: `npm run docs` y `npm run build-docs`.
+- `npm run storybook`: ver los componentes; `npm run build-storybook`, compilarlo. `npm run docs`, generar la web de documentación en `docs-web/`; `npm run docs:dev`, abrirla con Storybook.
 - `npm test`: pruebas de lógica; `npm run lint`, revisar el código.
 - `npm run build`: comprobar tipos y compilar.
-- `npm run checks`: los cinco checks y el estado de los componentes ([ADR-010](docs/adr/010-estado-de-componentes.md)); usa Google Chrome.
+- `npm run checks`: los seis checks y el estado de los componentes ([ADR-010](docs/adr/010-estado-de-componentes.md)); usa Google Chrome.
 - `npm run tokens`: generar los estilos; con `-- --check`, solo comprobar.
 - `npm run contrast` (informe de contraste) y `npm run figma-map` (mapa de props en Figma); con `-- --check`, solo comprobar.
 

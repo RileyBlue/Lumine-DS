@@ -572,6 +572,11 @@
           "passed": true,
           "problems": 0,
           "distinct": 0
+        },
+        "docs-libraries": {
+          "passed": true,
+          "problems": 0,
+          "distinct": 0
         }
       },
       "summary": {
@@ -869,8 +874,8 @@
         },
         "ai": {
           "score": 9.4,
-          "passed": 198,
-          "total": 202
+          "passed": 200,
+          "total": 204
         }
       },
       "audit": {
@@ -1214,8 +1219,8 @@
           {
             "id": "agents",
             "name": "AGENTS.md",
-            "passed": 69,
-            "total": 69,
+            "passed": 71,
+            "total": 71,
             "missing": []
           },
           {

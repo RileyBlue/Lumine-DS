@@ -1,7 +1,7 @@
 // Bloque FichaTecnica: el estado del componente, sus enlaces, su import y quién lo usa.
 import { Badge, Card, type BadgeVariant } from '@/components'
 import type { CriterionId, State, StatusEntry } from '@/stories/ComponentStatusPage'
-import { Lista, Pendiente, Tabla, cell, subtle } from '../sitio/piezas'
+import { Lista, Pendiente, Tabla, cell, subtle } from '../layout/piezas'
 import { GITHUB, STORYBOOK, contractOf, figmaComponents, kebab, metrics, relations, storiesOf, storyInfo } from './datos'
 
 const stateVariants: Record<State, BadgeVariant> = {

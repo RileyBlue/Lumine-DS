@@ -1,5 +1,5 @@
 // Bloque TokensDelComponente: cada token del contrato, el semántico al que apunta y el primitivo del que sale.
-import { Pendiente, Tabla, cell, subtle } from '../sitio/piezas'
+import { Pendiente, Tabla, cell, subtle } from '../layout/piezas'
 import { contractOf, listTokens, showValue, tokenChain, tokenClasses, tokenTree, tokensDoc, type Token } from './datos'
 import { Muestra } from './Muestra'
 

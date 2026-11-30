@@ -1,7 +1,31 @@
+import { Banner } from '@docs/bloques'
+import { Card } from '@/components'
+
 export const titulo = 'Portada'
 
-<h1 className="text-display">Lumine-DS</h1>
+<Banner titulo="Lumine-DS">El design system de la plataforma escolar de la academia de ballet Lumine.</Banner>
 
-El design system de la plataforma escolar de la academia de ballet Lumine. Cada página de componente se hace con la skill `create-documentation` y lee sus datos de los contratos, los tokens y las métricas del repositorio: nada se copia a mano.
+<ul aria-label="Secciones" className="grid gap-docs-dentro sm:grid-cols-2">
+  <li>
+    <Card title="Componentes" headingLevel={2} footer={<a href="#/componentes/todos" className="text-text-brand underline">Ver los componentes</a>}>
+      Cada componente, en vivo, con cuándo usarlo, sus props, sus tokens y su accesibilidad.
+    </Card>
+  </li>
+  <li>
+    <Card title="Tokens" headingLevel={2} footer={<a href="#/tokens/como-crear-tokens" className="text-text-brand underline">Ver los tokens</a>}>
+      Cómo se crea un token y los de cada nivel: primitivos, semánticos y de componente.
+    </Card>
+  </li>
+  <li>
+    <Card title="Estado de los componentes" headingLevel={2} footer={<a href="#/metricas/estado-de-los-componentes" className="text-text-brand underline">Ver el estado</a>}>
+      Qué componentes están listos para usarse, según lo que comprueba `npm run checks`.
+    </Card>
+  </li>
+  <li>
+    <Card title="Métricas" headingLevel={2} footer={<a href="#/metricas/accesibilidad" className="text-text-brand underline">Ver las métricas</a>}>
+      Cómo está el design system y cómo ha cambiado: accesibilidad, Figma, evals y más.
+    </Card>
+  </li>
+</ul>
 
-Los componentes, uno por uno y en vivo, están también en [Storybook](https://rileysainz.com/Lumine-DS/).
+Los datos de cada página se leen de los contratos, los tokens y las métricas del repositorio cada vez que se genera la web: nada se copia a mano.
