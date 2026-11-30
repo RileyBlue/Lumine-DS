@@ -48,8 +48,44 @@ export interface Entry {
   }
 }
 
+export type Grade = 'A' | 'B' | 'C' | 'D' | 'E' | 'F'
+export type GradeId = 'usage' | 'handmade' | 'tokens' | 'rules' | 'duplicates' | 'global'
+export type Severity = 'critical' | 'warning' | 'info'
+export type Friction = 'docs' | 'api' | 'missing'
+
+/** Un resumen de la skill ds-audit (scripts/ds-audit.mjs), uno por fecha. */
+export interface UsageAudit {
+  date: string
+  commit: string
+  grades: Record<GradeId, Grade | null>
+  findings: Record<Severity, number>
+  screens: { name: string; ds: number; handmade: number; percent: number | null }[]
+  components?: {
+    name: string
+    scope: 'general' | 'specific' | null
+    appearances: number
+    inScreens: number
+    insideComponents: number
+    places: string[]
+    screens: string[]
+    containedBy: string[]
+  }[]
+  items: {
+    component: string | null
+    piece?: string
+    category: GradeId
+    severity: Severity
+    friction: Friction
+    file: string
+    line: number
+    code: string
+    problem?: string
+  }[]
+}
+
 export interface Metrics {
   auditBaseline?: { date: string; commit: string; total: number; frozen: number }
+  dsAudit?: UsageAudit[]
   history: Entry[]
 }
 

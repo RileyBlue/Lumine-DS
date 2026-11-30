@@ -1,7 +1,7 @@
 # Auditoría de uso del design system
 
 - **Fecha:** 30 de noviembre de 2026
-- **Código auditado:** commit `a15aa40`
+- **Código auditado:** commit `62bf217`
 - **Checks:** los cinco de `npm run checks` pasan.
 - **Se miró:** [`src/screens/`](../src/screens/) y [`src/components/`](../src/components/). Hay una sola pantalla, [`antes`](../src/screens/antes.tsx), que es la foto de partida y no se cambia ([ADR-001](adr/001-alcance.md)).
 - **Quedó fuera:** `src/App.tsx`, `src/TailwindPage.tsx` y las páginas de `src/stories/`. Las historias solo se leyeron para las reglas de uso.
@@ -56,7 +56,19 @@ Las tres notas A salen de revisar muy poco código de pantallas: una sola.
 
 ## Comparación con la auditoría anterior
 
-No hay ninguna anterior hecha con esta skill: esta es la primera y sirve de punto de partida. La [auditoría inicial](audit.md) es otra cosa, no pone notas y no se compara con esta.
+La anterior es del mismo día, sobre el commit `a15aa40`. Entre las dos no cambió nada en `src/`, `contracts/`, `tokens/` ni `docs/prop-map.md`.
+
+| | Anterior (`a15aa40`) | Ahora (`62bf217`) |
+| --- | --- | --- |
+| Notas | Uso E · A mano D · Tokens A · Reglas A · Duplicados A · **Global C** | Iguales |
+| Hallazgos | 0 críticos, 8 avisos, 3 info | Iguales |
+| `antes` | 44 % | 44 % |
+
+- **Nuevos:** ninguno.
+- **Resueltos:** ninguno.
+- **Siguen:** los 11.
+
+Como el resumen se guarda uno por fecha, el de hoy sustituye en `metrics/metrics.json` al anterior, que era idéntico. La [auditoría inicial](audit.md) es otra cosa y no se compara con esta.
 
 ## Uso por pantalla
 

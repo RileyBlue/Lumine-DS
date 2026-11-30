@@ -8,7 +8,7 @@
   "dsAudit": [
     {
       "date": "2026-11-30",
-      "commit": "a15aa40",
+      "commit": "62bf217",
       "grades": {
         "usage": "E",
         "handmade": "D",
@@ -30,6 +30,106 @@
           "percent": 44
         }
       ],
+      "components": [
+        {
+          "name": "Badge",
+          "scope": "general",
+          "appearances": 1,
+          "inScreens": 1,
+          "insideComponents": 0,
+          "places": [
+            "src/screens/antes.tsx:68"
+          ],
+          "screens": [
+            "antes"
+          ],
+          "containedBy": []
+        },
+        {
+          "name": "Button",
+          "scope": "general",
+          "appearances": 4,
+          "inScreens": 2,
+          "insideComponents": 2,
+          "places": [
+            "src/components/Dialog.tsx:52",
+            "src/components/Toast.tsx:88",
+            "src/screens/antes.tsx:55",
+            "src/screens/antes.tsx:94"
+          ],
+          "screens": [
+            "antes"
+          ],
+          "containedBy": [
+            "Dialog",
+            "Toast"
+          ]
+        },
+        {
+          "name": "Card",
+          "scope": "general",
+          "appearances": 0,
+          "inScreens": 0,
+          "insideComponents": 0,
+          "places": [],
+          "screens": [],
+          "containedBy": []
+        },
+        {
+          "name": "Dialog",
+          "scope": "general",
+          "appearances": 0,
+          "inScreens": 0,
+          "insideComponents": 0,
+          "places": [],
+          "screens": [],
+          "containedBy": []
+        },
+        {
+          "name": "Input",
+          "scope": "general",
+          "appearances": 1,
+          "inScreens": 1,
+          "insideComponents": 0,
+          "places": [
+            "src/screens/antes.tsx:87"
+          ],
+          "screens": [
+            "antes"
+          ],
+          "containedBy": []
+        },
+        {
+          "name": "Switch",
+          "scope": "general",
+          "appearances": 0,
+          "inScreens": 0,
+          "insideComponents": 0,
+          "places": [],
+          "screens": [],
+          "containedBy": []
+        },
+        {
+          "name": "Textarea",
+          "scope": "general",
+          "appearances": 0,
+          "inScreens": 0,
+          "insideComponents": 0,
+          "places": [],
+          "screens": [],
+          "containedBy": []
+        },
+        {
+          "name": "Toast",
+          "scope": "general",
+          "appearances": 0,
+          "inScreens": 0,
+          "insideComponents": 0,
+          "places": [],
+          "screens": [],
+          "containedBy": []
+        }
+      ],
       "items": [
         {
           "component": "Card",
@@ -38,7 +138,8 @@
           "friction": "docs",
           "file": "contracts/card.json",
           "line": 153,
-          "code": "\"scope\": \"general\""
+          "code": "\"scope\": \"general\"",
+          "problem": "Card sirve en cualquier pantalla y ninguna lo usa."
         },
         {
           "component": "Dialog",
@@ -47,7 +148,8 @@
           "friction": "docs",
           "file": "contracts/dialog.json",
           "line": 161,
-          "code": "\"scope\": \"general\""
+          "code": "\"scope\": \"general\"",
+          "problem": "Dialog sirve en cualquier pantalla y ninguna lo usa."
         },
         {
           "component": "Switch",
@@ -56,7 +158,8 @@
           "friction": "docs",
           "file": "contracts/switch.json",
           "line": 156,
-          "code": "\"scope\": \"general\""
+          "code": "\"scope\": \"general\"",
+          "problem": "Switch sirve en cualquier pantalla y ninguna lo usa."
         },
         {
           "component": "Textarea",
@@ -65,7 +168,8 @@
           "friction": "docs",
           "file": "contracts/textarea.json",
           "line": 211,
-          "code": "\"scope\": \"general\""
+          "code": "\"scope\": \"general\"",
+          "problem": "Textarea sirve en cualquier pantalla y ninguna lo usa."
         },
         {
           "component": "Toast",
@@ -74,7 +178,8 @@
           "friction": "docs",
           "file": "contracts/toast.json",
           "line": 127,
-          "code": "\"scope\": \"general\""
+          "code": "\"scope\": \"general\"",
+          "problem": "Toast sirve en cualquier pantalla y ninguna lo usa."
         },
         {
           "component": null,
@@ -84,7 +189,8 @@
           "friction": "missing",
           "file": "src/screens/antes.tsx",
           "line": 50,
-          "code": "<h2 className=\"text-xl font-semibold\">"
+          "code": "<h2 className=\"text-xl font-semibold\">",
+          "problem": "El estado vacío (líneas 47 a 60) está hecho a mano: un icono en píxeles y en gris de Tailwind, un título y un texto con letra y color propios."
         },
         {
           "component": null,
@@ -94,7 +200,8 @@
           "friction": "missing",
           "file": "src/screens/antes.tsx",
           "line": 73,
-          "code": "'max-w-[85%] rounded-2xl px-4 py-2',"
+          "code": "'max-w-[85%] rounded-2xl px-4 py-2',",
+          "problem": "La burbuja de mensaje (líneas 71 a 78) está hecha a mano, con colores de la paleta de Tailwind, un radio propio y una medida entre corchetes."
         },
         {
           "component": null,
@@ -104,7 +211,8 @@
           "friction": "missing",
           "file": "src/screens/antes.tsx",
           "line": 86,
-          "code": "border-t border-gray-200"
+          "code": "border-t border-gray-200",
+          "problem": "La barra de escribir (línea 86) pone a mano una línea superior en gris de Tailwind alrededor de Input y Button."
         },
         {
           "component": "Card",
@@ -113,7 +221,8 @@
           "friction": "docs",
           "file": "src/components/Card.stories.tsx",
           "line": 39,
-          "code": "children: <Button variant=\"outline\" fullWidth>"
+          "code": "children: <Button variant=\"outline\" fullWidth>",
+          "problem": "La historia Keyboard pone una acción en el contenido de la tarjeta; la regla dice que las acciones van en footer."
         },
         {
           "component": "Toast",
@@ -122,7 +231,8 @@
           "friction": "docs",
           "file": "src/components/Toast.stories.tsx",
           "line": 39,
-          "code": "No se pudo enviar el aviso."
+          "code": "No se pudo enviar el aviso.",
+          "problem": "El aviso de error de la historia Keyboard no dice qué hacer; la regla de contenido lo pide."
         },
         {
           "component": "Toast",
@@ -131,7 +241,8 @@
           "friction": "docs",
           "file": "src/components/Toast.stories.tsx",
           "line": 26,
-          "code": "La clase de ballet clásico del martes"
+          "code": "La clase de ballet clásico del martes",
+          "problem": "El ejemplo LongText enseña un aviso largo; la regla de contenido pide una frase corta."
         }
       ]
     }
