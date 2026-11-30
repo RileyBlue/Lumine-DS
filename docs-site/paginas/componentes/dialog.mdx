@@ -1,0 +1,73 @@
+import { DelContrato, Decisiones, EjemploEnVivo, FichaTecnica, Seccion, TokensDelComponente } from '@docs/bloques'
+
+export const titulo = 'Dialog'
+
+<DelContrato componente="Dialog" campo="purpose" />
+
+<Seccion titulo="Ejemplo en vivo">
+  <EjemploEnVivo componente="Dialog" historia="Default" />
+</Seccion>
+
+<Seccion titulo="Cuándo usarlo y cuándo no">
+  <DelContrato componente="Dialog" campo="usar" />
+</Seccion>
+
+<Seccion titulo="Anatomía">
+  <DelContrato componente="Dialog" campo="anatomy" />
+</Seccion>
+
+<Seccion titulo="Props y variantes">
+  <DelContrato componente="Dialog" campo="props" />
+</Seccion>
+
+<Seccion titulo="Tokens que usa y por qué">
+  <TokensDelComponente componente="Dialog" />
+
+  Fondo: la ventana usa el fondo neutro base. Lo que queda detrás se oscurece con `background.neutral.overlay`, que es solo para eso y no lleva texto ni controles encima.
+
+  Texto: el título y el contenido usan `text.neutral.default`, el del texto principal.
+
+  Sombra: usa su propio token de sombra, que apunta a una de las sombras semánticas.
+
+  Letra: el título y el contenido tienen cada uno su tamaño, interlineado y peso, que salen de un estilo semántico y comparten una clase por parte.
+
+  Medidas: cada parte tiene su token de espaciado, radio o grosor, aunque apunte al mismo semántico que otra. Las alturas y los tamaños de icono no tienen token: los fija el propio componente.
+
+  Cada token es del propio componente: no toma los de otro para parecerse a él.
+</Seccion>
+
+<Seccion titulo="Do's and don'ts">
+  <DelContrato componente="Dialog" campo="guidelines" />
+</Seccion>
+
+<Seccion titulo="Buenas prácticas">
+  <DelContrato componente="Dialog" campo="buenasPracticas" />
+</Seccion>
+
+<Seccion titulo="Cómo se escribe">
+  <DelContrato componente="Dialog" campo="content" />
+</Seccion>
+
+<Seccion titulo="Accesibilidad">
+  <DelContrato componente="Dialog" campo="a11y" />
+</Seccion>
+
+<Seccion titulo="Decisiones">
+  <Decisiones
+    componente="Dialog"
+    tambien={[
+      { adr: '001', enQue: "Cumple sus principios: todo valor sale de un token, nada nuevo sin aprobación, accesibilidad y un solo vocabulario de nombres." },
+      { adr: '002', enQue: "Los tokens que se le añadieron después de este ADR enlazan en tokens/tokens.json el issue que los aprobó." },
+      { adr: '003', enQue: "Su color, su letra, su espaciado, su radio, su borde y su sombra usan solo las clases de sus tokens de componente." },
+      { adr: '004', enQue: "Su texto usa Inter, que hereda de la página: no fija su propia familia de letra." },
+      { adr: '005', enQue: "Se revisa con las cinco reglas de accesibilidad: contraste, teclado, nombre accesible, lector de pantalla y zona táctil." },
+      { adr: '006', enQue: "Sus props y los valores de `variant` siguen los nombres de docs/prop-map.md." },
+      { adr: '008', enQue: "Sus tokens y su contrato mandan: si Figma o Storybook no coinciden, se corrigen ellos." },
+      { adr: '012', enQue: "Si un check falla en él, solo se repara sin preguntar lo que tiene una única respuesta; el resto lo decide una persona." },
+    ]}
+  />
+</Seccion>
+
+<Seccion titulo="Ficha técnica">
+  <FichaTecnica componente="Dialog" />
+</Seccion>
