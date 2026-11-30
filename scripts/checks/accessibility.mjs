@@ -47,22 +47,12 @@ function contrast() {
     .trim()
     .split('\n')
     .flatMap((message) => {
+      const targets = new Set(
+        [...message.matchAll(/color\.[a-z0-9.-]*[a-z0-9]/g)].flatMap(([name]) => [...(users.get(`semantic.${name}`) ?? [])]),
+      )
       const text = `Contraste: ${message}`
-      const targets = contrastTargets(message, users)
-      return (targets.length ? targets : ['tokens']).map((target) => broken(target, text, ['contrast']))
+      return (targets.size ? [...targets] : ['tokens']).map((target) => broken(target, text, ['contrast']))
     })
-}
-
-/**
- * A qué componentes afecta una pareja que no pasa: a los que usan sus dos colores; si ninguno usa
- * los dos, a los que usan el primero, que es el texto, el icono o el borde.
- */
-export function contrastTargets(message, users) {
-  const [first = [], second] = [...message.matchAll(/color\.[a-z0-9.-]*[a-z0-9]/g)].map(([name]) => [
-    ...(users.get(`semantic.${name}`) ?? []),
-  ])
-  const both = first.filter((name) => second?.includes(name))
-  return both.length ? both : first
 }
 
 /** Cada componente y cada pantalla, con el archivo de historias que le toca. */
