@@ -1,7 +1,7 @@
 // @vitest-environment node
 // Las cifras de las páginas Datos/ (ADR-011), con datos de ejemplo: pasan también sin evals/.
 import { describe, expect, it } from 'vitest'
-import { axeRule, RULES, storyFailures } from './accessibility.mjs'
+import { axeRule, contrastTargets, RULES, storyFailures } from './accessibility.mjs'
 import {
   accessibility,
   brand,
@@ -33,6 +33,17 @@ describe('a qué regla va cada fallo', () => {
       { rules: ['name'], reason: 'Buttons must have discernible text (button-name)' },
       { rules: ['screenReader'], reason: 'Images need alt (image-alt)' },
     ])
+  })
+
+  it('una pareja de color afecta a quien usa los dos; si nadie, a quien usa el primero', () => {
+    const users = new Map([
+      ['semantic.color.text.brand.default', new Set(['Badge', 'Button'])],
+      ['semantic.color.background.neutral.default', new Set(['Button', 'Card'])],
+    ])
+    const pair = (background) => `No pasa: color.text.brand.default sobre ${background}: 2:1, mínimo 4.5:1`
+    expect(contrastTargets(pair('color.background.neutral.default'), users)).toEqual(['Button'])
+    expect(contrastTargets(pair('color.background.info.default'), users)).toEqual(['Badge', 'Button'])
+    expect(contrastTargets('El informe no está al día', users)).toEqual([])
   })
 
   it('un paso que falla en Keyboard es de teclado; en otra historia, nada quedó comprobado', () => {
