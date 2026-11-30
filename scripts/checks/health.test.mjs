@@ -181,6 +181,12 @@ describe('evals', () => {
 })
 
 describe('histórico', () => {
+  it('conserva el resumen que guarda la skill ds-audit', () => {
+    const dsAudit = [{ date: '2026-01-01' }]
+    expect(metrics({ history: [], dsAudit }, '2026-01-01', {}, []).dsAudit).toEqual(dsAudit)
+    expect(metrics(null, '2026-01-01', {}, [])).not.toHaveProperty('dsAudit')
+  })
+
   it('un mismo fallo que afecta a varios componentes se cuenta una vez', () => {
     const drift = { problems: ['A', 'B', 'C'].map((target) => ({ target, message: 'el mismo' })) }
     expect(metrics(null, '2026-01-02', { drift }, []).history[0].checks.drift).toEqual({

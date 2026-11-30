@@ -16,12 +16,12 @@ const PALETTE =
 const STYLED =
   /^(bg|text|border|rounded|shadow|inset-shadow|drop-shadow|ring|inset-ring|outline|fill|stroke|divide|decoration|accent|caret|from|via|to|font|leading|tracking|opacity|p|px|py|pt|pr|pb|pl|ps|pe|gap|gap-x|gap-y|space-x|space-y|left|blur)(-|$)/
 /** En una pantalla, el relleno y la separación son disposición (ADR-001, principio 3). */
-const OVERRIDES =
+export const OVERRIDES =
   /^((bg|text|border|rounded|shadow|inset-shadow|drop-shadow|ring|inset-ring|outline|fill|stroke|divide|decoration|accent|caret|from|via|to|font|leading|tracking|opacity|blur)(-|$)|(underline|overline|line-through|uppercase|lowercase|capitalize|italic)$)/
 /** Con estos prefijos, pero sin aspecto: alineación, tipo de línea o «ninguno de los de fuera». */
-const NEUTRAL =
+export const NEUTRAL =
   /^(text-(left|center|right|justify|start|end|wrap|nowrap|balance|pretty|ellipsis|clip)|border-(solid|dashed|collapse|separate)|[a-z-]+-(transparent|current|inherit)|left-(auto|full|\d+\/\d+))$/
-const STYLE_KEYS = /^(color|background|border|outline|boxShadow|font|lineHeight|letterSpacing|opacity|textTransform|textDecoration|fill|stroke|filter)/
+export const STYLE_KEYS = /^(color|background|border|outline|boxShadow|font|lineHeight|letterSpacing|opacity|textTransform|textDecoration|fill|stroke|filter)/
 
 /** La clase sin sus variantes (`hover:`, `disabled:`) ni los signos `!` y `-`. */
 export function bareClass(name) {
