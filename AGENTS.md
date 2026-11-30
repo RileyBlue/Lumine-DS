@@ -35,6 +35,7 @@ Lumine-DS es el design system de Lumine, la plataforma escolar interna de la aca
 | [ADR-009 · Datos en Storybook](docs/adr/009-datos-en-storybook.md) | Las páginas `Datos/` son documentación y pueden dibujar barras | Aceptado |
 | [ADR-010 · Estado de los componentes](docs/adr/010-estado-de-componentes.md) | El estado se calcula; solo `deprecated` se pone a mano | Aceptado |
 | [ADR-011 · Cifras de salud](docs/adr/011-metricas-de-salud.md) | Los checks guardan por fecha las notas de las páginas `Datos/` | Aceptado |
+| [ADR-012 · Autorreparación](docs/adr/012-autorreparacion.md) | Qué arregla Claude solo cuando falla un check y qué decide una persona | Aceptado |
 
 ## Antes de escribir código
 
@@ -61,10 +62,15 @@ Las de cada componente están en `guidelines` y `content` de su contrato; las de
 
 ## Permisos
 
-- **Claude decide** (lo hace solo): crear la rama, escribir código, historias y pruebas que respeten el contrato, corregir fallos sin cambiarlo, poner al día la documentación y abrir la PR.
+- **Claude decide** (lo hace solo): crear la rama, escribir código, historias y pruebas que respeten el contrato, corregir fallos sin cambiarlo, poner al día la documentación y abrir la PR. Cuando falla un check, repara solo lo que dice el [ADR-012](docs/adr/012-autorreparacion.md), que tiene el detalle de las dos listas.
 - **Una persona decide** (Claude lo propone y espera a que se apruebe):
   - Un token, un componente o un nombre de prop o `variant` nuevos, con un issue «Aprobado» ([ADR-001](docs/adr/001-alcance.md), [ADR-002](docs/adr/002-issue-en-tokens.md), [ADR-006](docs/adr/006-api.md)).
-  - Un cambio de contrato o de un ADR, y fusionar a `main`.
+  - Un contraste que falla.
+  - Un cambio de contrato o de la API de un componente.
+  - Un cambio de un ADR.
+  - Un cambio hecho en Figma que no está en el código.
+  - Borrar un componente o marcarlo `deprecated`, después de enseñar en `docs/relaciones.json` dónde se usa.
+  - Fusionar a `main`.
 
 ## Dónde está cada cosa
 
@@ -73,15 +79,11 @@ Las de cada componente están en `guidelines` y `content` de su contrato; las de
 - `src/styles/`: estilos generados desde los tokens.
 - `src/stories/`: páginas de Storybook y ayuda para las pruebas de teclado; `src/test/`, preparación de las pruebas.
 - `contracts/`: contrato de cada componente y su esquema.
-- `tokens/tokens.json`: los tokens; `tokens/README.md`, cómo se construyen y se usan.
-- `tokens/contrast-pairs.json`: colores que se comprueban entre sí.
+- `tokens/tokens.json`: los tokens; `tokens/README.md`, cómo se construyen y se usan; `tokens/contrast-pairs.json`, colores que se comprueban entre sí.
 - `docs/revisiones.json`: lo que anota una persona de cada componente (aprobación, VoiceOver y `deprecated`).
 - `docs/componentes.md` (estado), `docs/relaciones.json` (mapa del DS) y `metrics/`: generados por los checks (`dsAudit`, por la skill `ds-audit`).
-- `docs/prop-map.md`: nombres de props y variantes.
-- `docs/accesibilidad.md`: reglas y checklists.
-- `docs/tokens.md`: clase de cada token (generado).
-- `docs/contraste.md`: informe de contraste (generado).
-- `docs/figma-map.md`: propiedad de Figma de cada prop (generado).
+- `docs/prop-map.md`: nombres de props y variantes; `docs/accesibilidad.md`, reglas y checklists.
+- Generados: `docs/tokens.md` (clase de cada token), `docs/contraste.md` (informe de contraste) y `docs/figma-map.md` (propiedad de Figma de cada prop).
 - `docs/audit.md`: auditoría inicial; `docs/auditoria.md`, la de uso del DS (skill `ds-audit`); `docs/adr/`, decisiones.
 - `figma/`: reglas para convertir props y lo que quedó en Figma en la última sincronización.
 - `scripts/`: generadores de tokens, contraste y mapa de Figma, y el recuento de `ds-audit`; los checks, en `scripts/checks/`.
@@ -91,16 +93,14 @@ Las de cada componente están en `guidelines` y `content` de su contrato; las de
 
 ## Comandos
 
-- `npm run dev`: abrir la aplicación.
+- `npm run dev`: abrir la aplicación; `npm run preview`, ver lo compilado.
 - `npm run storybook`: ver los componentes; `npm run build-storybook`, compilarlo.
 - `npm test`: pruebas de lógica.
 - `npm run lint`: revisar el código.
 - `npm run build`: comprobar tipos y compilar.
-- `npm run preview`: ver lo compilado.
 - `npm run checks`: los cinco checks y el estado de los componentes ([ADR-010](docs/adr/010-estado-de-componentes.md)); usa Google Chrome.
 - `npm run tokens`: generar los estilos; con `-- --check`, solo comprobar.
-- `npm run contrast`: informe de contraste; con `-- --check`, solo comprobar.
-- `npm run figma-map`: mapa de props en Figma; con `-- --check`, solo comprobar.
+- `npm run contrast` (informe de contraste) y `npm run figma-map` (mapa de props en Figma); con `-- --check`, solo comprobar.
 
 ## Errores típicos
 
