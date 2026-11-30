@@ -16,6 +16,7 @@ Lumine-DS es el design system de Lumine, la plataforma escolar interna de la aca
 - Todo se escribe y se responde en español, salvo los nombres en el código, que van en inglés ([ADR-001](docs/adr/001-alcance.md), principio 5). Los cambios se explican sin jerga.
 - Todo cambio va en una rama con su PR. No se sube directamente a `main`. Si cambia `package.json`, se actualiza `package-lock.json` en la misma PR.
 - Si la interfaz cambia de idioma, se cambia el idioma declarado en `index.html` y en `.storybook/preview.ts`, y los textos escritos dentro de los componentes, como «Cerrar».
+- `evals/` solo se lee para corregir, nunca al construir (salvo [ADR-009](docs/adr/009-datos-en-storybook.md), [ADR-010](docs/adr/010-estado-de-componentes.md) y [ADR-011](docs/adr/011-metricas-de-salud.md)).
 - Cada PR rellena en su descripción la lista de `.github/pull_request_template.md`, también si se abre desde la terminal o la abre un asistente. Una casilla solo se marca si se comprobó; si no aplica, se marca y se escribe «no aplica».
 
 ## Decisiones
@@ -41,8 +42,9 @@ Lumine-DS es el design system de Lumine, la plataforma escolar interna de la aca
 
 ## Antes de escribir código
 
-- Usa las skills de `.claude/skills/` que sirvan para la tarea, lee el contrato del componente en `contracts/`, usa los nombres de `docs/prop-map.md` y pasa el checklist de `docs/accesibilidad.md`.
-- Antes de crear un componente, busca uno parecido. Si hace la misma función, se añade una variante o un prop al que existe. Si hace otra función, aunque se parezca (un acordeón no es un desplegable), se crea uno nuevo. En los dos casos, primero se pide aprobación (ver Permisos).
+1. Lee primero `docs/indice.json`.
+2. Usa las skills que sirvan para la tarea, lee el contrato del componente, usa los nombres del mapa de props y pasa el checklist de accesibilidad.
+3. Antes de crear un componente, busca uno parecido. Si hace la misma función, se añade una variante o un prop al que existe. Si hace otra función, aunque se parezca (un acordeón no es un desplegable), se crea uno nuevo. En los dos casos, primero se pide aprobación (ver Permisos).
 
 ## Antes de terminar
 
@@ -76,31 +78,29 @@ Las de cada componente están en `guidelines` y `content` de su contrato; las de
 
 ## Dónde está cada cosa
 
-- `src/components/`: componentes, con sus historias y pruebas; `src/screens/`, pantallas; `src/styles/`, estilos generados desde los tokens.
-- `src/stories/`: páginas de Storybook y ayuda para las pruebas de teclado; `src/test/`, preparación de las pruebas.
-- `docs-site/`: web de documentación (tema, layout, plantillas, bloques, ui y páginas); `docs-web/`, lo que genera (no se edita).
-- Publicados: la web de documentación en https://rileysainz.com/Lumine-DS/docs/ y Storybook en https://rileysainz.com/Lumine-DS/.
-- `contracts/`: contrato de cada componente y su esquema.
-- `tokens/tokens.json`: los tokens; `tokens/README.md`, cómo se construyen y se usan; `tokens/contrast-pairs.json`, colores que se comprueban entre sí.
-- `docs/revisiones.json`: lo que anota una persona de cada componente (aprobación, VoiceOver y `deprecated`).
-- `docs/componentes.md` (estado), `docs/relaciones.json` (mapa del DS) y `metrics/`: generados por los checks (`dsAudit`, por la skill `ds-audit`).
-- `docs/prop-map.md`: nombres de props y variantes; `docs/accesibilidad.md`, reglas y checklists.
-- Generados: `docs/tokens.md` (clase de cada token), `docs/contraste.md` (informe de contraste) y `docs/figma-map.md` (propiedad de Figma de cada prop).
-- `docs/audit.md`: auditoría inicial; `docs/auditoria.md`, la de uso del DS (skill `ds-audit`); `docs/adr/`, decisiones.
-- `figma/`: reglas para convertir props y lo que quedó en Figma en la última sincronización.
-- `scripts/`: generadores de tokens, contraste y mapa de Figma, y el recuento de `ds-audit`; los checks, en `scripts/checks/`.
-- `.storybook/`: configuración de Storybook; `.claude/skills/`, tareas guiadas para el asistente; `.github/`, plantilla de PR y lo que GitHub ejecuta solo; `package.json`, versiones y comandos.
-- `evals/`: pruebas para medir el acierto del asistente. Solo se lee para corregir, nunca al construir (salvo [ADR-009](docs/adr/009-datos-en-storybook.md), [ADR-010](docs/adr/010-estado-de-componentes.md) y [ADR-011](docs/adr/011-metricas-de-salud.md)).
+Todo está en `docs/indice.json`, que se lee primero. Lo genera `npm run checks` y nadie lo edita a mano. Tiene estas partes (`npm run checks` escribe esta lista; no se edita a mano):
+
+<!-- indice:inicio -->
+- `locations`: cada carpeta y archivo del design system y para qué sirve.
+- `components`: cada componente con su archivo, su contrato, sus historias, sus pruebas, su import, su estado y su clave de Figma.
+- `tokens`: el archivo de los tokens, con los grupos de cada nivel.
+- `skills`: cada skill, con su archivo y cuándo usarla.
+- `checks`: cada check de `npm run checks`, con su archivo y qué revisa.
+- `documents`: los documentos de `docs/`, con su título.
+- `commands`: cada comando y para qué sirve.
+- `published`: dónde están publicadas la web de documentación y Storybook.
+<!-- indice:fin -->
 
 ## Comandos
 
 - `npm run dev`: abrir la aplicación; `npm run preview`, ver lo compilado.
-- `npm run storybook`: ver los componentes; `npm run build-storybook`, compilarlo. `npm run docs`, generar la web de documentación en `docs-web/`; `npm run docs:dev`, abrirla con Storybook.
-- `npm test`: pruebas de lógica; `npm run lint`, revisar el código.
-- `npm run build`: comprobar tipos y compilar.
+- `npm run storybook`: ver los componentes; `npm run build-storybook`, compilar Storybook.
+- `npm run docs`: generar la web de documentación en `docs-web/`; `npm run docs:dev`, abrir la web de documentación junto a Storybook.
+- `npm test`: pruebas de lógica; `npm run lint`, revisar el código; `npm run build`, comprobar tipos y compilar.
 - `npm run checks`: los seis checks y el estado de los componentes ([ADR-010](docs/adr/010-estado-de-componentes.md)); usa Google Chrome.
 - `npm run tokens`: generar los estilos; con `-- --check`, solo comprobar.
-- `npm run contrast` (informe de contraste) y `npm run figma-map` (mapa de props en Figma); con `-- --check`, solo comprobar.
+- `npm run contrast`: informe de contraste; con `-- --check`, solo comprobar.
+- `npm run figma-map`: mapa de props en Figma; con `-- --check`, solo comprobar.
 
 ## Errores típicos
 
@@ -116,4 +116,4 @@ Las de cada componente están en `guidelines` y `content` de su contrato; las de
 ## Mantenimiento
 
 - Lo que se crea o cambia se actualiza en la misma PR en su propio archivo: el contrato, los tokens, `docs/revisiones.json`, la skill o el ADR.
-- En este archivo solo se añade una línea en «Dónde está cada cosa» si hay un archivo nuevo, y una fila en «Decisiones» si hay un ADR nuevo (si cambia su estado, se actualiza la fila). Nunca se copia aquí lo que ya está en otro archivo.
+- Una carpeta o un archivo nuevo, o una parte nueva del índice, se añade con su frase a `scripts/checks/indice.mjs`, no aquí. En este archivo solo se añade una fila en «Decisiones» si hay un ADR nuevo (si cambia su estado, se actualiza la fila). Nunca se copia aquí lo que ya está en el índice o en otro archivo.

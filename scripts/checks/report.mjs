@@ -2,6 +2,7 @@
 import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { auditBaseline, health } from './health.mjs'
+import { writeIndex } from './indice.mjs'
 import { components, contractOf, dsElements, dsImports, exists, readJson, root, screens, write } from './lib.mjs'
 import { CRITERIA, REVIEWS } from './state.mjs'
 
@@ -131,6 +132,8 @@ export function writeReports(checks, states) {
   const previous = exists(file) ? readJson(file) : null
   mkdirSync(join(root, 'metrics'), { recursive: true })
   write('docs/componentes.md', table(states))
+  // Primero el índice y su lista en AGENTS.md: la nota de Preparación para IA los lee.
+  writeIndex(states, date)
   write(file, json(metrics(previous, date, checks, states, { ...health(checks, states), baseline: auditBaseline() })))
   write('docs/relaciones.json', json(relations(date)))
 }
