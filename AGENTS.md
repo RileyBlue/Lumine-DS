@@ -76,15 +76,15 @@ Las de cada componente están en `guidelines` y `content` de su contrato; las de
 - `tokens/tokens.json`: los tokens; `tokens/README.md`, cómo se construyen y se usan.
 - `tokens/contrast-pairs.json`: colores que se comprueban entre sí.
 - `docs/revisiones.json`: lo que anota una persona de cada componente (aprobación, VoiceOver y `deprecated`).
-- `docs/componentes.md` (estado), `docs/relaciones.json` (mapa del DS) y `metrics/`: generados por los checks.
+- `docs/componentes.md` (estado), `docs/relaciones.json` (mapa del DS) y `metrics/`: generados por los checks (`dsAudit`, por la skill `ds-audit`).
 - `docs/prop-map.md`: nombres de props y variantes.
 - `docs/accesibilidad.md`: reglas y checklists.
 - `docs/tokens.md`: clase de cada token (generado).
 - `docs/contraste.md`: informe de contraste (generado).
 - `docs/figma-map.md`: propiedad de Figma de cada prop (generado).
-- `docs/audit.md`: auditoría inicial; `docs/adr/`, decisiones.
+- `docs/audit.md`: auditoría inicial; `docs/auditoria.md`, la de uso del DS (skill `ds-audit`); `docs/adr/`, decisiones.
 - `figma/`: reglas para convertir props y lo que quedó en Figma en la última sincronización.
-- `scripts/`: generadores de tokens, contraste y mapa de Figma; los checks, en `scripts/checks/`.
+- `scripts/`: generadores de tokens, contraste y mapa de Figma, y el recuento de `ds-audit`; los checks, en `scripts/checks/`.
 - `.storybook/`: configuración de Storybook; `.claude/skills/`, tareas guiadas para el asistente.
 - `evals/`: pruebas para medir el acierto del asistente. Solo se lee para corregir, nunca al construir (salvo [ADR-009](docs/adr/009-datos-en-storybook.md), [ADR-010](docs/adr/010-estado-de-componentes.md) y [ADR-011](docs/adr/011-metricas-de-salud.md)).
 - `.github/`: plantilla de PR y lo que GitHub ejecuta solo; `package.json`: versiones y comandos.

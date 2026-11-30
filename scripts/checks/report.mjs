@@ -84,7 +84,12 @@ export function metrics(previous, date, checks, states, { baseline = null, ...fi
   const history = [...(previous?.history ?? []).filter((item) => item.date !== date), entry]
   // Sin historial (una copia), se conserva el recuento del día de la auditoría que ya estaba.
   const auditBaseline = baseline ?? previous?.auditBaseline ?? null
-  return { ...(auditBaseline && { auditBaseline }), history: history.sort((a, b) => a.date.localeCompare(b.date)) }
+  // `dsAudit` lo escribe la skill ds-audit (scripts/ds-audit.mjs): los checks lo conservan.
+  return {
+    ...(auditBaseline && { auditBaseline }),
+    ...(previous?.dsAudit && { dsAudit: previous.dsAudit }),
+    history: history.sort((a, b) => a.date.localeCompare(b.date)),
+  }
 }
 
 /** El mapa del design system: quién usa a quién, cuántas veces y con qué tokens. */
