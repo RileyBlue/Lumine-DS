@@ -1,0 +1,4 @@
+/* Los estilos de Lumine-DS. Tailwind busca las clases también en los componentes y en las páginas. */
+@import '../../src/index.css';
+@source '../../src';
+@source '..';

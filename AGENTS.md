@@ -36,6 +36,7 @@ Lumine-DS es el design system de Lumine, la plataforma escolar interna de la aca
 | [ADR-010 · Estado de los componentes](docs/adr/010-estado-de-componentes.md) | El estado se calcula; solo `deprecated` se pone a mano | Aceptado |
 | [ADR-011 · Cifras de salud](docs/adr/011-metricas-de-salud.md) | Los checks guardan por fecha las notas de las páginas `Datos/` | Aceptado |
 | [ADR-012 · Autorreparación](docs/adr/012-autorreparacion.md) | Qué arregla Claude solo cuando falla un check y qué decide una persona | Aceptado |
+| [ADR-013 · Sitio de documentación](docs/adr/013-sitio-de-documentacion.md) | La documentación vive en `docs-site/` y sus bloques leen los datos del repositorio | Aceptado |
 
 ## Antes de escribir código
 
@@ -74,10 +75,10 @@ Las de cada componente están en `guidelines` y `content` de su contrato; las de
 
 ## Dónde está cada cosa
 
-- `src/components/`: componentes, con sus historias y pruebas.
-- `src/screens/`: pantallas.
+- `src/components/`: componentes, con sus historias y pruebas; `src/screens/`, pantallas.
 - `src/styles/`: estilos generados desde los tokens.
 - `src/stories/`: páginas de Storybook y ayuda para las pruebas de teclado; `src/test/`, preparación de las pruebas.
+- `docs-site/`: sitio de documentación: páginas, plantillas y bloques que leen los datos del repositorio.
 - `contracts/`: contrato de cada componente y su esquema.
 - `tokens/tokens.json`: los tokens; `tokens/README.md`, cómo se construyen y se usan; `tokens/contrast-pairs.json`, colores que se comprueban entre sí.
 - `docs/revisiones.json`: lo que anota una persona de cada componente (aprobación, VoiceOver y `deprecated`).
@@ -94,9 +95,8 @@ Las de cada componente están en `guidelines` y `content` de su contrato; las de
 ## Comandos
 
 - `npm run dev`: abrir la aplicación; `npm run preview`, ver lo compilado.
-- `npm run storybook`: ver los componentes; `npm run build-storybook`, compilarlo.
-- `npm test`: pruebas de lógica.
-- `npm run lint`: revisar el código.
+- `npm run storybook`: ver los componentes; `npm run build-storybook`, compilarlo. Lo mismo con el sitio de documentación: `npm run docs` y `npm run build-docs`.
+- `npm test`: pruebas de lógica; `npm run lint`, revisar el código.
 - `npm run build`: comprobar tipos y compilar.
 - `npm run checks`: los cinco checks y el estado de los componentes ([ADR-010](docs/adr/010-estado-de-componentes.md)); usa Google Chrome.
 - `npm run tokens`: generar los estilos; con `-- --check`, solo comprobar.

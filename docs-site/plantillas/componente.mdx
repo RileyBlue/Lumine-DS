@@ -1,0 +1,58 @@
+{/*
+  Plantilla de la página de un componente. La copia la skill create-documentation en
+  docs-site/paginas/componentes/<nombre>.mdx y cambia [Componente] por su nombre, como `Button`.
+  Los bloques leen los datos del repositorio al compilar: no se copia ningún dato aquí.
+  Solo se escribe texto donde dice «Texto de la skill», y lo que falte se marca con <Pendiente>.
+*/}
+import { DelContrato, Decisiones, EjemploEnVivo, FichaTecnica, Seccion, TokensDelComponente } from '@docs/bloques'
+
+export const titulo = '[Componente]'
+
+<DelContrato componente="[Componente]" campo="purpose" />
+
+<Seccion titulo="Ejemplo en vivo">
+  <EjemploEnVivo componente="[Componente]" historia="Default" />
+</Seccion>
+
+<Seccion titulo="Cuándo usarlo y cuándo no">
+  <DelContrato componente="[Componente]" campo="usar" />
+</Seccion>
+
+<Seccion titulo="Anatomía">
+  <DelContrato componente="[Componente]" campo="anatomy" />
+</Seccion>
+
+<Seccion titulo="Props y variantes">
+  <DelContrato componente="[Componente]" campo="props" />
+</Seccion>
+
+<Seccion titulo="Tokens que usa y por qué">
+  <TokensDelComponente componente="[Componente]" />
+
+  {/* Texto de la skill: por qué usa cada grupo de tokens, según las Reglas de uso de tokens/README.md. */}
+</Seccion>
+
+<Seccion titulo="Do's and don'ts">
+  <DelContrato componente="[Componente]" campo="guidelines" />
+</Seccion>
+
+<Seccion titulo="Buenas prácticas">
+  <DelContrato componente="[Componente]" campo="buenasPracticas" />
+</Seccion>
+
+<Seccion titulo="Cómo se escribe">
+  <DelContrato componente="[Componente]" campo="content" />
+</Seccion>
+
+<Seccion titulo="Accesibilidad">
+  <DelContrato componente="[Componente]" campo="a11y" />
+</Seccion>
+
+<Seccion titulo="Decisiones">
+  {/* Texto de la skill: en `tambien`, los ADR que le afectan sin nombrarlo, con en qué. */}
+  <Decisiones componente="[Componente]" tambien={[]} />
+</Seccion>
+
+<Seccion titulo="Ficha técnica">
+  <FichaTecnica componente="[Componente]" />
+</Seccion>

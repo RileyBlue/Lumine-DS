@@ -869,8 +869,8 @@
         },
         "ai": {
           "score": 9.4,
-          "passed": 175,
-          "total": 179
+          "passed": 198,
+          "total": 202
         }
       },
       "audit": {
@@ -1214,8 +1214,8 @@
           {
             "id": "agents",
             "name": "AGENTS.md",
-            "passed": 65,
-            "total": 65,
+            "passed": 69,
+            "total": 69,
             "missing": []
           },
           {
@@ -1240,8 +1240,8 @@
           {
             "id": "skills",
             "name": "Skills",
-            "passed": 89,
-            "total": 89,
+            "passed": 108,
+            "total": 108,
             "missing": []
           }
         ],
