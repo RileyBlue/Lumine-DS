@@ -99,10 +99,9 @@ function tokenDrift() {
   const users = tokenUsers(tokens)
   const problems = []
   /** Un fallo de un token afecta a los componentes que lo usan; si ninguno, es general. */
-  const report = (key, message, owner) => {
+  const report = (key, message, owner, property) => {
     const targets = [...new Set([...(users.get(key) ?? []), ...(owner ? [owner] : [])])]
-    if (!targets.length) problems.push(problem('tokens', message))
-    for (const target of targets) problems.push(problem(target, message))
+    for (const target of targets.length ? targets : ['tokens']) problems.push({ ...problem(target, message), property })
   }
   const ownerOf = (name) => contracts().find((item) => item.data.name.toLowerCase() === name)?.data.name
 
@@ -118,10 +117,10 @@ function tokenDrift() {
       const key = token.path.join('.')
       const owner = layer === 'component' ? ownerOf(token.path[1]) : undefined
       const variable = variables.get(name)
-      if (!variable) report(key, `Figma: falta la variable ${collectionName} «${name}»`, owner)
+      if (!variable) report(key, `Figma: falta la variable ${collectionName} «${name}»`, owner, name)
       else {
         for (const difference of differences(token, variable)) {
-          report(key, `Figma: ${collectionName} «${name}»: ${difference}`, owner)
+          report(key, `Figma: ${collectionName} «${name}»: ${difference}`, owner, name)
         }
       }
       variables.delete(name)
@@ -207,7 +206,8 @@ function componentDrift() {
   }
 
   for (const entry of saved) {
-    const report = (message) => problems.push(problem(entry.name, `Figma: ${entry.name}: ${message}`))
+    const report = (message, property) =>
+      problems.push({ ...problem(entry.name, `Figma: ${entry.name}: ${message}`), property })
     const expected = known.includes(entry.name) && mapProperties(markdown, entry.name)
     if (!expected) {
       problems.push(problem(null, `figma/components.json tiene «${entry.name}», que no es un componente del mapa`))
@@ -215,10 +215,10 @@ function componentDrift() {
     }
     const properties = [...entry.properties].sort((a, b) => a.order - b.order)
     for (const row of expected) {
-      if (!properties.some((item) => item.name === row.name)) report(`falta la propiedad «${row.name}»`)
+      if (!properties.some((item) => item.name === row.name)) report(`falta la propiedad «${row.name}»`, row.name)
     }
     for (const item of properties) {
-      if (!expected.some((row) => row.name === item.name)) report(`sobra la propiedad «${item.name}»: el mapa no la tiene`)
+      if (!expected.some((row) => row.name === item.name)) report(`sobra la propiedad «${item.name}»: el mapa no la tiene`, item.name)
     }
     const shared = expected.filter((row) => properties.some((item) => item.name === row.name))
     const order = properties.map((item) => item.name).filter((name) => shared.some((row) => row.name === name))
@@ -229,21 +229,21 @@ function componentDrift() {
 
     for (const row of shared) {
       const item = properties.find((property) => property.name === row.name)
-      if (item.type !== row.type) report(`«${row.name}» es ${item.type} y según el mapa es ${row.type}`)
+      if (item.type !== row.type) report(`«${row.name}» es ${item.type} y según el mapa es ${row.type}`, row.name)
       if (row.type === 'VARIANT') {
         if ((item.values ?? []).join() !== row.values.join()) {
-          report(`«${row.name}» tiene los valores ${(item.values ?? []).join(', ')} y según el mapa son ${row.values.join(', ')}`)
+          report(`«${row.name}» tiene los valores ${(item.values ?? []).join(', ')} y según el mapa son ${row.values.join(', ')}`, row.name)
         }
-        if (!row.values.includes(item.default)) report(`«${row.name}»: el valor por defecto «${item.default}» no está entre sus valores`)
-      } else if (item.values) report(`«${row.name}» no es una variante y tiene valores`)
+        if (!row.values.includes(item.default)) report(`«${row.name}»: el valor por defecto «${item.default}» no está entre sus valores`, row.name)
+      } else if (item.values) report(`«${row.name}» no es una variante y tiene valores`, row.name)
       if (item.default === undefined) {
-        report(`«${row.name}» no tiene valor por defecto`)
+        report(`«${row.name}» no tiene valor por defecto`, row.name)
         continue
       }
-      if (row.type === 'BOOLEAN' && typeof item.default !== 'boolean') report(`«${row.name}»: el valor por defecto tiene que ser true o false`)
+      if (row.type === 'BOOLEAN' && typeof item.default !== 'boolean') report(`«${row.name}»: el valor por defecto tiene que ser true o false`, row.name)
       const wanted = expectedDefault(entry.name, row)
       if (wanted !== undefined && item.default !== wanted) {
-        report(`«${row.name}» tiene por defecto «${item.default}» y por su historia o su contrato es «${wanted}»`)
+        report(`«${row.name}» tiene por defecto «${item.default}» y por su historia o su contrato es «${wanted}»`, row.name)
       }
     }
   }

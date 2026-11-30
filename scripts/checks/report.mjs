@@ -1,6 +1,7 @@
 // Lo que escribe `npm run checks`: la tabla de componentes, el histórico de cifras y el mapa del DS.
 import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
+import { auditBaseline, health } from './health.mjs'
 import { components, contractOf, dsElements, dsImports, exists, readJson, root, screens, write } from './lib.mjs'
 import { CRITERIA, REVIEWS } from './state.mjs'
 
@@ -65,18 +66,25 @@ ${reviews.voiceOverLog}
 }
 
 /** Añade las cifras de hoy al histórico; si ya hay una entrada de hoy, la sustituye. */
-export function metrics(previous, date, checks, states) {
+export function metrics(previous, date, checks, states, { baseline = null, ...figures } = {}) {
   const count = (state) => states.filter((item) => item.state === state).length
   const entry = {
     date,
     checks: Object.fromEntries(
-      Object.entries(checks).map(([id, check]) => [id, { passed: !check.problems.length, problems: check.problems.length }]),
+      // Un mismo fallo se apunta a cada componente al que afecta: `distinct` lo cuenta una vez.
+      Object.entries(checks).map(([id, { problems }]) => [
+        id,
+        { passed: !problems.length, problems: problems.length, distinct: new Set(problems.map((item) => item.message)).size },
+      ]),
     ),
     summary: Object.fromEntries(['draft', 'beta', 'stable', 'deprecated'].map((state) => [state, count(state)])),
     components: states.map(({ name, state, criteria, figma }) => ({ name, state, criteria, figma })),
+    ...figures,
   }
   const history = [...(previous?.history ?? []).filter((item) => item.date !== date), entry]
-  return { history: history.sort((a, b) => a.date.localeCompare(b.date)) }
+  // Sin historial (una copia), se conserva el recuento del día de la auditoría que ya estaba.
+  const auditBaseline = baseline ?? previous?.auditBaseline ?? null
+  return { ...(auditBaseline && { auditBaseline }), history: history.sort((a, b) => a.date.localeCompare(b.date)) }
 }
 
 /** El mapa del design system: quién usa a quién, cuántas veces y con qué tokens. */
@@ -118,6 +126,6 @@ export function writeReports(checks, states) {
   const previous = exists(file) ? readJson(file) : null
   mkdirSync(join(root, 'metrics'), { recursive: true })
   write('docs/componentes.md', table(states))
-  write(file, json(metrics(previous, date, checks, states)))
+  write(file, json(metrics(previous, date, checks, states, { ...health(checks, states), baseline: auditBaseline() })))
   write('docs/relaciones.json', json(relations(date)))
 }

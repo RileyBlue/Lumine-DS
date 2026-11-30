@@ -34,6 +34,7 @@ Lumine-DS es el design system de Lumine, la plataforma escolar interna de la aca
 | [ADR-008 · Fuente de verdad](docs/adr/008-fuente-de-verdad.md) | Tokens y contratos mandan; Figma y Storybook son reflejos | Aceptado |
 | [ADR-009 · Datos en Storybook](docs/adr/009-datos-en-storybook.md) | Las páginas `Datos/` son documentación y pueden dibujar barras | Aceptado |
 | [ADR-010 · Estado de los componentes](docs/adr/010-estado-de-componentes.md) | El estado se calcula; solo `deprecated` se pone a mano | Aceptado |
+| [ADR-011 · Cifras de salud](docs/adr/011-metricas-de-salud.md) | Los checks guardan por fecha las notas de las páginas `Datos/` | Aceptado |
 
 ## Antes de escribir código
 
@@ -85,9 +86,8 @@ Las de cada componente están en `guidelines` y `content` de su contrato; las de
 - `figma/`: reglas para convertir props y lo que quedó en Figma en la última sincronización.
 - `scripts/`: generadores de tokens, contraste y mapa de Figma; los checks, en `scripts/checks/`.
 - `.storybook/`: configuración de Storybook; `.claude/skills/`, tareas guiadas para el asistente.
-- `evals/`: pruebas para medir el acierto del asistente. Solo se lee para corregir, nunca al construir (salvo [ADR-009](docs/adr/009-datos-en-storybook.md) y [ADR-010](docs/adr/010-estado-de-componentes.md)).
-- `.github/`: plantilla de PR y lo que GitHub ejecuta solo.
-- `package.json`: versiones y comandos.
+- `evals/`: pruebas para medir el acierto del asistente. Solo se lee para corregir, nunca al construir (salvo [ADR-009](docs/adr/009-datos-en-storybook.md), [ADR-010](docs/adr/010-estado-de-componentes.md) y [ADR-011](docs/adr/011-metricas-de-salud.md)).
+- `.github/`: plantilla de PR y lo que GitHub ejecuta solo; `package.json`: versiones y comandos.
 
 ## Comandos
 
