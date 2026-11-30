@@ -32,7 +32,7 @@ const areas: { id: AreaId; name: string; unit: string; how: string }[] = [
     id: 'ai',
     name: 'Preparación para IA',
     unit: 'comprobaciones superadas',
-    how: 'La media de cuatro grupos (AGENTS.md, contratos, mapa de props y skills): en cada uno, las comprobaciones superadas entre las hechas, sobre 10. Mide si un agente puede leer el design system; si lo usa bien es la nota de Evals, para no contarlo dos veces.',
+    how: 'La media de cinco grupos (AGENTS.md, contratos, mapa de props, skills e índice): en cada uno, las comprobaciones superadas entre las hechas, sobre 10. Mide si un agente puede leer el design system; si lo usa bien es la nota de Evals, para no contarlo dos veces.',
   },
 ]
 

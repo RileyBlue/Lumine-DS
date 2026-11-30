@@ -12,6 +12,8 @@ const groups: Record<string, string> = {
     'Cada prop propia de los contratos aparece en docs/prop-map.md y el check «prop-map» no encuentra nombres prohibidos.',
   skills:
     'Cada skill tiene nombre y descripción, las rutas y los enlaces que nombra existen y sus comandos están en package.json.',
+  index:
+    'docs/indice.json tiene todos los componentes y todo lo que nombra existe; AGENTS.md dice que se lee primero y su lista coincide con las partes del índice.',
 }
 
 const counted = ({ reviewed, passed }: Counts) => (reviewed ? `${passed} de ${reviewed}` : 'Sin pasar')
@@ -34,7 +36,7 @@ export function AiReadinessPage({ metrics }: { metrics?: Metrics }) {
                 title="Nota de lectura"
                 area={entry.areas?.ai}
                 unit="comprobaciones superadas"
-                how="La media de los cuatro grupos de abajo, sobre 10: cada grupo pesa lo mismo, tenga muchas comprobaciones o pocas. «Al día» quiere decir que lo que nombran existe; no se comprueba que lo que explican siga siendo cierto."
+                how="La media de los cinco grupos de abajo, sobre 10: cada grupo pesa lo mismo, tenga muchas comprobaciones o pocas. «Al día» quiere decir que lo que nombran existe; no se comprueba que lo que explican siga siendo cierto."
                 points={scorePoints(history, (item) => item.areas?.ai)}
               />
               <div className="grid gap-space-md md:grid-cols-2">

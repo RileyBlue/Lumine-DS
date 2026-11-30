@@ -1,6 +1,7 @@
 // Los seis checks del design system y el estado de cada componente.
 //   npm run checks
-// Escribe docs/componentes.md, metrics/metrics.json, docs/relaciones.json y docs/contraste.md.
+// Escribe docs/componentes.md, metrics/metrics.json, docs/relaciones.json, docs/indice.json (y su lista
+// en AGENTS.md) y docs/contraste.md.
 // Falla si algún check no pasa. Que un componente esté en draft no es un fallo.
 import * as accessibility from './checks/accessibility.mjs'
 import * as contracts from './checks/contracts.mjs'
@@ -51,7 +52,7 @@ if (broken) {
 const states = componentStates(checks)
 writeReports(checks, states)
 console.log(`\n${states.map((item) => `${item.name}: ${item.state}`).join('\n')}`)
-console.log('\nEscritos docs/componentes.md, metrics/metrics.json y docs/relaciones.json.')
+console.log('\nEscritos docs/componentes.md, metrics/metrics.json, docs/relaciones.json y docs/indice.json.')
 
 const failed = Object.entries(checks).filter(([, check]) => check.problems.length)
 if (failed.length) {

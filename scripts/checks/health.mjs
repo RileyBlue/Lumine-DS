@@ -7,6 +7,7 @@ import { join, posix } from 'node:path'
 import { listTokens } from '../token-classes.mjs'
 import { RULES } from './accessibility.mjs'
 import { components, contracts, exists, list, read, readJson, root } from './lib.mjs'
+import { INDEX, indexItems } from './indice.mjs'
 import { PASSES, RUNS } from './state.mjs'
 
 /** El commit sobre el que se escribió docs/audit.md, con la pantalla `antes` ya dentro. */
@@ -231,6 +232,11 @@ function readable(checks) {
     group('contracts', 'Contratos', contractItems),
     group('propMap', 'Mapa de props', map),
     group('skills', 'Skills', skillItems),
+    group(
+      'index',
+      'Índice',
+      indexItems(exists(INDEX) ? readJson(INDEX) : null, exists('AGENTS.md') ? read('AGENTS.md') : '', components(), exists),
+    ),
   ]
 }
 

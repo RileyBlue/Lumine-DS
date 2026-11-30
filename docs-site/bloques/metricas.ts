@@ -41,7 +41,7 @@ export const metricas = {
   },
   ia: {
     name: 'Preparación para IA',
-    how: 'La media de AGENTS.md, contratos, mapa de props y skills: lo que nombran existe y está completo, sobre 10.',
+    how: 'La media de AGENTS.md, contratos, mapa de props, skills e índice: lo que nombran existe y está completo, sobre 10.',
     value: score((entry) => entry.areas?.ai),
     max: 10,
   },

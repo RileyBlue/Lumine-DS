@@ -1,0 +1,463 @@
+{
+  "generatedAt": "2026-11-30",
+  "locations": [
+    {
+      "path": "README.md",
+      "purpose": "Qué es Lumine-DS, para quién es, cómo empezar y los enlaces a la documentación."
+    },
+    {
+      "path": "src/components/",
+      "purpose": "Los componentes, con sus historias de Storybook y sus pruebas."
+    },
+    {
+      "path": "src/components/index.ts",
+      "purpose": "Lo que se importa: cada componente y sus tipos."
+    },
+    {
+      "path": "src/screens/",
+      "purpose": "Las pantallas. antes.tsx es la foto de partida y no se cambia (ADR-001)."
+    },
+    {
+      "path": "src/styles/",
+      "purpose": "Los estilos generados desde los tokens con npm run tokens: no se editan."
+    },
+    {
+      "path": "src/stories/",
+      "purpose": "Las páginas Datos/ de Storybook y la ayuda para las pruebas de teclado."
+    },
+    {
+      "path": "src/test/",
+      "purpose": "La preparación de las pruebas."
+    },
+    {
+      "path": "src/App.tsx",
+      "purpose": "La aplicación que abre npm run dev: un menú con cada pantalla."
+    },
+    {
+      "path": "src/index.css",
+      "purpose": "Los estilos de la aplicación: Tailwind y los generados desde los tokens."
+    },
+    {
+      "path": "src/fonts.ts",
+      "purpose": "La letra Inter, alojada en el proyecto (ADR-004)."
+    },
+    {
+      "path": "contracts/",
+      "purpose": "El contrato de cada componente y su esquema, contract.schema.json."
+    },
+    {
+      "path": "tokens/tokens.json",
+      "purpose": "Los tokens, en tres niveles: primitivos, semánticos y de componente."
+    },
+    {
+      "path": "tokens/README.md",
+      "purpose": "Cómo se construye y se usa un token, con sus reglas de uso."
+    },
+    {
+      "path": "tokens/contrast-pairs.json",
+      "purpose": "Qué colores se comprueban entre sí."
+    },
+    {
+      "path": "docs/revisiones.json",
+      "purpose": "Lo que anota una persona de cada componente: aprobación, escucha con VoiceOver y deprecated."
+    },
+    {
+      "path": "docs/relaciones.json",
+      "purpose": "El mapa del DS: quién usa a quién. Lo genera npm run checks."
+    },
+    {
+      "path": "docs/componentes.md",
+      "purpose": "El estado de cada componente y qué le falta. Lo genera npm run checks."
+    },
+    {
+      "path": "docs/prop-map.md",
+      "purpose": "Los nombres de las props y de los valores de variant."
+    },
+    {
+      "path": "docs/accesibilidad.md",
+      "purpose": "Las reglas de accesibilidad y sus checklists."
+    },
+    {
+      "path": "docs/tokens.md",
+      "purpose": "La clase de Tailwind de cada token. Lo genera npm run tokens."
+    },
+    {
+      "path": "docs/contraste.md",
+      "purpose": "El informe de contraste. Lo genera npm run contrast."
+    },
+    {
+      "path": "docs/figma-map.md",
+      "purpose": "La propiedad de Figma de cada prop. Lo genera npm run figma-map."
+    },
+    {
+      "path": "docs/audit.md",
+      "purpose": "La auditoría inicial del design system."
+    },
+    {
+      "path": "docs/auditoria.md",
+      "purpose": "La auditoría de uso del design system, de la skill ds-audit."
+    },
+    {
+      "path": "metrics/metrics.json",
+      "purpose": "Las cifras de cada día: checks, estado de los componentes y notas de salud. Lo genera npm run checks; dsAudit, la skill ds-audit."
+    },
+    {
+      "path": "figma/reglas.json",
+      "purpose": "Cómo se convierte cada prop del código en una propiedad de Figma."
+    },
+    {
+      "path": "figma/components.json",
+      "purpose": "Los componentes de Figma, como quedaron en la última sincronización."
+    },
+    {
+      "path": "figma/variables.json",
+      "purpose": "Las variables y los estilos de Figma, como quedaron en la última sincronización."
+    },
+    {
+      "path": "scripts/",
+      "purpose": "Los generadores de tokens, contraste y mapa de Figma, el recuento de la skill ds-audit y el arranque de npm run docs:dev."
+    },
+    {
+      "path": "scripts/checks/",
+      "purpose": "Los checks de npm run checks, el estado de los componentes y los archivos que generan."
+    },
+    {
+      "path": "docs-site/",
+      "purpose": "La web de documentación: tema, layout, plantillas, bloques, ui y páginas. npm run docs la genera en docs-web/, que no se edita ni se sube."
+    },
+    {
+      "path": "docs-site/paginas/",
+      "purpose": "Un archivo .mdx por página de la web, que se puede editar a mano."
+    },
+    {
+      "path": "docs-site/plantillas/",
+      "purpose": "Las plantillas de las páginas de componente, de tokens y de métricas."
+    },
+    {
+      "path": "docs-site/bloques/",
+      "purpose": "Los bloques que leen los datos del repositorio y los pintan en las páginas."
+    },
+    {
+      "path": "docs-site/ui/",
+      "purpose": "Los componentes de shadcn/ui, solo para la web (ADR-014)."
+    },
+    {
+      "path": "evals/",
+      "purpose": "Las pruebas que miden cuántas veces acierta el asistente: encargos, resultados y cómo se pasan."
+    },
+    {
+      "path": ".claude/skills/",
+      "purpose": "Las tareas guiadas para el asistente."
+    },
+    {
+      "path": ".storybook/",
+      "purpose": "La configuración de Storybook."
+    },
+    {
+      "path": ".github/",
+      "purpose": "La plantilla de PR y lo que GitHub ejecuta solo."
+    },
+    {
+      "path": "package.json",
+      "purpose": "Las versiones y los comandos."
+    },
+    {
+      "path": "vite.config.ts",
+      "purpose": "La configuración de Vite y de las pruebas de lógica."
+    }
+  ],
+  "components": [
+    {
+      "name": "Badge",
+      "file": "src/components/Badge.tsx",
+      "contract": "contracts/badge.json",
+      "stories": "src/components/Badge.stories.tsx",
+      "tests": "src/components/Badge.test.tsx",
+      "import": "import { Badge } from '@/components'",
+      "state": "beta",
+      "figmaKey": null
+    },
+    {
+      "name": "Button",
+      "file": "src/components/Button.tsx",
+      "contract": "contracts/button.json",
+      "stories": "src/components/Button.stories.tsx",
+      "tests": "src/components/Button.test.tsx",
+      "import": "import { Button } from '@/components'",
+      "state": "draft",
+      "figmaKey": "d21ec87ceaea519d1cf9a77c07ce1b461767f13f"
+    },
+    {
+      "name": "Card",
+      "file": "src/components/Card.tsx",
+      "contract": "contracts/card.json",
+      "stories": "src/components/Card.stories.tsx",
+      "tests": "src/components/Card.test.tsx",
+      "import": "import { Card } from '@/components'",
+      "state": "beta",
+      "figmaKey": null
+    },
+    {
+      "name": "Dialog",
+      "file": "src/components/Dialog.tsx",
+      "contract": "contracts/dialog.json",
+      "stories": "src/components/Dialog.stories.tsx",
+      "tests": "src/components/Dialog.test.tsx",
+      "import": "import { Dialog } from '@/components'",
+      "state": "draft",
+      "figmaKey": null
+    },
+    {
+      "name": "Input",
+      "file": "src/components/Input.tsx",
+      "contract": "contracts/input.json",
+      "stories": "src/components/Input.stories.tsx",
+      "tests": "src/components/Input.test.tsx",
+      "import": "import { Input } from '@/components'",
+      "state": "draft",
+      "figmaKey": null
+    },
+    {
+      "name": "Switch",
+      "file": "src/components/Switch.tsx",
+      "contract": "contracts/switch.json",
+      "stories": "src/components/Switch.stories.tsx",
+      "tests": "src/components/Switch.test.tsx",
+      "import": "import { Switch } from '@/components'",
+      "state": "draft",
+      "figmaKey": "198465afb4c19f63b995038fd77c4e045b4645e3"
+    },
+    {
+      "name": "Textarea",
+      "file": "src/components/Textarea.tsx",
+      "contract": "contracts/textarea.json",
+      "stories": "src/components/Textarea.stories.tsx",
+      "tests": "src/components/Textarea.test.tsx",
+      "import": "import { Textarea } from '@/components'",
+      "state": "beta",
+      "figmaKey": null
+    },
+    {
+      "name": "Toast",
+      "file": "src/components/Toast.tsx",
+      "contract": "contracts/toast.json",
+      "stories": "src/components/Toast.stories.tsx",
+      "tests": "src/components/Toast.test.tsx",
+      "import": "import { Toast } from '@/components'",
+      "state": "draft",
+      "figmaKey": null
+    }
+  ],
+  "tokens": {
+    "file": "tokens/tokens.json",
+    "levels": [
+      {
+        "level": "primitive",
+        "groups": [
+          "color",
+          "spacing",
+          "radius",
+          "border-width",
+          "font-family",
+          "font-size",
+          "font-weight",
+          "line-height",
+          "shadow",
+          "breakpoint"
+        ]
+      },
+      {
+        "level": "semantic",
+        "groups": [
+          "color",
+          "font-family",
+          "typography",
+          "space",
+          "radius",
+          "border-width",
+          "elevation"
+        ]
+      },
+      {
+        "level": "component",
+        "groups": [
+          "button",
+          "input",
+          "card",
+          "badge",
+          "textarea",
+          "dialog",
+          "toast",
+          "switch"
+        ]
+      }
+    ]
+  },
+  "skills": [
+    {
+      "name": "components-to-figma",
+      "file": ".claude/skills/components-to-figma/SKILL.md",
+      "description": "Pasa un componente de Lumine-DS del código a Figma, con las propiedades de docs/figma-map.md, el aspecto de su historia principal de Storybook y las variantes en una cuadrícula. Úsala cuando pidan llevar, dibujar o actualizar un componente en Figma. No pasa tokens ni iconos, y no crea contratos."
+    },
+    {
+      "name": "create-documentation",
+      "file": ".claude/skills/create-documentation/SKILL.md",
+      "description": "Crea la página de documentación de un componente de Lumine-DS en el sitio docs-site/, a partir de la plantilla y con bloques que leen sus datos del repositorio (contrato, historias, tokens, ADR y métricas), sin inventar nada. Úsala cuando pidan documentar un componente, crear o revisar su página de documentación, o justo después de crear un componente. No crea componentes, contratos ni tokens, y no rehace una página que ya existe."
+    },
+    {
+      "name": "ds-a11y-checker",
+      "file": ".claude/skills/ds-a11y-checker/SKILL.md",
+      "description": "Revisa la accesibilidad de un componente o de una pantalla de Lumine-DS con las cinco reglas de docs/accesibilidad.md (contraste, teclado y foco visible, nombre accesible, encabezados y texto alternativo, y zona táctil), da un informe por regla y arregla lo que falle. Úsala cuando pidan revisar, comprobar o arreglar la accesibilidad, o antes de dar por terminado un componente o una pantalla. No cubre otros criterios de WCAG."
+    },
+    {
+      "name": "ds-audit",
+      "file": ".claude/skills/ds-audit/SKILL.md",
+      "description": "Audita cómo se usa el design system en el repositorio (dónde se usa cada componente, cuánto de cada pantalla está hecho a mano, imitaciones, clases que no hacen nada y reglas de uso que los checks no ven), con notas de la A a la F en docs/auditoria.md. Úsala cuando pidan auditar el design system o su uso, saber qué componentes se usan o se imitan, o comparar con la auditoría anterior. No arregla nada, y no sustituye a ds-a11y-checker ni a `npm run checks`."
+    },
+    {
+      "name": "ds-component-creator",
+      "file": ".claude/skills/ds-component-creator/SKILL.md",
+      "description": "Crea un componente nuevo de Lumine-DS de principio a fin, con paradas para aprobar su contrato, sus tokens y una vista previa, y después su código, historias, pruebas, revisión de accesibilidad, Figma y documentación. Úsala cuando pidan crear, diseñar o añadir un componente que todavía no existe. No sirve para cambiar un componente que ya existe ni para crear pantallas."
+    },
+    {
+      "name": "icons-to-figma",
+      "file": ".claude/skills/icons-to-figma/SKILL.md",
+      "description": "Lleva a la página Icons de Figma los iconos de Tabler Icons que usan los componentes de src/components, y los de sus historias que pida components-to-figma, como componentes de 24 × 24 px. Úsala cuando pidan pasar o actualizar los iconos en Figma, cuando un componente empiece a usar un icono nuevo, o antes de components-to-figma. No pasa tokens ni componentes."
+    },
+    {
+      "name": "tokens-to-figma",
+      "file": ".claude/skills/tokens-to-figma/SKILL.md",
+      "description": "Pasa los tokens de Lumine-DS a Figma como variables, estilos de texto y estilos de sombra, con una página Fundamentos que los documenta. Úsala cuando pidan llevar, sincronizar o actualizar los tokens en Figma, o después de cambiar tokens/tokens.json. No sirve para iconos ni para componentes."
+    }
+  ],
+  "checks": [
+    {
+      "id": "accessibility",
+      "file": "scripts/checks/accessibility.mjs",
+      "description": "1. `npm run contrast`: las parejas de color de tokens/contrast-pairs.json. Reescribe docs/contraste.md. 2. Las historias de cada componente y de cada pantalla, en un navegador: sus pasos de teclado (historia `Keyboard`) y el complemento de accesibilidad de Storybook, que aquí hace fallar. Un componente o una pantalla sin historia es un fallo. No sustituye la escucha con VoiceOver ni todo lo de docs/accesibilidad.md."
+    },
+    {
+      "id": "contracts",
+      "file": "scripts/checks/contracts.mjs",
+      "description": "cada componente tiene un contrato que cumple contracts/contract.schema.json y coincide con el código, usa tokens que existen, está exportado y tiene su prueba de lógica."
+    },
+    {
+      "id": "docs-libraries",
+      "file": "scripts/checks/docs-libraries.mjs",
+      "description": "shadcn/ui y Radix solo se usan en la web de documentación (ADR-014). Falla si un archivo fuera de docs-site/ importa Radix, el paquete de shadcn/ui o los componentes de shadcn/ui (docs-site/ui/, o una carpeta components/ui como la que crea shadcn/ui por defecto). Es un check de todo el repositorio: no cuenta para el estado de los componentes (ADR-010)."
+    },
+    {
+      "id": "drift",
+      "file": "scripts/checks/drift.mjs",
+      "description": "lo guardado de Figma coincide con el código. 1. tokens/tokens.json frente a figma/variables.json, con las reglas de la skill tokens-to-figma. 2. Cada componente que está en figma/components.json frente a docs/figma-map.md. No lee Figma: compara con lo que se guardó en la última sincronización (ADR-008)."
+    },
+    {
+      "id": "prop-map",
+      "file": "scripts/checks/prop-map.mjs",
+      "description": "ningún nombre de los que docs/prop-map.md prohíbe, en los contratos, en las props que declaran los componentes y en las que les pasan las pantallas y otros componentes."
+    },
+    {
+      "id": "raw-values",
+      "file": "scripts/checks/raw-values.mjs",
+      "description": "nada de valores escritos a mano. 1. En src/components y src/App.tsx: colores hex, píxeles entre corchetes y colores de la paleta de Tailwind. 2. En src/components: todo lo que da color, letra, espaciado, radio, borde o sombra sale de un token de componente (ADR-003). Las clases de disposición y las alturas siguen permitidas. 3. En src/screens: los componentes del design system no llevan estilos pisados."
+    }
+  ],
+  "documents": [
+    {
+      "file": "docs/accesibilidad.md",
+      "title": "Accesibilidad"
+    },
+    {
+      "file": "docs/audit.md",
+      "title": "Auditoría del design system"
+    },
+    {
+      "file": "docs/auditoria.md",
+      "title": "Auditoría de uso del design system"
+    },
+    {
+      "file": "docs/componentes.md",
+      "title": "Estado de los componentes"
+    },
+    {
+      "file": "docs/contraste.md",
+      "title": "Contraste"
+    },
+    {
+      "file": "docs/figma-map.md",
+      "title": "Props en Figma"
+    },
+    {
+      "file": "docs/prop-map.md",
+      "title": "Mapa de props"
+    },
+    {
+      "file": "docs/tokens.md",
+      "title": "Tokens y sus clases"
+    }
+  ],
+  "commands": [
+    {
+      "command": "npm run dev",
+      "purpose": "abrir la aplicación"
+    },
+    {
+      "command": "npm run preview",
+      "purpose": "ver lo compilado"
+    },
+    {
+      "command": "npm run storybook",
+      "purpose": "ver los componentes"
+    },
+    {
+      "command": "npm run build-storybook",
+      "purpose": "compilar Storybook"
+    },
+    {
+      "command": "npm run docs",
+      "purpose": "generar la web de documentación en `docs-web/`"
+    },
+    {
+      "command": "npm run docs:dev",
+      "purpose": "abrir la web de documentación junto a Storybook"
+    },
+    {
+      "command": "npm test",
+      "purpose": "pruebas de lógica"
+    },
+    {
+      "command": "npm run lint",
+      "purpose": "revisar el código"
+    },
+    {
+      "command": "npm run build",
+      "purpose": "comprobar tipos y compilar"
+    },
+    {
+      "command": "npm run checks",
+      "purpose": "los seis checks y el estado de los componentes ([ADR-010](docs/adr/010-estado-de-componentes.md)); usa Google Chrome"
+    },
+    {
+      "command": "npm run tokens",
+      "purpose": "generar los estilos; con `-- --check`, solo comprobar"
+    },
+    {
+      "command": "npm run contrast",
+      "purpose": "informe de contraste; con `-- --check`, solo comprobar"
+    },
+    {
+      "command": "npm run figma-map",
+      "purpose": "mapa de props en Figma; con `-- --check`, solo comprobar"
+    }
+  ],
+  "published": [
+    {
+      "name": "Web de documentación",
+      "url": "https://rileysainz.com/Lumine-DS/docs/"
+    },
+    {
+      "name": "Storybook",
+      "url": "https://rileysainz.com/Lumine-DS/"
+    }
+  ]
+}

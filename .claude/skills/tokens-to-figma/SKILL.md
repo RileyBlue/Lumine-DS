@@ -127,7 +127,7 @@ Escribe `figma/variables.json` en una rama y abre una PR:
 - `syncedAt` es la fecha y hora de esta ejecución, no la del ejemplo.
 - Las variables de `Primitives` llevan `value` en lugar de `alias`.
 - Se escribe con lo que se lee de Figma al terminar, no con lo que se quería escribir.
-- Si el archivo es nuevo, añade `figma/` a «Dónde está cada cosa» de `AGENTS.md`, sin pasar de 119 líneas.
+- Si el archivo es nuevo, añádelo a la lista de `scripts/checks/indice.mjs`, con para qué sirve.
 
 ## Resultado
 
