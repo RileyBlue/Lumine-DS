@@ -1,0 +1,76 @@
+import { DelContrato, Decisiones, EjemploEnVivo, FichaTecnica, Seccion, TokensDelComponente } from '@docs/bloques'
+
+export const titulo = 'Input'
+
+<DelContrato componente="Input" campo="purpose" />
+
+<Seccion titulo="Ejemplo en vivo">
+  <EjemploEnVivo componente="Input" historia="Default" />
+</Seccion>
+
+<Seccion titulo="Cuándo usarlo y cuándo no">
+  <DelContrato componente="Input" campo="usar" />
+</Seccion>
+
+<Seccion titulo="Anatomía">
+  <DelContrato componente="Input" campo="anatomy" />
+</Seccion>
+
+<Seccion titulo="Props y variantes">
+  <DelContrato componente="Input" campo="props" />
+</Seccion>
+
+<Seccion titulo="Tokens que usa y por qué">
+  <TokensDelComponente componente="Input" />
+
+  Fondo: el campo usa el fondo neutro base.
+
+  Texto: la etiqueta y lo que se escribe usan `text.neutral.default`. El texto de ejemplo y la ayuda usan `text.neutral.subtle`, que es solo para texto de apoyo. El mensaje de error usa el rol `error` por lo que significa.
+
+  Borde: usa `border.neutral.strong`, porque delimita un control; `border.neutral.default` es solo para divisores. Con un error, el rol `error`.
+
+  Icono: el icono de dentro usa `icon.neutral.subtle`, para que no compita con lo que se escribe.
+
+  Desactivado: usa los colores `disabled`, que son solo para lo que está desactivado.
+
+  Foco: los dos colores del anillo de foco son solo para el anillo. El anillo es doble, uno de color y otro claro por fuera, y entre los dos hay al menos 9:1, así que uno de ellos se ve sobre cualquier fondo. La separación y el grosor salen de sus propios tokens.
+
+  Letra: la etiqueta, el campo y el mensaje tienen cada uno su tamaño, interlineado y peso, que salen de un estilo semántico; el campo cambia con la talla.
+
+  Medidas: cada parte tiene su token de espaciado, radio o grosor, aunque apunte al mismo semántico que otra. Las alturas y los tamaños de icono no tienen token: los fija el propio componente.
+
+  Cada token es del propio componente: no toma los de otro para parecerse a él.
+</Seccion>
+
+<Seccion titulo="Do's and don'ts">
+  <DelContrato componente="Input" campo="guidelines" />
+</Seccion>
+
+<Seccion titulo="Buenas prácticas">
+  <DelContrato componente="Input" campo="buenasPracticas" />
+</Seccion>
+
+<Seccion titulo="Cómo se escribe">
+  <DelContrato componente="Input" campo="content" />
+</Seccion>
+
+<Seccion titulo="Accesibilidad">
+  <DelContrato componente="Input" campo="a11y" />
+</Seccion>
+
+<Seccion titulo="Decisiones">
+  <Decisiones
+    componente="Input"
+    tambien={[
+      { adr: '002', enQue: "Los tokens que se le añadieron después de este ADR enlazan en tokens/tokens.json el issue que los aprobó." },
+      { adr: '004', enQue: "Su texto usa Inter, que hereda de la página: no fija su propia familia de letra." },
+      { adr: '006', enQue: "Sus props y los valores de `variant` siguen los nombres de docs/prop-map.md." },
+      { adr: '008', enQue: "Sus tokens y su contrato mandan: si Figma o Storybook no coinciden, se corrigen ellos." },
+      { adr: '012', enQue: "Si un check falla en él, solo se repara sin preguntar lo que tiene una única respuesta; el resto lo decide una persona." },
+    ]}
+  />
+</Seccion>
+
+<Seccion titulo="Ficha técnica">
+  <FichaTecnica componente="Input" />
+</Seccion>

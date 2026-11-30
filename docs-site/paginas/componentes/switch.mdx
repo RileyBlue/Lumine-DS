@@ -1,0 +1,79 @@
+import { DelContrato, Decisiones, EjemploEnVivo, FichaTecnica, Seccion, TokensDelComponente } from '@docs/bloques'
+
+export const titulo = 'Switch'
+
+<DelContrato componente="Switch" campo="purpose" />
+
+<Seccion titulo="Ejemplo en vivo">
+  <EjemploEnVivo componente="Switch" historia="Default" />
+</Seccion>
+
+<Seccion titulo="Cuándo usarlo y cuándo no">
+  <DelContrato componente="Switch" campo="usar" />
+</Seccion>
+
+<Seccion titulo="Anatomía">
+  <DelContrato componente="Switch" campo="anatomy" />
+</Seccion>
+
+<Seccion titulo="Props y variantes">
+  <DelContrato componente="Switch" campo="props" />
+</Seccion>
+
+<Seccion titulo="Tokens que usa y por qué">
+  <TokensDelComponente componente="Switch" />
+
+  Fondo de la pista: apagada usa `neutral`, y encendida, el rol `brand`, por lo que significa: la opción está activa.
+
+  Borde de la pista: usa `border.neutral.strong`, porque delimita un control; `border.neutral.default` es solo para divisores.
+
+  Círculo: encendido va en `inverted`, que solo se usa sobre fondos fuertes, como la pista de marca.
+
+  Texto: el texto de al lado usa `text.neutral.default`, el del texto principal.
+
+  Desactivado: usa los colores `disabled`, que son solo para lo que está desactivado.
+
+  Foco: los dos colores del anillo de foco son solo para el anillo. El anillo es doble, uno de color y otro claro por fuera, y entre los dos hay al menos 9:1, así que uno de ellos se ve sobre cualquier fondo. La separación y el grosor salen de sus propios tokens.
+
+  Letra: el tamaño, el interlineado y el peso salen del mismo estilo semántico, `label`, y comparten una sola clase. El interlineado apunta a la escala de interlineados, no a una proporción.
+
+  Medidas: cada parte tiene su token de espaciado, radio o grosor, aunque apunte al mismo semántico que otra. Las alturas y los tamaños de icono no tienen token: los fija el propio componente.
+
+  Cada token es del propio componente: no toma los de otro para parecerse a él.
+</Seccion>
+
+<Seccion titulo="Do's and don'ts">
+  <DelContrato componente="Switch" campo="guidelines" />
+</Seccion>
+
+<Seccion titulo="Buenas prácticas">
+  <DelContrato componente="Switch" campo="buenasPracticas" />
+</Seccion>
+
+<Seccion titulo="Cómo se escribe">
+  <DelContrato componente="Switch" campo="content" />
+</Seccion>
+
+<Seccion titulo="Accesibilidad">
+  <DelContrato componente="Switch" campo="a11y" />
+</Seccion>
+
+<Seccion titulo="Decisiones">
+  <Decisiones
+    componente="Switch"
+    tambien={[
+      { adr: '001', enQue: "Cumple sus principios: todo valor sale de un token, nada nuevo sin aprobación, accesibilidad y un solo vocabulario de nombres." },
+      { adr: '002', enQue: "Los tokens que se le añadieron después de este ADR enlazan en tokens/tokens.json el issue que los aprobó." },
+      { adr: '003', enQue: "Su color, su letra, su espaciado, su radio, su borde y su sombra usan solo las clases de sus tokens de componente." },
+      { adr: '004', enQue: "Su texto usa Inter, que hereda de la página: no fija su propia familia de letra." },
+      { adr: '005', enQue: "Se revisa con las cinco reglas de accesibilidad: contraste, teclado, nombre accesible, lector de pantalla y zona táctil." },
+      { adr: '006', enQue: "Sus props y los valores de `variant` siguen los nombres de docs/prop-map.md." },
+      { adr: '008', enQue: "Sus tokens y su contrato mandan: si Figma o Storybook no coinciden, se corrigen ellos." },
+      { adr: '012', enQue: "Si un check falla en él, solo se repara sin preguntar lo que tiene una única respuesta; el resto lo decide una persona." },
+    ]}
+  />
+</Seccion>
+
+<Seccion titulo="Ficha técnica">
+  <FichaTecnica componente="Switch" />
+</Seccion>

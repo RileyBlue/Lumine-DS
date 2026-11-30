@@ -1,0 +1,68 @@
+import { DelContrato, Decisiones, EjemploEnVivo, FichaTecnica, Seccion, TokensDelComponente } from '@docs/bloques'
+
+export const titulo = 'Badge'
+
+<DelContrato componente="Badge" campo="purpose" />
+
+<Seccion titulo="Ejemplo en vivo">
+  <EjemploEnVivo componente="Badge" historia="Default" />
+</Seccion>
+
+<Seccion titulo="Cuándo usarlo y cuándo no">
+  <DelContrato componente="Badge" campo="usar" />
+</Seccion>
+
+<Seccion titulo="Anatomía">
+  <DelContrato componente="Badge" campo="anatomy" />
+</Seccion>
+
+<Seccion titulo="Props y variantes">
+  <DelContrato componente="Badge" campo="props" />
+</Seccion>
+
+<Seccion titulo="Tokens que usa y por qué">
+  <TokensDelComponente componente="Badge" />
+
+  Fondo, texto e icono: cada variante usa los colores de su significado (`neutral`, `brand`, `info`, `success`, `warning` y `error`), no de su color. Los fondos son la versión suave de cada rol, salvo `neutral`, que usa la fuerte para que la etiqueta se note sobre el fondo base. El texto y el icono usan el color de ese mismo rol.
+
+  Letra: el tamaño, el interlineado y el peso salen del mismo estilo semántico, `label`, y comparten una sola clase. El interlineado apunta a la escala de interlineados, no a una proporción.
+
+  Medidas: cada parte tiene su token de espaciado, radio o grosor, aunque apunte al mismo semántico que otra. Las alturas y los tamaños de icono no tienen token: los fija el propio componente.
+
+  Cada token es del propio componente: no toma los de otro para parecerse a él.
+</Seccion>
+
+<Seccion titulo="Do's and don'ts">
+  <DelContrato componente="Badge" campo="guidelines" />
+</Seccion>
+
+<Seccion titulo="Buenas prácticas">
+  <DelContrato componente="Badge" campo="buenasPracticas" />
+</Seccion>
+
+<Seccion titulo="Cómo se escribe">
+  <DelContrato componente="Badge" campo="content" />
+</Seccion>
+
+<Seccion titulo="Accesibilidad">
+  <DelContrato componente="Badge" campo="a11y" />
+</Seccion>
+
+<Seccion titulo="Decisiones">
+  <Decisiones
+    componente="Badge"
+    tambien={[
+      { adr: '003', enQue: "Su color, su letra, su espaciado, su radio, su borde y su sombra usan solo las clases de sus tokens de componente." },
+      { adr: '004', enQue: "Su texto usa Inter, que hereda de la página: no fija su propia familia de letra." },
+      { adr: '005', enQue: "Se revisa con las cinco reglas de accesibilidad: contraste, teclado, nombre accesible, lector de pantalla y zona táctil." },
+      { adr: '006', enQue: "Sus props y los valores de `variant` siguen los nombres de docs/prop-map.md." },
+      { adr: '008', enQue: "Sus tokens y su contrato mandan: si Figma o Storybook no coinciden, se corrigen ellos." },
+      { adr: '010', enQue: "Su estado (draft, beta o stable) se calcula con los cinco criterios; solo deprecated se pone a mano." },
+      { adr: '012', enQue: "Si un check falla en él, solo se repara sin preguntar lo que tiene una única respuesta; el resto lo decide una persona." },
+    ]}
+  />
+</Seccion>
+
+<Seccion titulo="Ficha técnica">
+  <FichaTecnica componente="Badge" />
+</Seccion>

@@ -1,0 +1,73 @@
+import { DelContrato, Decisiones, EjemploEnVivo, FichaTecnica, Seccion, TokensDelComponente } from '@docs/bloques'
+
+export const titulo = 'Toast'
+
+<DelContrato componente="Toast" campo="purpose" />
+
+<Seccion titulo="Ejemplo en vivo">
+  <EjemploEnVivo componente="Toast" historia="Default" />
+</Seccion>
+
+<Seccion titulo="Cuándo usarlo y cuándo no">
+  <DelContrato componente="Toast" campo="usar" />
+</Seccion>
+
+<Seccion titulo="Anatomía">
+  <DelContrato componente="Toast" campo="anatomy" />
+</Seccion>
+
+<Seccion titulo="Props y variantes">
+  <DelContrato componente="Toast" campo="props" />
+</Seccion>
+
+<Seccion titulo="Tokens que usa y por qué">
+  <TokensDelComponente componente="Toast" />
+
+  Fondo y texto: el aviso usa el fondo neutro base y `text.neutral.default`, el del texto principal.
+
+  Borde e icono: cada variante usa los colores de su significado (`info`, `success`, `warning` y `error`), no de su color.
+
+  Sombra: usa su propio token de sombra, que apunta a una de las sombras semánticas.
+
+  Letra: el tamaño, el interlineado y el peso salen del mismo estilo semántico, del texto del aviso, y comparten una sola clase. El interlineado apunta a la escala de interlineados, no a una proporción.
+
+  Medidas: cada parte tiene su token de espaciado, radio o grosor, aunque apunte al mismo semántico que otra. Las alturas y los tamaños de icono no tienen token: los fija el propio componente.
+
+  Cada token es del propio componente: no toma los de otro para parecerse a él.
+</Seccion>
+
+<Seccion titulo="Do's and don'ts">
+  <DelContrato componente="Toast" campo="guidelines" />
+</Seccion>
+
+<Seccion titulo="Buenas prácticas">
+  <DelContrato componente="Toast" campo="buenasPracticas" />
+</Seccion>
+
+<Seccion titulo="Cómo se escribe">
+  <DelContrato componente="Toast" campo="content" />
+</Seccion>
+
+<Seccion titulo="Accesibilidad">
+  <DelContrato componente="Toast" campo="a11y" />
+</Seccion>
+
+<Seccion titulo="Decisiones">
+  <Decisiones
+    componente="Toast"
+    tambien={[
+      { adr: '001', enQue: "Cumple sus principios: todo valor sale de un token, nada nuevo sin aprobación, accesibilidad y un solo vocabulario de nombres." },
+      { adr: '002', enQue: "Los tokens que se le añadieron después de este ADR enlazan en tokens/tokens.json el issue que los aprobó." },
+      { adr: '003', enQue: "Su color, su letra, su espaciado, su radio, su borde y su sombra usan solo las clases de sus tokens de componente." },
+      { adr: '004', enQue: "Su texto usa Inter, que hereda de la página: no fija su propia familia de letra." },
+      { adr: '005', enQue: "Se revisa con las cinco reglas de accesibilidad: contraste, teclado, nombre accesible, lector de pantalla y zona táctil." },
+      { adr: '006', enQue: "Sus props y los valores de `variant` siguen los nombres de docs/prop-map.md." },
+      { adr: '008', enQue: "Sus tokens y su contrato mandan: si Figma o Storybook no coinciden, se corrigen ellos." },
+      { adr: '012', enQue: "Si un check falla en él, solo se repara sin preguntar lo que tiene una única respuesta; el resto lo decide una persona." },
+    ]}
+  />
+</Seccion>
+
+<Seccion titulo="Ficha técnica">
+  <FichaTecnica componente="Toast" />
+</Seccion>

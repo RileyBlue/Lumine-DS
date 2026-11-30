@@ -41,7 +41,11 @@ export function Decisiones({ componente, tambien = [] }: { componente: string; t
                 {item.status}
               </Badge>
             </span>
-            {extra.has(item.file.slice(0, 3)) && <span className="block">{extra.get(item.file.slice(0, 3))}</span>}
+            {extra.has(item.file.slice(0, 3)) && (
+              <span className="block">
+                <Texto>{extra.get(item.file.slice(0, 3))!}</Texto>
+              </span>
+            )}
             {item.lines.slice(0, 2).map((line) => (
               <span key={line} className={`block ${subtle}`}>
                 «<Texto>{line}</Texto>»
