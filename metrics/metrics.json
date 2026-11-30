@@ -549,9 +549,9 @@
       "date": "2026-11-30",
       "checks": {
         "raw-values": {
-          "passed": true,
-          "problems": 0,
-          "distinct": 0
+          "passed": false,
+          "problems": 2,
+          "distinct": 2
         },
         "prop-map": {
           "passed": true,
@@ -626,8 +626,11 @@
               "missing": []
             },
             "tokens": {
-              "ok": true,
-              "missing": []
+              "ok": false,
+              "missing": [
+                "src/components/Button.tsx:38: color escrito a mano «#672939»",
+                "src/components/Button.tsx:38: «enabled:hover:bg-[#672939]» no sale de un token de componente"
+              ]
             },
             "accessibility": {
               "ok": true,
@@ -642,8 +645,10 @@
             }
           },
           "figma": {
-            "ok": true,
-            "missing": []
+            "ok": false,
+            "missing": [
+              "src/components/Button.tsx cambió después de pasarlo a Figma"
+            ]
           }
         },
         {
@@ -858,8 +863,8 @@
           "total": 32
         },
         "figma": {
-          "score": 2.5,
-          "passed": 2,
+          "score": 1.3,
+          "passed": 1,
           "total": 8
         },
         "evals": {
@@ -874,9 +879,13 @@
         }
       },
       "audit": {
-        "total": 5,
+        "total": 6,
         "frozen": 5,
         "files": [
+          {
+            "file": "src/components/Button.tsx",
+            "lines": 1
+          },
           {
             "file": "src/screens/antes.tsx",
             "lines": 5
@@ -933,6 +942,7 @@
           }
         ],
         "outside": [
+          "src/components/Button.tsx",
           "src/screens/antes.tsx"
         ]
       },
@@ -1166,9 +1176,14 @@
           },
           {
             "name": "Button",
-            "status": "aligned",
+            "status": "outdated",
             "compared": 12,
-            "differences": []
+            "differences": [
+              {
+                "property": null,
+                "text": "src/components/Button.tsx cambió después de pasarlo a Figma"
+              }
+            ]
           },
           {
             "name": "Card",

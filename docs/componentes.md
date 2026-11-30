@@ -8,7 +8,7 @@ El estado (`draft`, `beta`, `stable` o `deprecated`) lo calcula `npm run checks`
 | Componente | Estado | Contrato | Historias y prueba | Solo tokens | Accesibilidad | Evals | Figma | VoiceOver | Aprobación |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Badge | `beta` | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | 2026-11-27 | Anterior a la regla |
-| Button | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | 2026-11-27 | Anterior a la regla |
+| Button | `draft` | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ | 2026-11-27 | Anterior a la regla |
 | Card | `beta` | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | 2026-11-27 | Anterior a la regla |
 | Dialog | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | 2026-11-27 | [#51](https://github.com/RileyBlue/Lumine-DS/issues/51) |
 | Input | `draft` | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | 2026-11-27 | Anterior a la regla |
@@ -24,8 +24,11 @@ El estado (`draft`, `beta`, `stable` o `deprecated`) lo calcula `npm run checks`
 
 ### Button · draft
 
+- **Solo tokens:** src/components/Button.tsx:38: color escrito a mano «#672939»
+- **Solo tokens:** src/components/Button.tsx:38: «enabled:hover:bg-[#672939]» no sale de un token de componente
 - **Evals:** 02-perfil: hay 0 de 5 intentos desde main revisados
 - **Evals:** 03-cancelar-clase: aciertan 1 de 5 intentos desde main; hacen falta 4 de 5
+- **Figma:** src/components/Button.tsx cambió después de pasarlo a Figma
 
 ### Card · beta
 

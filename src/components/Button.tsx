@@ -35,7 +35,7 @@ export type ButtonProps = ButtonBaseProps &
 
 const variants: Record<ButtonVariant, { box: string; icon: string }> = {
   primary: {
-    box: 'bg-button-background-brand text-button-text-brand-inverted enabled:hover:bg-button-background-brand-hover enabled:active:bg-button-background-brand-pressed disabled:bg-button-background-neutral-disabled',
+    box: 'bg-button-background-brand text-button-text-brand-inverted enabled:hover:bg-[#672939] enabled:active:bg-button-background-brand-pressed disabled:bg-button-background-neutral-disabled',
     icon: 'text-button-icon-brand-inverted',
   },
   secondary: {
