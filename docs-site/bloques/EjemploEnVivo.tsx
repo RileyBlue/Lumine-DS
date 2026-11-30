@@ -1,5 +1,5 @@
 // Bloque EjemploEnVivo: la historia del componente en Storybook, incrustada con su panel de controles.
-import { Pendiente } from '../sitio/piezas'
+import { Pendiente } from '../layout/piezas'
 import { storiesOf, storyId, storyUrl } from './datos'
 
 export function EjemploEnVivo({ componente, historia }: { componente: string; historia: string }) {

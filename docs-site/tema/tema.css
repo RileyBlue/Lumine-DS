@@ -1,0 +1,27 @@
+/*
+ * Los tokens propios de la web de documentación: fondos, anchos y espacios entre bloques.
+ * Apuntan a los tokens de Lumine-DS siempre que pueden. Los anchos no tienen token en Lumine-DS
+ * (ADR-003: la disposición usa la escala de Tailwind), así que se escriben aquí, una sola vez.
+ * Cada uno da sus clases: bg-docs-fondo, gap-docs-secciones, max-w-docs-contenido…
+ */
+@theme inline {
+  /* Fondos */
+  --background-color-docs-fondo: var(--semantic-color-background-neutral-default);
+  --background-color-docs-menu: var(--semantic-color-background-neutral-default);
+  --background-color-docs-banner: var(--semantic-color-background-brand-subtle-default);
+  --background-color-docs-cabecera-tabla: var(--semantic-color-background-neutral-subtle-default);
+  --background-color-docs-codigo: var(--semantic-color-background-neutral-subtle-default);
+  --border-color-docs-linea: var(--semantic-color-border-neutral-default);
+
+  /* Anchos */
+  --container-docs-contenido: 64rem;
+  --container-docs-menu: 16rem;
+  --container-docs-buscador: 20rem;
+
+  /* Espacios */
+  --spacing-docs-pagina: var(--semantic-space-xl);
+  --spacing-docs-secciones: var(--semantic-space-2xl);
+  --spacing-docs-dentro: var(--semantic-space-md);
+  --spacing-docs-celda: var(--semantic-space-sm);
+  --spacing-docs-barra: var(--semantic-space-md);
+}

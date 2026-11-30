@@ -2,7 +2,7 @@
 import { Card } from '@/components'
 import { Bars } from '@/stories/DataPage'
 import { decimal, shortDate } from '@/stories/metrics'
-import { Pendiente, subtle } from '../sitio/piezas'
+import { Pendiente, subtle } from '../layout/piezas'
 import { metrics } from './datos'
 import { metricas, type Definition, type MetricaId } from './metricas'
 

@@ -1,0 +1,15 @@
+{/*
+  Plantilla de una página de tokens. Se copia en docs-site/paginas/tokens/<nivel>.mdx.
+  Cambia [Título] y [Frase], pon el nivel (primitive, semantic o component) y añade una sección
+  por grupo de tokens. TablaDeTokens lee los tokens al compilar: no se copia ningún valor.
+*/}
+import { Banner, Seccion, TablaDeTokens } from '@docs/bloques'
+
+export const titulo = '[Título]'
+export const orden = 0
+
+<Banner titulo="[Título]">[Frase que presenta el nivel.]</Banner>
+
+<Seccion titulo="[Grupo]">
+  <TablaDeTokens nivel="[nivel]" grupo="[grupo]" />
+</Seccion>

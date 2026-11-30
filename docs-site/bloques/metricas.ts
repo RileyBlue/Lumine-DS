@@ -47,7 +47,7 @@ export const metricas = {
   },
   fallos: {
     name: 'Fallos de los checks',
-    how: 'Los fallos distintos de los cinco checks en la última ejecución del día. Tiene que bajar.',
+    how: 'Los fallos distintos de los checks en la última ejecución del día. Tiene que bajar.',
     value: (entry) => checkFailures(entry),
   },
   hallazgos: {

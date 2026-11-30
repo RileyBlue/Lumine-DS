@@ -1,5 +1,5 @@
 // Bloque TablaDeTokens: todos los tokens de un nivel, con su valor, su descripción, su clase y una muestra.
-import { Pendiente, Tabla, Texto, cell, subtle } from '../sitio/piezas'
+import { Pendiente, Tabla, Texto, cell, subtle } from '../layout/piezas'
 import { listTokens, showValue, tokenClasses, tokenTree, tokensDoc } from './datos'
 import { Muestra } from './Muestra'
 

@@ -15,8 +15,8 @@
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006 --exact-port",
     "build-storybook": "storybook build",
-    "docs": "vite --config docs-site/vite.config.mjs",
-    "build-docs": "vite build --config docs-site/vite.config.mjs"
+    "docs": "vite build --config docs-site/vite.config.mjs",
+    "docs:dev": "node scripts/docs-dev.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",
@@ -48,6 +48,7 @@
     "globals": "^17.14.0",
     "jsdom": "^26.1.0",
     "playwright": "^1.65.1",
+    "remark-gfm": "^4.0.1",
     "storybook": "^10.6.8",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",

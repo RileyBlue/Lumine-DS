@@ -1,0 +1,6 @@
+/* Los estilos de la web: los de Lumine-DS y los tokens propios del tema. Tailwind busca las clases
+   también en los componentes, en las páginas y en tokens/README.md. */
+@import '../../src/index.css';
+@import './tema.css';
+@source '../../src';
+@source '..';

@@ -1,3 +1,5 @@
 node_modules/
 dist/
 storybook-static/
+# La genera npm run docs: no se edita ni se sube.
+docs-web/

@@ -45,14 +45,14 @@ Compárala con la plantilla y no cambies nada. En la respuesta, di qué seccione
 
 ### 4. Comprobar
 
-1. Abre el sitio con `npm run docs` y Storybook con `npm run storybook` (recién arrancado: uno que lleva horas abierto puede fallar dentro del marco). Abre `http://localhost:5180/#/componentes/<nombre>`.
+1. Abre la web y Storybook a la vez con `npm run docs:dev` (un Storybook que lleva horas abierto puede fallar dentro del marco: ciérralo antes). Abre `http://localhost:4000/#/componentes/<nombre>`.
 2. Mira cada sección: que el ejemplo en vivo carga y se puede tocar, y que lo pendiente dice qué falta.
-3. Pasa `npm run build-docs`, `npm run lint`, `npm test` y `npm run checks`.
+3. Pasa `npm run docs`, `npm run lint`, `npm test` y `npm run checks`.
 4. Abre una PR con la lista de lo pendiente y quién lo puede resolver.
 
 ### Cómo es cada bloque
 
-Todo usa los componentes y los tokens de Lumine-DS, con esquinas redondeadas. Cada sección es una `Card` con su título.
+Todo usa los componentes y los tokens de Lumine-DS, con esquinas redondeadas, y los tokens del tema de `docs-site/tema/`. Cada sección es una `Card` con su título. Donde Lumine-DS no tiene un componente, se usa el de shadcn/ui de `docs-site/ui/` ([ADR-014](../../../docs/adr/014-shadcn-en-la-documentacion.md)).
 
 | Sección | Bloque | Cómo se ve | De dónde lee |
 | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ Todo usa los componentes y los tokens de Lumine-DS, con esquinas redondeadas. Ca
 | Decisiones | `Decisiones` | Una lista: cada ADR con su estado en un `Badge` y en qué le afecta | `docs/adr/`; los que no lo nombran, del texto de la skill |
 | Ficha técnica | `FichaTecnica` | Una tarjeta con el estado, los enlaces a Figma, al código y a Storybook y el import; un desplegable «Más detalles del estado» y una tabla de relaciones | `metrics/metrics.json`, `figma/components.json` y `docs/relaciones.json` |
 
-`TablaDeTokens` y `Metrica` no van en la página de un componente: son para las páginas de tokens y de métricas.
+`TablaDeTokens`, `Metrica` y `GaleriaDeComponentes` no van en la página de un componente: son para las páginas de tokens, de métricas y de todos los componentes, con sus plantillas `docs-site/plantillas/tokens.mdx` y `docs-site/plantillas/metricas.mdx`.
 
 ## Resultado
 
@@ -85,5 +85,5 @@ Todo usa los componentes y los tokens de Lumine-DS, con esquinas redondeadas. Ca
 - [ ] El único texto escrito es el porqué de los tokens y en qué le afectan los ADR que no lo nombran, y sale de `tokens/README.md` y de `docs/adr/`.
 - [ ] `EjemploEnVivo` usa la historia `Default`, o la marca como pendiente.
 - [ ] Lo que falta está marcado como pendiente y la PR dice quién lo resuelve.
-- [ ] Se vio en el navegador y pasan `npm run build-docs`, `npm run lint`, `npm test` y `npm run checks`.
+- [ ] Se vio en el navegador y pasan `npm run docs`, `npm run lint`, `npm test` y `npm run checks`.
 - [ ] No cambió ningún componente, contrato, token ni ADR.

@@ -1,0 +1,14 @@
+import { Banner, Metrica, Seccion } from '@docs/bloques'
+
+export const titulo = 'Fallos de los checks'
+export const orden = 6
+
+<Banner titulo="Fallos de los checks">Los fallos que encuentran los checks. Tiene que bajar.</Banner>
+
+<Seccion titulo="Hoy y cómo ha cambiado">
+  <Metrica metrica="fallos" />
+</Seccion>
+
+<Seccion titulo="Qué mira">
+  La suma de los fallos distintos de todos los checks en la última ejecución de cada día. Un fallo que afecta a varios componentes cuenta una vez.
+</Seccion>

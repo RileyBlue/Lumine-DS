@@ -1,9 +1,10 @@
-// Los cinco checks del design system y el estado de cada componente.
+// Los seis checks del design system y el estado de cada componente.
 //   npm run checks
 // Escribe docs/componentes.md, metrics/metrics.json, docs/relaciones.json y docs/contraste.md.
 // Falla si algún check no pasa. Que un componente esté en draft no es un fallo.
 import * as accessibility from './checks/accessibility.mjs'
 import * as contracts from './checks/contracts.mjs'
+import * as docsLibraries from './checks/docs-libraries.mjs'
 import * as drift from './checks/drift.mjs'
 import * as propMap from './checks/prop-map.mjs'
 import * as rawValues from './checks/raw-values.mjs'
@@ -17,6 +18,8 @@ const all = {
   contracts,
   accessibility,
   drift,
+  // De todo el repositorio: no cuenta para el estado de los componentes (ADR-014).
+  'docs-libraries': docsLibraries,
 }
 
 if (process.argv.length > 2) {
@@ -55,4 +58,4 @@ if (failed.length) {
   console.error(`\nNo pasan: ${failed.map(([id]) => id).join(', ')}.`)
   process.exit(1)
 }
-console.log('Los cinco checks pasan.')
+console.log('Los seis checks pasan.')
