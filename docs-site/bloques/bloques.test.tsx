@@ -103,7 +103,7 @@ describe('bloques de la página de componente', () => {
       '?path=/story/componentes-switch--default&nav=0&panel=bottom',
     )
     unmount()
-    render(<EjemploEnVivo componente="Button" historia="Default" />)
+    render(<EjemploEnVivo componente="Button" historia="NoExiste" />)
     expect(screen.getByText('Pendiente')).toBeInTheDocument()
   })
 
