@@ -7,7 +7,7 @@ description: Crea un componente nuevo de Lumine-DS de principio a fin, con parad
 
 ## Alcance
 
-Un componente que no existe en Lumine-DS, desde su contrato hasta la PR, Figma y [la tabla de componentes](../../../docs/componentes.md). Uno por ejecución.
+Un componente que no existe en Lumine-DS, desde su contrato hasta la PR, Figma y su página de documentación. Uno por ejecución. Su estado no se escribe a mano: lo calcula `npm run checks` en [`docs/componentes.md`](../../../docs/componentes.md) ([ADR-010](../../../docs/adr/010-estado-de-componentes.md)).
 
 Hay tres paradas: el contrato, los tokens (si hacen falta) y la vista previa. En cada una, enseña lo que pides aprobar, termina tu respuesta y no avances hasta tener el sí.
 
@@ -105,11 +105,15 @@ Usa la skill `components-to-figma`.
 
 En el segundo caso, dilo en la PR: queda un paso pendiente.
 
-### 10. Documentación y PR
+### 10. Revisiones
 
-Añade el componente a `docs/revisiones.json`, con la dirección de su issue en `approval`, `voiceOver` en `null` hasta que una persona lo escuche (entonces, la fecha) y `deprecated` en `false`. `docs/componentes.md` no se edita: lo genera `npm run checks`, que calcula el estado ([ADR-010](../../../docs/adr/010-estado-de-componentes.md)).
+Añade el componente a `docs/revisiones.json`, con la dirección de su issue en `approval`, `voiceOver` en `null` hasta que una persona lo escuche (entonces, la fecha) y `deprecated` en `false`.
 
-Antes de terminar pasan el comando 1 del ADR-001 (sin líneas nuevas), el comando 3 del ADR-003, `npm run tokens -- --check`, `npm run contrast -- --check`, `npm run figma-map -- --check`, `npm run lint`, `npm run build`, `npm test` y `npm run checks`, y los archivos que genera van en la PR. Completa la descripción de la PR con la plantilla y quítale el estado de borrador.
+### 11. Documentación y PR
+
+Usa la skill `create-documentation` con el componente, en esta misma rama y PR, para que nazca documentado: crea su página en `docs-site/paginas/componentes/`. Lo que la página marque como pendiente se dice en la PR.
+
+Antes de terminar pasan el comando 1 del ADR-001 (sin líneas nuevas), el comando 3 del ADR-003, `npm run tokens -- --check`, `npm run contrast -- --check`, `npm run figma-map -- --check`, `npm run lint`, `npm run build`, `npm test`, `npm run docs` y `npm run checks`, y los archivos que genera `npm run checks` van en la PR. Completa la descripción de la PR con la plantilla y quítale el estado de borrador.
 
 ## Resultado
 
@@ -117,6 +121,7 @@ Antes de terminar pasan el comando 1 del ADR-001 (sin líneas nuevas), el comand
 - Los tokens nuevos y los archivos generados, si los hubo.
 - El componente en Figma, o el paso pendiente para después de fusionar.
 - La entrada en `docs/revisiones.json` y la fila que genera `npm run checks` en `docs/componentes.md`.
+- Su página de documentación, hecha con `create-documentation`.
 - Una PR con la captura de la vista previa. Fusionarla lo decide una persona.
 
 ## Checklist
@@ -131,4 +136,5 @@ Antes de terminar pasan el comando 1 del ADR-001 (sin líneas nuevas), el comand
 - [ ] Se pasó `ds-a11y-checker` y lo pendiente está dicho.
 - [ ] Está en Figma, o la PR dice que falta y por qué.
 - [ ] `docs/revisiones.json` anota solo lo comprobado.
-- [ ] Pasan los comandos del paso 10.
+- [ ] Tiene su página de documentación, y la PR dice lo que quedó pendiente en ella.
+- [ ] Pasan los comandos del paso 11.
