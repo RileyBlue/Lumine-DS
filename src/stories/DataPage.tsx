@@ -167,7 +167,12 @@ export function CountCard({
 export function Table({ label, columns, children }: { label: string; columns: string[]; children: ReactNode }) {
   return (
     // Con `relative`, los textos para el lector de pantalla se quedan dentro y no ensanchan la página.
-    <div role="region" aria-label={label} tabIndex={0} className="relative overflow-x-auto">
+    <div
+      role="region"
+      aria-label={label}
+      tabIndex={0}
+      className="relative overflow-x-auto focus-visible:outline-width-focus focus-visible:outline-border-focus"
+    >
       <table className="w-full text-left">
         <caption className="sr-only">{label}</caption>
         <thead>
