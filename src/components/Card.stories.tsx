@@ -18,6 +18,9 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+/** La historia principal: el componente con sus valores por defecto. */
+export const Default: Story = {}
+
 export const Outlined: Story = { args: { variant: 'outlined' } }
 export const Elevated: Story = { args: { variant: 'elevated' } }
 export const WithFooter: Story = {

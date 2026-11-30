@@ -13,6 +13,9 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+/** La historia principal: el componente con sus valores por defecto. */
+export const Default: Story = {}
+
 export const Info: Story = { args: { variant: 'info' } }
 export const Success: Story = { args: { variant: 'success', children: 'La asistencia se guardó.' } }
 export const Warning: Story = { args: { variant: 'warning', children: 'Quedan dos plazas en nivel 2.' } }
