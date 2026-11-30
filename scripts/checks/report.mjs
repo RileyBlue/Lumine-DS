@@ -71,7 +71,11 @@ export function metrics(previous, date, checks, states, { baseline = null, ...fi
   const entry = {
     date,
     checks: Object.fromEntries(
-      Object.entries(checks).map(([id, check]) => [id, { passed: !check.problems.length, problems: check.problems.length }]),
+      // Un mismo fallo se apunta a cada componente al que afecta: `distinct` lo cuenta una vez.
+      Object.entries(checks).map(([id, { problems }]) => [
+        id,
+        { passed: !problems.length, problems: problems.length, distinct: new Set(problems.map((item) => item.message)).size },
+      ]),
     ),
     summary: Object.fromEntries(['draft', 'beta', 'stable', 'deprecated'].map((state) => [state, count(state)])),
     components: states.map(({ name, state, criteria, figma }) => ({ name, state, criteria, figma })),

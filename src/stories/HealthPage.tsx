@@ -85,7 +85,7 @@ export function HealthPage({ metrics }: { metrics?: Metrics }) {
                   title="Fallos de los checks"
                   value={checkFailures(entry)}
                   points={failures}
-                  how="La suma de los fallos que encontraron los cinco checks en la última ejecución de cada día."
+                  how="La suma de los fallos distintos que encontraron los cinco checks en la última ejecución de cada día. Un fallo que afecta a varios componentes cuenta una vez."
                 />
                 <CountCard
                   title="Hallazgos de la auditoría"

@@ -11,7 +11,7 @@ const old: Entry = { date: '2026-01-01', checks: { drift: { passed: false, probl
 const ok = { ok: true, missing: [] }
 const today: Entry = {
   date: '2026-01-02',
-  checks: { drift: { passed: false, problems: 1 } },
+  checks: { drift: { passed: false, problems: 8, distinct: 1 } },
   areas: { state: area(1, 2), accessibility: area(7, 8), figma: area(0, 2), evals: area(1, 20), ai: area(9, 10) },
   audit: { total: 5, frozen: 5, files: [] },
   brand: { total: 11, used: 6, tokens: [{ name: 'primitive.color.brand.800', used: true }], outside: [] },
@@ -62,7 +62,9 @@ describe('Datos/Salud del DS', () => {
 
   it('dice si los fallos y los hallazgos bajan, desde el día de la auditoría', () => {
     render(<HealthPage metrics={metrics} />)
-    expect(within(card('Fallos de los checks')).getByText('Baja')).toBeInTheDocument()
+    const failures = card('Fallos de los checks')
+    expect(within(failures).getByText('Baja')).toBeInTheDocument()
+    expect([...failures.querySelectorAll('[data-bar]')].map((bar) => bar.getAttribute('data-bar'))).toEqual(['4', '1'])
     const audit = card('Hallazgos de la auditoría')
     expect(within(audit).getByText('Baja')).toBeInTheDocument()
     expect([...audit.querySelectorAll('[data-bar]')].map((bar) => bar.getAttribute('data-bar'))).toEqual(['29', '5'])

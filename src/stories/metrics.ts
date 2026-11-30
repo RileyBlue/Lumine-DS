@@ -23,7 +23,7 @@ export interface Counts {
 /** Una entrada del histórico. Las anteriores a estas páginas solo tienen `date` y `checks`. */
 export interface Entry {
   date: string
-  checks: Record<string, { passed: boolean; problems: number }>
+  checks: Record<string, { passed: boolean; problems: number; distinct?: number }>
   areas?: Record<AreaId, Area>
   audit?: { total: number; frozen: number; files: { file: string; lines: number }[] }
   brand?: { total: number; used: number; tokens: { name: string; used: boolean }[]; outside: string[] }
@@ -61,9 +61,12 @@ export const shortDate = (date: string) => asDate(date).toLocaleDateString('es-E
 export const decimal = (value: number) => value.toLocaleString('es-ES', { maximumFractionDigits: 1 })
 export const scoreText = (score: number | null | undefined) => (score == null ? 'Sin dato' : `${decimal(score)} de 10`)
 
-/** Los fallos de todos los checks de un día. */
+/**
+ * Los fallos distintos de todos los checks de un día. Una entrada antigua no los trae: vale
+ * `problems`, que cuenta uno por componente afectado.
+ */
 export const checkFailures = (entry: Entry) =>
-  Object.values(entry.checks).reduce((total, check) => total + check.problems, 0)
+  Object.values(entry.checks).reduce((total, check) => total + (check.distinct ?? check.problems), 0)
 
 export interface Point {
   label: string

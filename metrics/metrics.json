@@ -308,23 +308,28 @@
       "checks": {
         "raw-values": {
           "passed": true,
-          "problems": 0
+          "problems": 0,
+          "distinct": 0
         },
         "prop-map": {
           "passed": true,
-          "problems": 0
+          "problems": 0,
+          "distinct": 0
         },
         "contracts": {
           "passed": true,
-          "problems": 0
+          "problems": 0,
+          "distinct": 0
         },
         "accessibility": {
           "passed": true,
-          "problems": 0
+          "problems": 0,
+          "distinct": 0
         },
         "drift": {
           "passed": true,
-          "problems": 0
+          "problems": 0,
+          "distinct": 0
         }
       },
       "summary": {
