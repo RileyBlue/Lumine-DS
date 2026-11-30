@@ -27,8 +27,8 @@ export const CRITERIA = [
 ]
 export const REVIEWS = 'docs/revisiones.json'
 /** De los 5 intentos desde main de un encargo, cuántos tienen que acertar (ADR-010). */
-const RUNS = 5
-const PASSES = 4
+export const RUNS = 5
+export const PASSES = 4
 
 const result = (missing) => ({ ok: !missing.length, missing })
 

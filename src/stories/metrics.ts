@@ -1,0 +1,89 @@
+// Lo que leen las páginas Datos/ de metrics/metrics.json, que escribe `npm run checks`.
+// Los cálculos están en scripts/checks/health.mjs; aquí solo se da forma a los textos.
+
+export interface Area {
+  score: number | null
+  passed: number
+  total: number
+}
+
+export type AreaId = 'state' | 'accessibility' | 'figma' | 'evals' | 'ai'
+export type RuleId = 'contrast' | 'keyboard' | 'name' | 'screenReader'
+
+export interface Rule {
+  ok: boolean
+  missing: string[]
+}
+
+export interface Counts {
+  reviewed: number
+  passed: number
+}
+
+/** Una entrada del histórico. Las anteriores a estas páginas solo tienen `date` y `checks`. */
+export interface Entry {
+  date: string
+  checks: Record<string, { passed: boolean; problems: number }>
+  areas?: Record<AreaId, Area>
+  audit?: { total: number; frozen: number; files: { file: string; lines: number }[] }
+  brand?: { total: number; used: number; tokens: { name: string; used: boolean }[]; outside: string[] }
+  accessibility?: {
+    rules: Record<RuleId, Area>
+    components: (Area & { name: string; rules: Record<RuleId, Rule> })[]
+    elsewhere: string[]
+  }
+  figma?: {
+    syncedAt: string | null
+    components: {
+      name: string
+      status: 'aligned' | 'outdated' | 'missing'
+      compared: number
+      differences: { property: string | null; text: string }[]
+    }[]
+    tokens: string[]
+  }
+  ai?: {
+    readable: { id: string; name: string; passed: number; total: number; missing: string[] }[]
+    evals: { runsPerPrompt: number; prompts: { id: string; before: Counts; after: Counts; meets: boolean }[] } | null
+  }
+}
+
+export interface Metrics {
+  auditBaseline?: { date: string; commit: string; total: number; frozen: number }
+  history: Entry[]
+}
+
+const asDate = (date: string) => new Date(date.length === 10 ? `${date}T00:00` : date)
+export const longDate = (date: string) =>
+  asDate(date).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })
+export const shortDate = (date: string) => asDate(date).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })
+
+export const decimal = (value: number) => value.toLocaleString('es-ES', { maximumFractionDigits: 1 })
+export const scoreText = (score: number | null | undefined) => (score == null ? 'Sin dato' : `${decimal(score)} de 10`)
+
+/** Los fallos de todos los checks de un día. */
+export const checkFailures = (entry: Entry) =>
+  Object.values(entry.checks).reduce((total, check) => total + check.problems, 0)
+
+export interface Point {
+  label: string
+  /** `null`: ese día no se guardó este dato. */
+  value: number | null
+  text: string
+}
+
+/** Un punto por día con la nota de algo. */
+export const scorePoints = (history: Entry[], pick: (entry: Entry) => Area | undefined): Point[] =>
+  history.map((entry) => {
+    const value = pick(entry)?.score ?? null
+    return { label: shortDate(entry.date), value, text: value === null ? 'Sin dato' : decimal(value) }
+  })
+
+/** Cómo va una cifra que tiene que bajar, comparando los dos últimos datos que hay. */
+export function trend(points: Point[]) {
+  const known = points.filter((point) => point.value !== null)
+  if (known.length < 2) return null
+  const [before, now] = known.slice(-2) as { label: string; value: number }[]
+  const direction = now.value < before.value ? 'down' : now.value > before.value ? 'up' : 'same'
+  return { direction, since: before.label } as const
+}
