@@ -17,8 +17,11 @@ describe('elementos de una pantalla', () => {
         <Boton className="flex-1" />
         <DS.Dialog title="a" />
         <button className="bg-red-500" />
-        <h2>Título</h2>
+        <h2 className="text-title">Título</h2>
         <span onClick={() => 1} />
+        <h1>Título</h1>
+        <a href="#/otra">Ir</a>
+        <a href="#/otra" className="rounded-full">Ir</a>
         <p className="mt-1 text-center">texto</p>
         <IconX size={48} />
         <IconY />
@@ -32,9 +35,9 @@ describe('elementos de una pantalla', () => {
     expect(found.filter((item) => item.kind === 'ds').map((item) => item.component)).toEqual(['Button', 'Dialog'])
   })
 
-  it('a mano es lo que tiene aspecto, se pulsa o es un encabezado; el resto solo coloca', () => {
-    expect(tags('handmade')).toEqual(['button', 'h2', 'span', 'IconX'])
-    expect(tags('layout')).toEqual(['div', 'p'])
+  it('a mano es lo que tiene aspecto propio o es un control; un encabezado o un enlace sin aspecto, no', () => {
+    expect(tags('handmade')).toEqual(['button', 'h2', 'span', 'a', 'IconX'])
+    expect(tags('layout')).toEqual(['div', 'h1', 'a', 'p'])
   })
 })
 

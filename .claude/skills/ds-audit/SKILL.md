@@ -108,6 +108,11 @@ Después ejecuta `node scripts/ds-audit.mjs --save <archivo>`. Comprueba que cad
 
 Las notas las calcula siempre el comando:
 
+- **`ds`:** un componente de `src/components/`.
+- **`handmade`** (a mano): una etiqueta de HTML con color, borde, radio, sombra o letra propios; un control (`button`, `input`, `select`, `textarea`, `summary`, `dialog`) o algo que responde al ratón o al teclado; y un icono con color o medidas propias.
+- **Disposición:** el resto, también un encabezado o un enlace sin aspecto propio. No cuenta.
+- Cada etiqueta cuenta las veces que está escrita en el código, no las que se pinta.
+
 | Nota | Qué mide | A | B | C | D | E | F |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Uso de componentes (`usage`) | Componentes `general` que están en alguna pantalla | 90 % o más | 75 % | 60 % | 40 % | 20 % | menos |

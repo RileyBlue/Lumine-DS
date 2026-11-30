@@ -78,10 +78,9 @@ function reasons(source, tag, attributes) {
       })
     }
     if (/^on[A-Z]/.test(name) && name !== 'onSubmit') found.add('interactivo')
-    if (tag === 'a' && name === 'href') found.add('interactivo')
   }
+  // Un encabezado o un enlace sin aspecto propio no cuentan: no hay componente que los haga.
   if (CONTROLS.includes(tag)) found.add('interactivo')
-  if (/^h[1-6]$/.test(tag)) found.add('encabezado')
   return [...found]
 }
 
